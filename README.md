@@ -10,14 +10,18 @@ En este trabajo se busca analizar y proponer un sistema capaz de realizar la lec
 - Una aplicación Spring Boot que actúa como la puerta de enlace API, desplegada en una instancia EC2 independiente.
 - Este componente gestionará y dirigirá las solicitudes entrantes desde el cliente. Recibirá solicitudes POST del front-end, las validará y luego las enviará al servicio batch.
 
-### Servicio Batch (Spring Batch)
-- Una aplicación para procesamiento batch implementada en Java y desplegada utilizando Docker. Manejará la lógica de leer, procesar y enviar los datos que se encuentren en db para el servicio de notificacion.
-
-- El batch  interactuará con una base de datos relacional para recuperar formas de contacto como correos a enviar.
-- El batch procesara la data leida y la enviara la solicitud al servicio de notificaciones
+### Servicio Batch (Spring Batch): movido a su propio proyecto
+- El procesamiento por lotes es una de las tres alternativas comparadas en la tesis, por eso ahora
+  vive en un proyecto independiente que se despliega por separado:
+  `02-NOTIFICACIONES-MASIVAS-SPRING-BATCH`. Lee los destinatarios de PostgreSQL y envía los correos
+  directamente por SMTP (Mailpit), con particionado, reintentos y reinicio.
+- En este repositorio la carga entra por el gateway (`POST /api/notifications`), por ejemplo desde JMeter.
 
 ### Servicio Notificaciones 
-- Servicio especializado a recibir peticiones para envio de correos.
+- Servicio especializado a recibir peticiones para envío de correos.
+- Envía por SMTP (`MAIL_PROVIDER=smtp`, por defecto). En pruebas el servidor SMTP es
+  [Mailpit](https://mailpit.axllent.org/), que captura los correos sin entregarlos, igual que en
+  DOCUMENT-NOTIFICATION-SYSTEM. La implementación original con Amazon SNS sigue disponible con `MAIL_PROVIDER=sns`.
 
 ### Load Balancer (Spring Cloud Gateway)
 - Balanceador de carga que se encargara de distribuir las peticiones enviadas por el batch al servicio de notificaciones, usando el algoritmo Round Robin
@@ -30,7 +34,7 @@ En este trabajo se busca analizar y proponer un sistema capaz de realizar la lec
 ### Servicio configuracion (Spring Cloud Config)
 
 - Servicio que almacena la configuracion de los servicios, funcionando como un middleware entre los microservicios y el repositorio, para obtener la configuracion.
-- El repositorio el cual se basara su configuracion para el servicio de notificaciones sera [este]([https://github.com/Rincon10/AYGO-PROYECTO-CONFIG](https://github.com/Rincon10/01-NOTIFICACIONES-MASIVAS-SPRING-CLOUD-CONFIG))
+- La configuración del servicio de notificaciones está en [01-NOTIFICACIONES-MASIVAS-SPRING-CLOUD-CONFIG](https://github.com/Rincon10/01-NOTIFICACIONES-MASIVAS-SPRING-CLOUD-CONFIG). Con el perfil `native` se lee desde una carpeta local, sin GitHub.
 
 ## Desarrollo 
 
@@ -42,7 +46,23 @@ A continuación se detalla la configuracion de los proyectos
 2. [Configuración y ejecución servicio gateway](02-api-gateway-service/README.md)
 3. [Configuración y ejecución servicio de configuracion](03-config-service/README.md)
 4. [Configuración y ejecución servicio notificacion](04-notification-service/README.md)
-5. [Configuración y ejecución servicio batch](05-batch-service/README.md)
+
+### Ejecución rápida con Docker (todo el stack + Mailpit)
+
+```bash
+# Clonar este repo y el de configuración lado a lado
+git clone https://github.com/Rincon10/01-NOTIFICACIONES-MASIVAS-SPRING-CLOUD.git
+git clone https://github.com/Rincon10/01-NOTIFICACIONES-MASIVAS-SPRING-CLOUD-CONFIG.git
+cd 01-NOTIFICACIONES-MASIVAS-SPRING-CLOUD
+docker compose up --build -d                          # NOTIFICATION_REPLICAS=3 para escalar
+
+curl -X POST http://localhost:8090/api/notifications -H "Content-Type: application/json"   -d '{"email":"cliente1@mailpit.test","subject":"Factura","message":"Su factura esta disponible"}'
+# Correo en Mailpit: http://localhost:8025   | Eureka: http://localhost:8761
+```
+
+### Documentación adicional
+- [Despliegue en Azure Container Apps con Mailpit](docs/DESPLIEGUE-AZURE.md)
+- [Benchmark comparativo de las tres alternativas](docs/BENCHMARK-COMPARATIVO.md)
 
 ### Video Funcionamiento Arquitectura propuesta
 

@@ -1,0 +1,30 @@
+# CLAUDE.md
+
+Alternativa **microservicios síncronos (Spring Cloud)** del sistema de notificaciones masivas (tesis de maestría).
+Alternativas hermanas: `02-NOTIFICACIONES-MASIVAS-SPRING-BATCH` (lotes) y `DOCUMENT-NOTIFICATION-SYSTEM` (eventos).
+
+## Estructura
+- `01-discovery-service` (Eureka, 8761), `02-api-gateway-service` (8090), `03-config-service` (8888),
+  `04-notification-service` (envío SMTP/Mailpit o SNS). Cada carpeta es un proyecto Maven independiente (no hay pom raíz).
+- Configuración remota en el repo hermano `01-NOTIFICACIONES-MASIVAS-SPRING-CLOUD-CONFIG`. Las propiedades remotas
+  tienen prioridad sobre las locales, por eso allí se usan placeholders `${VAR:default}`.
+
+## Build y pruebas (sin Docker)
+- Java 21 y Maven. Compilar o probar cada servicio desde su carpeta: `mvn -B test`.
+- `04-notification-service` prueba el envío real por SMTP con GreenMail (en memoria): no requiere Mailpit.
+- Las pruebas desactivan Eureka y Config (`eureka.client.enabled=false`, `spring.cloud.config.enabled=false`).
+- `03-config-service` se prueba con `-Dspring.profiles.active=native` si no hay acceso a GitHub.
+
+## Ejecución completa
+- `docker compose up --build -d` levanta Mailpit, Eureka, Config (perfil native), Gateway y notification-service.
+- Escalar: `NOTIFICATION_REPLICAS=3 docker compose up -d`.
+- Mailpit: UI/API en `:8025`, SMTP en `:1025`. Conteo: `GET /api/v1/messages?limit=1` → `total`. Vaciar: `DELETE /api/v1/messages`.
+
+## Benchmark
+- Protocolo: `docs/BENCHMARK-COMPARATIVO.md`. Script: `scripts/benchmark.sh <threads> <loops> <topologia> [rep]` (requiere `jmeter` y python).
+- Distinguir siempre aceptación HTTP (JTL) de entrega final (Mailpit).
+
+## Convenciones
+- Commits solo a nombre del autor (Ivan Camilo Rincon), sin líneas Co-Authored-By.
+- Trabajo en ramas `feature/*`; el autor hace el merge a `master`.
+- Textos y documentación en español.
