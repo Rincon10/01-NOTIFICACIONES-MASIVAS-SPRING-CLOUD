@@ -44,6 +44,8 @@ BASE_URL="${BASE_URL:-http://localhost:8090}"
 MP="${MP:-http://localhost:8025}"
 EUREKA_URL="${EUREKA_URL:-}"            # p. ej. http://localhost:8761 (en Azure el ingress de Eureka es interno)
 MAIL_DOMAIN="${MAIL_DOMAIN:-mailpit.test}"
+# Documento adjunto, como en la arquitectura de eventos: PDF (default), HTML o NONE (correo sin adjunto).
+DOCUMENT_TYPE="${DOCUMENT_TYPE:-PDF}"
 RESULTS_DIR="${RESULTS_DIR:-$HERE/configuracion-servicios}"
 export HEAP="${HEAP:--Xms1g -Xmx2g}"
 # python3 en Linux / Claude Code; "python" en Windows (Git Bash)
@@ -75,7 +77,7 @@ rm -rf "$OUT/report" "$OUT/results.jtl"; mkdir -p "$OUT"
 
 start=$(date +%s)
 jmeter -n -t "$HERE/$JMX" \
-  -JbaseUrl="$BASE_URL" -JmailDomain="$MAIL_DOMAIN" \
+  -JbaseUrl="$BASE_URL" -JmailDomain="$MAIL_DOMAIN" -JdocumentType="$DOCUMENT_TYPE" \
   -Jconfig="$CONFIG" -JresultsDir="$RESULTS_DIR" -Jsample_variables=instance \
   -l "$OUT/results.jtl" -e -o "$OUT/report"
 jm_end=$(date +%s)
@@ -130,6 +132,6 @@ if [ "$ok" -lt "$total" ]; then echo "   !! PERDIDAS: $((total - ok)) peticiones
 
 # una linea por escalon para la tabla final
 SUMMARY="$RESULTS_DIR/escalera.csv"
-[ -f "$SUMMARY" ] || echo "config,total,threads,loops,seg_jmeter,seg_drenaje,http_ok,codigos,correos,replicas_atendieron,lb_mode,imagen,fecha,nota" > "$SUMMARY"
-echo "$CONFIG,$total,$threads,$loops,$((jm_end - start)),$((drain_end - jm_end)),$ok,$codes,$got,$ninst,${LB_MODE:-local},${IMAGE_TAG:-local},$(date +%Y-%m-%dT%H:%M:%S),${NOTA:-}" >> "$SUMMARY"
+[ -f "$SUMMARY" ] || echo "config,total,threads,loops,seg_jmeter,seg_drenaje,http_ok,codigos,correos,replicas_atendieron,documento,lb_mode,imagen,fecha,nota" > "$SUMMARY"
+echo "$CONFIG,$total,$threads,$loops,$((jm_end - start)),$((drain_end - jm_end)),$ok,$codes,$got,$ninst,$DOCUMENT_TYPE,${LB_MODE:-local},${IMAGE_TAG:-local},$(date +%Y-%m-%dT%H:%M:%S),${NOTA:-}" >> "$SUMMARY"
 echo "-- fila agregada a $SUMMARY"

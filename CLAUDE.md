@@ -33,6 +33,8 @@ Alternativas hermanas: `02-NOTIFICACIONES-MASIVAS-SPRING-BATCH` (lotes) y `DOCUM
   `ENV_FILE=azure.env ./run-escalon.sh ...`. `LB_MODE=eureka|aca` decide quién balancea gateway → notification.
 - Prueba local sin Docker: Eureka + gateway + réplicas con `--CONTAINER_APP_REPLICA_NAME=<nombre>` distinto + un SMTP.
 - Distinguir siempre aceptación HTTP (JTL) de entrega final (Mailpit).
+- Cada petición de carga genera y adjunta un PDF (`documentType`, igual que la arquitectura de eventos).
+  `DOCUMENT_TYPE=NONE ./run-escalon.sh ...` mide sin documento. No quitar el base64 forzado del adjunto.
 
 ## Convenciones
 - Commits solo a nombre del autor (Ivan Camilo Rincon), sin líneas Co-Authored-By.

@@ -103,6 +103,7 @@ TEMPLATE = """<?xml version="1.0" encoding="UTF-8"?>
                 <stringProp name="Argument.value">{{
   "email": "cliente${{__counter(FALSE,)}}@${{MAIL_DOMAIN}}",
   "subject": "Notificacion de factura",
+  "documentType": "${{DOCUMENT_TYPE}}",
   "message": "Estimado cliente, su factura del periodo 2026-01 por valor de $2.468,00 ya se encuentra disponible. Referencia: ${{__UUID()}}. Este es un mensaje automatico, por favor no responder."
 }}</stringProp>
                 <stringProp name="Argument.metadata">=</stringProp>
@@ -209,6 +210,7 @@ def args(threads, ramp, loops):
     values = [
         ("BASE_URL", "baseUrl", "http://localhost:8090"),
         ("MAIL_DOMAIN", "mailDomain", "mailpit.test"),
+        ("DOCUMENT_TYPE", "documentType", "PDF"),
         ("THREADS", "threads", threads),
         ("RAMP_UP", "rampUp", ramp),
         ("LOOPS", "loops", loops),

@@ -18,4 +18,6 @@ public class NotificationResponse {
     private String message;
     /** Replica que atendio la peticion: permite verificar el balanceo de carga en las pruebas. */
     private String instance;
+    /** Identificador del documento adjunto; null si la notificacion no lleva documento. */
+    private String documentId;
 }

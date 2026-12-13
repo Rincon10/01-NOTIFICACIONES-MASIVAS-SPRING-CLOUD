@@ -26,7 +26,14 @@ Las tres envían los correos por SMTP al **mismo Mailpit**, así que el número 
 - **Recursos por contenedor:** 0.5 vCPU y 1 GiB, igual que en la tesis (tabla de entorno experimental). En local, con `deploy.resources.limits` de docker compose.
 - **Mailpit:** una réplica de 0.5 vCPU y 1 GiB con `MP_MAX_MESSAGES` mayor al volumen máximo. Se vacía antes de cada corrida (`DELETE /api/v1/messages`).
 - **Volúmenes:** 500, 2.000, 5.000 y 20.000 notificaciones (los mismos de la tesis).
-- **Mensaje:** el mismo asunto y un cuerpo de tamaño similar, sin adjuntos. Si EDA adjunta el documento generado, eso se declara como diferencia del flujo.
+- **Mensaje y documento:** el mismo asunto, un cuerpo de tamaño similar y **el mismo documento adjunto**. Cada
+  petición genera un PDF de una página con la misma lógica que `ContentGeneratorImpl` de la arquitectura de eventos
+  (`DocumentGenerator` en notification-service) y lo adjunta al correo. Así las dos arquitecturas hacen el mismo
+  trabajo por notificación. La diferencia es de diseño, no de carga: en eventos la generación es un microservicio
+  aparte comunicado por Kafka; aquí ocurre en línea, dentro de la petición HTTP, y por eso su costo entra en la
+  latencia que ve el cliente. Para aislar ese costo, el mismo plan se puede correr con `DOCUMENT_TYPE=NONE`.
+  Referencia local (13-dic-2026, 1 gateway y 2 réplicas, 2.000 peticiones, dos corridas alternadas de cada una):
+  media 6,1–8,0 ms sin documento frente a 9,5–10,1 ms con PDF, y 2.000/2.000 PDF íntegros en el SMTP.
 - **Región y red:** el sistema, Mailpit y el generador de carga van en la misma región de Azure.
 - **Versiones:** se registra el commit de cada repositorio en cada corrida.
 

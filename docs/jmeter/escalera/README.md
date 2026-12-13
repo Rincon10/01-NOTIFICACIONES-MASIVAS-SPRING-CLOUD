@@ -32,10 +32,14 @@ Content-Type: application/json
 {
   "email": "cliente${__counter(FALSE,)}@mailpit.test",
   "subject": "Notificacion de factura",
+  "documentType": "PDF",
   "message": "Estimado cliente, su factura ... Referencia: ${__UUID()} ..."
 }
 ```
 
+- `documentType` (variable `DOCUMENT_TYPE`, default `PDF`) hace que notification-service genere el documento y lo
+  adjunte, igual que la arquitectura de eventos. `DOCUMENT_TYPE=HTML` adjunta HTML; `DOCUMENT_TYPE=NONE` envía el
+  correo sin adjunto y sirve para medir cuánto cuesta generar el documento. La respuesta trae `documentId`.
 - El contador global le da a **cada petición un destinatario distinto** (`cliente1@…`, `cliente2@…`). Así los
   duplicados se detectan en Mailpit agrupando por destinatario.
 - Aserciones: código `200` y cuerpo con `Notification sent with message ID`. Un `503` significa que el SMTP
