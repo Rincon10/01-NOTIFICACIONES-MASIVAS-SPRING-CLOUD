@@ -21,7 +21,11 @@ Alternativas hermanas: `02-NOTIFICACIONES-MASIVAS-SPRING-BATCH` (lotes) y `DOCUM
 - Mailpit: UI/API en `:8025`, SMTP en `:1025`. Conteo: `GET /api/v1/messages?limit=1` → `total`. Vaciar: `DELETE /api/v1/messages`.
 
 ## Benchmark
-- Protocolo: `docs/BENCHMARK-COMPARATIVO.md`. Script: `scripts/benchmark.sh <threads> <loops> <topologia> [rep]` (requiere `jmeter` y python).
+- Protocolo: `docs/BENCHMARK-COMPARATIVO.md`.
+- Escalera JMeter por topología (igual a la de DOCUMENT-NOTIFICATION-SYSTEM): `docs/jmeter/escalera/`.
+  `./run-escalon.sh <1-1|2-2|3-6> <NN-total-send-notification.jmx>`; resultados en `configuracion-servicios/<topología>/<total>/`.
+  Los 4 `.jmx` se generan desde una plantilla: si cambias uno, cambia los cuatro igual.
+- Script genérico: `scripts/benchmark.sh <threads> <loops> <topologia> [rep]` (requiere `jmeter` y python).
 - Distinguir siempre aceptación HTTP (JTL) de entrega final (Mailpit).
 
 ## Convenciones

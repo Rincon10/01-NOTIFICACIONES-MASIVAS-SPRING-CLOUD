@@ -25,8 +25,8 @@ now_ms() { $PY -c 'import time; print(int(time.time()*1000))'; }
 
 curl -sf -X DELETE "$MAILPIT_URL/api/v1/messages" >/dev/null
 T0=$(now_ms)
-jmeter -n -t jmeter/send-notification.jmx -Jhost="$GATEWAY_HOST" -Jport="$GATEWAY_PORT" -Jprotocol="$PROTOCOL" \
-  -Jthreads="$THREADS" -Jloops="$LOOPS" -Jrampup="${RAMPUP:-10}" -l "$JTL" >/dev/null
+jmeter -n -t docs/jmeter/send-notification.jmx -JbaseUrl="$PROTOCOL://$GATEWAY_HOST:$GATEWAY_PORT" -JresultsDir=results \
+  -Jthreads="$THREADS" -Jloops="$LOOPS" -JrampUp="${RAMPUP:-10}" -l "$JTL" >/dev/null
 T_JM=$(now_ms)
 
 LAST=-1
@@ -43,6 +43,7 @@ import csv, sys
 ok = err = 0
 with open(sys.argv[1]) as f:
     for row in csv.DictReader(f):
+        if row.get("label") != "POST /api/notifications": continue
         if row.get("success") == "true": ok += 1
         else: err += 1
 print(ok, err)

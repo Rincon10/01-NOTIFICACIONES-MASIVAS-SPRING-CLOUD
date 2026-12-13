@@ -36,9 +36,9 @@ Las alternativas no tienen los mismos componentes. Por eso la comparación se ha
 
 | Nivel | SB (Spring Batch) | SC (Spring Cloud) | EDA (eventos) |
 |---|---|---|---|
-| **N1** | 1 instancia, `gridSize=1` | gateway 1, notification 1 | 1-1-1 |
-| **N2** | 1 instancia `gridSize=4`, o 2 instancias (`shardCount=2`) | gateway 2, notification 2 | 2-2-2 |
-| **N3** | 3 instancias (`shardCount=3`) con `gridSize=2` cada una | gateway 3, notification 6 | 3-6-6 |
+| **N1** | 1 instancia, `gridSize=1` | `1-1` (gateway 1, notification 1) | 1-1-1 |
+| **N2** | 1 instancia `gridSize=4`, o 2 instancias (`shardCount=2`) | `2-2` (gateway 2, notification 2) | 2-2-2 |
+| **N3** | 3 instancias (`shardCount=3`) con `gridSize=2` cada una | `3-6` (gateway 3, notification 6) | 3-6-6 |
 | Soporte fijo | PostgreSQL | Eureka, Config Server | Kafka, Schema Registry, PostgreSQL |
 
 > SB escala de dos formas: con hilos dentro del contenedor (particionado local, limitado por la vCPU) y repartiendo el rango de ids entre instancias (`shardIndex`/`shardCount`). La forma distribuida "nativa" de Spring Batch es el particionado remoto (manager/worker sobre mensajería o BD, ref. [37] de la tesis). La implementación actual usa particiones locales con sharding estático entre instancias, y así debe describirse en el documento.
@@ -107,9 +107,15 @@ Buenas prácticas:
 # SB (repo 02-NOTIFICACIONES-MASIVAS-SPRING-BATCH)
 ./scripts/benchmark.sh 20000 4 1            # volumen, gridSize, repetición
 
-# SC (este repo); threads × loops = volumen
-./scripts/benchmark.sh 40 500 N1 1          # 20.000 notificaciones, topología N1, repetición 1
+# SC (este repo): escalera por topología, igual que en el repo de eventos
+cd docs/jmeter/escalera
+NOTA=rep1 ./run-escalon.sh 1-1 04-20000-send-notification.jmx
+# o el script genérico: threads × loops = volumen
+./scripts/benchmark.sh 40 500 1-1 1
 ```
+
+La escalera de Spring Cloud ([`docs/jmeter/escalera/`](jmeter/escalera/README.md)) usa los mismos hilos, rampas
+y loops que la de eventos, y deja los resultados en `configuracion-servicios/<topología>/<tamaño>/`.
 
 Cada script vacía Mailpit, lanza la carga, espera la entrega y agrega una línea a `results/*.csv`. Para EDA se reutiliza `docs/jmeter/create-document.jmx` del repositorio DOCUMENT-NOTIFICATION-SYSTEM con el mismo procedimiento de conteo en Mailpit.
 

@@ -63,6 +63,7 @@ curl -X POST http://localhost:8090/api/notifications -H "Content-Type: applicati
 ### Documentación adicional
 - [Despliegue en Azure Container Apps con Mailpit](docs/DESPLIEGUE-AZURE.md)
 - [Benchmark comparativo de las tres alternativas](docs/BENCHMARK-COMPARATIVO.md)
+- [Escalera de pruebas JMeter por topología (1-1, 2-2, 3-6)](docs/jmeter/escalera/README.md)
 
 ### Video Funcionamiento Arquitectura propuesta
 
