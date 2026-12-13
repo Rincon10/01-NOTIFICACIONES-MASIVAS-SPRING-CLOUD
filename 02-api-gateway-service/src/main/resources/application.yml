@@ -3,7 +3,10 @@ spring:
     gateway:
       routes:
         - id: notification-service
-          uri: lb://notification-service
+          # lb:// = balanceo del lado del cliente con Eureka (por defecto).
+          # En Azure Container Apps se puede usar el ingress interno (http://notification-service)
+          # si las IPs registradas en Eureka no son alcanzables entre apps.
+          uri: ${NOTIFICATION_URI:lb://notification-service}
           predicates:
             - Path=/api/notifications/**
           filters:

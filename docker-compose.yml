@@ -1,0 +1,74 @@
+# Arquitectura de microservicios sincronos (Spring Cloud) + Mailpit como servidor SMTP de pruebas.
+#
+#   docker compose up --build                                   # 1 replica de notification-service
+#   NOTIFICATION_REPLICAS=3 docker compose up --build -d        # topologia con 3 replicas
+#
+# Endpoints:
+#   Gateway (entrada de la carga) : http://localhost:8090/api/notifications
+#   Eureka                        : http://localhost:8761
+#   Config server                 : http://localhost:8888/notification-service/dev
+#   Mailpit UI / API              : http://localhost:8025  (SMTP interno: mailpit:1025)
+
+services:
+  mailpit:
+    image: axllent/mailpit:v1.21
+    ports:
+      - "8025:8025"   # UI web + API REST (conteo de correos para el benchmark)
+      - "1025:1025"   # SMTP, expuesto para pruebas desde el host
+    environment:
+      MP_MAX_MESSAGES: ${MP_MAX_MESSAGES:-50000}
+      MP_SMTP_AUTH_ACCEPT_ANY: "true"
+      MP_SMTP_AUTH_ALLOW_INSECURE: "true"
+    networks: [spring-cloud]
+
+  discovery-service:
+    build: ./01-discovery-service
+    ports: ["8761:8761"]
+    networks: [spring-cloud]
+
+  config-service:
+    build: ./03-config-service
+    ports: ["8888:8888"]
+    environment:
+      SPRING_PROFILES_ACTIVE: ${CONFIG_PROFILE:-native}
+      CONFIG_NATIVE_LOCATIONS: file:/config-repo
+      CONFIG_GIT_LABEL: ${CONFIG_GIT_LABEL:-master}
+    volumes:
+      - ${CONFIG_REPO_PATH:-../01-NOTIFICACIONES-MASIVAS-SPRING-CLOUD-CONFIG}:/config-repo:ro
+    networks: [spring-cloud]
+
+  api-gateway-service:
+    build: ./02-api-gateway-service
+    ports: ["8090:8090"]
+    depends_on: [discovery-service]
+    environment:
+      URL_EUREKA_SERVER: http://discovery-service:8761/eureka
+    networks: [spring-cloud]
+    restart: on-failure
+
+  notification-service:
+    build: ./04-notification-service
+    # Sin puerto en el host: permite escalar. Se accede por el gateway.
+    expose: ["8080"]
+    depends_on: [discovery-service, config-service, mailpit]
+    environment:
+      PORT: 8080
+      SPRING_PROFILES_ACTIVE: ${NOTIFICATION_PROFILE:-dev}
+      CONFIG_SERVER_URL: http://config-service:8888
+      URL_EUREKA_SERVER: http://discovery-service:8761/eureka
+      MAIL_PROVIDER: ${MAIL_PROVIDER:-smtp}
+      MAIL_FROM: ${MAIL_FROM:-no-reply@notificaciones.local}
+      MAIL_HOST: ${MAIL_HOST:-mailpit}
+      MAIL_PORT: ${MAIL_PORT:-1025}
+      MAIL_USERNAME: ${MAIL_USERNAME:-}
+      MAIL_PASSWORD: ${MAIL_PASSWORD:-}
+      MAIL_SMTP_AUTH: ${MAIL_SMTP_AUTH:-false}
+      MAIL_SMTP_STARTTLS_ENABLE: ${MAIL_SMTP_STARTTLS_ENABLE:-false}
+    networks: [spring-cloud]
+    restart: on-failure
+    deploy:
+      replicas: ${NOTIFICATION_REPLICAS:-1}
+
+networks:
+  spring-cloud:
+    name: spring-cloud

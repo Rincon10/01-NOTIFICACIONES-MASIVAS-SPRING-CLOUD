@@ -99,3 +99,9 @@ fabric.properties
 
 *.iml
 /.metadata/
+
+# Variables locales
+.env
+
+# Resultados locales del benchmark
+results/

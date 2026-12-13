@@ -1,6 +1,7 @@
 package com.escuelaing.edu.co.distribuited_systems.notification_service.config;
 
 import com.escuelaing.edu.co.distribuited_systems.notification_service.config.data.AWSConfigData;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import software.amazon.awssdk.auth.credentials.AwsCredentialsProvider;
@@ -24,6 +25,7 @@ public class BeanConfiguration {
 
 
     @Bean
+    @ConditionalOnProperty(name = "notification.mail.provider", havingValue = "sns")
     public SnsClient snsClient() {
         AwsCredentialsProvider credentialsProvider = StaticCredentialsProvider.create(
                 AwsSessionCredentials.create(
