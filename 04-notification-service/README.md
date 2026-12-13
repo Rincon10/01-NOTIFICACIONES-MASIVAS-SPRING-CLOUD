@@ -1,5 +1,36 @@
 # Notification service
 
+Recibe `POST /api/notifications` (`{"email","subject","message"}`) y envía el correo de forma
+**síncrona**: responde `200` cuando el servidor SMTP aceptó el mensaje, o `503` si falló.
+
+## Proveedor de correo
+
+| Variable | Default | Descripción |
+|---|---|---|
+| `MAIL_PROVIDER` | `smtp` | `smtp` (Mailpit, Gmail o cualquier SMTP) o `sns` (Amazon SNS, implementación original) |
+| `MAIL_HOST` / `MAIL_PORT` | `localhost` / `1025` | Servidor SMTP. Mailpit escucha en 1025 sin autenticación |
+| `MAIL_SMTP_AUTH` / `MAIL_SMTP_STARTTLS_ENABLE` | `false` / `false` | En `true` para Gmail (`smtp.gmail.com:587`) |
+| `MAIL_USERNAME` / `MAIL_PASSWORD` | vacío | Credenciales SMTP (solo si hay autenticación) |
+| `MAIL_FROM` | `no-reply@notificaciones.local` | Remitente |
+| `MAIL_DEFAULT_SUBJECT` | `Notificacion` | Asunto cuando la petición no trae uno |
+
+Ejecución local con Mailpit:
+
+```bash
+docker run -d -p 8025:8025 -p 1025:1025 axllent/mailpit:v1.21
+mvn spring-boot:run -Dspring-boot.run.arguments="--eureka.client.enabled=false --server.port=8080"
+curl -X POST localhost:8080/api/notifications -H "Content-Type: application/json"   -d '{"email":"a@mailpit.test","subject":"Hola","message":"Prueba"}'
+# http://localhost:8025
+```
+
+Métricas para el benchmark (actuator): `notifications.sent`, `notifications.failed` y
+`notifications.smtp.send` (percentiles) en `/actuator/metrics` y `/actuator/prometheus`.
+
+Pruebas: `mvn test` levanta un SMTP en memoria (GreenMail), así que no necesita Docker ni Mailpit.
+
+## Implementación original con Amazon SNS (`MAIL_PROVIDER=sns`)
+
+
 lo primero que haremos sera crear el topic en SNS de aws 
 ![alt text](../docs/images/04-notification-service/02-creacion-topic.png)
 

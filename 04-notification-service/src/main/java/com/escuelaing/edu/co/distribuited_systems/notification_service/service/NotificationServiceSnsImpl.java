@@ -3,6 +3,7 @@ package com.escuelaing.edu.co.distribuited_systems.notification_service.service;
 import com.escuelaing.edu.co.distribuited_systems.notification_service.config.data.SNSConfigData;
 import com.escuelaing.edu.co.distribuited_systems.notification_service.dto.NotificationRequest;
 import com.escuelaing.edu.co.distribuited_systems.notification_service.dto.NotificationResponse;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import software.amazon.awssdk.services.sns.SnsClient;
@@ -17,6 +18,7 @@ import java.util.Optional;
  * @since 12/5/2024
  */
 @Service
+@ConditionalOnProperty(name = "notification.mail.provider", havingValue = "sns")
 public class NotificationServiceSnsImpl implements NotificationService {
 
     private final SnsClient snsClient;
@@ -33,7 +35,7 @@ public class NotificationServiceSnsImpl implements NotificationService {
         PublishRequest publishRequest = PublishRequest.builder()
                 .topicArn(snsConfigData.getTopic())
                 .message(request.getMessage())
-                .subject(Optional.ofNullable(snsConfigData.getTopicDefaultSubject()).orElse(request.getSubject()))
+                .subject(Optional.ofNullable(request.getSubject()).orElse(snsConfigData.getTopicDefaultSubject()))
                 .build();
 
         NotificationResponse notificationResponse = null;
