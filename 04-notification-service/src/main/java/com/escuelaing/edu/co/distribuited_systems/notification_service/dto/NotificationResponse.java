@@ -16,4 +16,6 @@ import org.springframework.http.HttpStatusCode;
 public class NotificationResponse {
     private HttpStatusCode httpStatusCode;
     private String message;
+    /** Replica que atendio la peticion: permite verificar el balanceo de carga en las pruebas. */
+    private String instance;
 }

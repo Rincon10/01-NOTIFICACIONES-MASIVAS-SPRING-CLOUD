@@ -63,6 +63,7 @@ class NotificationServiceApplicationTests {
         ResponseEntity<String> response = restTemplate.postForEntity("/api/notifications", request, String.class);
 
         assertThat(response.getStatusCode()).isEqualTo(HttpStatus.OK);
+        assertThat(response.getBody()).contains("\"instance\":\"");
         MimeMessage[] received = greenMail.getReceivedMessages();
         assertThat(received).hasSize(1);
         assertThat(received[0].getSubject()).isEqualTo("Factura");

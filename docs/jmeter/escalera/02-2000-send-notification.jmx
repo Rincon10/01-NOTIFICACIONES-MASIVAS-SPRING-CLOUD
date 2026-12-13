@@ -2,7 +2,7 @@
 <jmeterTestPlan version="1.2" properties="5.0" jmeter="5.6.3">
   <hashTree>
     <TestPlan guiclass="TestPlanGui" testclass="TestPlan" testname="Escalon 2000 - 20 hilos x 100 loops (rampUp 40s) - concurrencia sostenida" enabled="true">
-      <stringProp name="TestPlan.comments">Prueba de carga de POST /api/notifications a traves del gateway (Spring Cloud). Envio sincrono: cada 200 significa que el SMTP (Mailpit) ya acepto el correo. Todo se parametriza con -J en modo CLI. Ver docs/jmeter/escalera/README.md</stringProp>
+      <stringProp name="TestPlan.comments">Prueba de carga de POST /api/notifications a traves del gateway (Spring Cloud). Envio sincrono: cada 200 significa que el SMTP (Mailpit) ya acepto el correo. Todo se parametriza con -J en modo CLI. Con -Jsample_variables=instance el CSV agrega la replica que atendio cada peticion (verificacion del balanceo). Ver docs/jmeter/escalera/README.md</stringProp>
       <boolProp name="TestPlan.functional_mode">false</boolProp>
       <boolProp name="TestPlan.tearDown_on_shutdown">true</boolProp>
       <boolProp name="TestPlan.serialize_threadgroups">false</boolProp>
@@ -173,6 +173,13 @@
             <boolProp name="Assertion.assume_success">false</boolProp>
             <intProp name="Assertion.test_type">16</intProp>
           </ResponseAssertion>
+          <hashTree/>
+          <JSONPostProcessor guiclass="JSONPostProcessorGui" testclass="JSONPostProcessor" testname="extraer instance (replica que atendio)" enabled="true">
+            <stringProp name="JSONPostProcessor.referenceNames">instance</stringProp>
+            <stringProp name="JSONPostProcessor.jsonPathExprs">$.instance</stringProp>
+            <stringProp name="JSONPostProcessor.match_numbers">1</stringProp>
+            <stringProp name="JSONPostProcessor.defaultValues">SIN_INSTANCIA</stringProp>
+          </JSONPostProcessor>
           <hashTree/>
           <UniformRandomTimer guiclass="UniformRandomTimerGui" testclass="UniformRandomTimer" testname="think time" enabled="true">
             <stringProp name="ConstantTimer.delay">${THINK_TIME}</stringProp>

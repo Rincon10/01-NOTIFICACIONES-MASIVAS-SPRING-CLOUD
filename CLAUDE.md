@@ -26,6 +26,12 @@ Alternativas hermanas: `02-NOTIFICACIONES-MASIVAS-SPRING-BATCH` (lotes) y `DOCUM
   `./run-escalon.sh <1-1|2-2|3-6> <NN-total-send-notification.jmx>`; resultados en `configuracion-servicios/<topología>/<total>/`.
   Los 4 `.jmx` se generan desde una plantilla: si cambias uno, cambia los cuatro igual.
 - Script genérico: `scripts/benchmark.sh <threads> <loops> <topologia> [rep]` (requiere `jmeter` y python).
+- La carga entra SIEMPRE por el gateway (balanceador), nunca directo a notification-service. La respuesta trae
+  `instance` (réplica) y `run-escalon.sh` deja `distribucion-instancias.txt` como evidencia del balanceo.
+- Nube: `azure/deploy.sh` (build en ACR, apps, prueba de humo, genera `docs/jmeter/escalera/azure.env`),
+  `azure/scale.sh <1-1|2-2|3-6>` (escala y espera a que el gateway reparta entre todas), y luego
+  `ENV_FILE=azure.env ./run-escalon.sh ...`. `LB_MODE=eureka|aca` decide quién balancea gateway → notification.
+- Prueba local sin Docker: Eureka + gateway + réplicas con `--CONTAINER_APP_REPLICA_NAME=<nombre>` distinto + un SMTP.
 - Distinguir siempre aceptación HTTP (JTL) de entrega final (Mailpit).
 
 ## Convenciones

@@ -100,9 +100,10 @@ az containerapp update -g $RG -n notification-service --min-replicas 6 --max-rep
 az containerapp list -g $RG --query "[].{n:name, min:properties.template.scale.minReplicas, max:properties.template.scale.maxReplicas, s:properties.runningStatus}" -o table
 ```
 
-Antes de cada escalón, espera a que la revisión vieja desaparezca y a que las réplicas nuevas estén **UP en
-Eureka** (el gateway refresca el registro cada 5 s). Si hay menos instancias registradas que réplicas, el
-gateway balancea entre menos de las que crees. `run-escalon.sh` las cuenta si defines `EUREKA_URL`.
+Lo más simple es usar **`./azure/scale.sh <topología>`** (desde la raíz del repo). Hace estos `update`, espera a
+que las réplicas estén Running y manda peticiones de calentamiento por el gateway hasta ver responder a **todas**
+las réplicas de notification-service. Sin ese paso, el gateway puede estar repartiendo entre menos réplicas de las
+que dice la topología, porque las nuevas tardan en registrarse en Eureka.
 
 **En local con docker compose** solo se escala notification-service (`NOTIFICATION_REPLICAS=6 docker compose up -d`),
 porque el gateway publica el puerto 8090 en el host y no admite varias réplicas. Sirve para validar el flujo,
@@ -117,18 +118,65 @@ cd docs/jmeter/escalera
 # Local (docker compose up -d en la raíz del repo)
 ./run-escalon.sh 1-1 01-500-send-notification.jmx
 
-# Azure
-export BASE_URL=https://api-gateway-service.<env>.<region>.azurecontainerapps.io
-export MP=https://mailpit.<env>.<region>.azurecontainerapps.io
-./run-escalon.sh 1-1 01-500-send-notification.jmx
-./run-escalon.sh 1-1 02-2000-send-notification.jmx
-./run-escalon.sh 1-1 03-5000-send-notification.jmx
-./run-escalon.sh 1-1 04-20000-send-notification.jmx
-# escalar a 2-2, esperar a Eureka, repetir; luego 3-6
+# Azure: azure.env lo genera ./azure/deploy.sh (BASE_URL del gateway, MP, AZ_RG, LB_MODE, tag de imagen)
+ENV_FILE=azure.env ./run-escalon.sh 1-1 01-500-send-notification.jmx
+ENV_FILE=azure.env ./run-escalon.sh 1-1 02-2000-send-notification.jmx
+ENV_FILE=azure.env ./run-escalon.sh 1-1 03-5000-send-notification.jmx
+ENV_FILE=azure.env ./run-escalon.sh 1-1 04-20000-send-notification.jmx
+(cd ../../.. && ./azure/scale.sh 2-2)     # repetir; luego 3-6
 ```
 
-Variables opcionales del script: `BASE_URL`, `MP` (URL de Mailpit), `EUREKA_URL`, `MAIL_DOMAIN`, `HEAP`,
-`RESULTS_DIR` y `NOTA` (texto libre que queda en la fila de `escalera.csv`).
+Flujo completo de despliegue y pruebas en la nube: [`../../DESPLIEGUE-AZURE.md`](../../DESPLIEGUE-AZURE.md).
+
+### Evidencia del balanceo
+
+Cada respuesta trae `"instance"`, la réplica que la atendió. `run-escalon.sh` le pasa a JMeter
+`-Jsample_variables=instance`, así que el CSV de cada corrida tiene esa columna, y deja un
+`<total>/distribucion-instancias.txt`:
+
+```
+replica,peticiones,porcentaje
+notification-a,250,50.0
+notification-b,250,50.0
+```
+
+Si atienden menos réplicas que las de la topología, el script lo advierte y la fila de `escalera.csv` lo registra
+en `replicas_atendieron`. Ese escalón no representa la topología. Desde la GUI de JMeter, la columna aparece si
+agregas `sample_variables=instance` a `user.properties`.
+
+Variables opcionales del script: `ENV_FILE`, `BASE_URL`, `MP` (URL de Mailpit), `EUREKA_URL` (local), `AZ_RG`
+(Azure), `MAIL_DOMAIN`, `HEAP`, `RESULTS_DIR` y `NOTA` (texto libre que queda en la fila de `escalera.csv`).
+
+Los `.jmx` se generan con [`generar-planes.py`](generar-planes.py). Si cambias la petición o las aserciones,
+edita el generador y regenera (`python docs/jmeter/escalera/generar-planes.py docs/jmeter`) para que los cinco
+planes sigan siendo iguales.
+
+## Escenario de falla: una réplica cae a mitad de la carga
+
+Responde a la observación del jurado sobre resiliencia no validada. Se lanza un escalón y se detiene una réplica de
+notification-service a mitad de la carga:
+
+```bash
+NOTA=falla-replica ENV_FILE=azure.env ./run-escalon.sh 2-2 02-2000-send-notification.jmx &
+sleep 30 && az containerapp replica list -g $RG -n notification-service --query "[0].name" -o tsv  # elegir una
+# detenerla: reiniciar la revisión o bajar a 1 réplica durante la prueba:
+az containerapp update -g $RG -n notification-service --min-replicas 1 --max-replicas 1
+```
+
+**Prueba local de referencia** (13-dic-2026, 1 gateway, 2 réplicas, escalón 2000, réplica `b` detenida a los 25 s):
+
+| Resultado | Valor |
+|---|---|
+| Respuestas 200 | 1.326 / 2.000 |
+| Respuestas 500 | **674 (33,7 %)**: notificaciones perdidas, nadie las reintenta |
+| Correos en Mailpit | 1.326 (= respuestas 200, sin duplicados) |
+| Duración del escalón | 186 s, inflada por los timeouts de conexión hacia la réplica caída (falta medir la línea base de 2000 sin falla) |
+
+El gateway siguió enviando a la réplica caída hasta que Eureka la expulsó (lease de 90 s por defecto, más el
+refresco de 5 s del gateway). En la arquitectura de eventos, el mismo corte no pierde notificaciones, porque
+quedan en Kafka y el outbox y se procesan al recuperarse. Esta diferencia es la que hay que reportar.
+Las mitigaciones posibles serían un filtro `Retry` en el gateway hacia otra instancia, un lease de Eureka más
+corto o un circuit breaker. No están activadas: cambiarían la arquitectura que se está evaluando.
 
 Para las 3 repeticiones por celda que pide el [benchmark comparativo](../../BENCHMARK-COMPARATIVO.md), corre
 cada escalón tres veces y anota `NOTA=rep1`, `rep2`, `rep3`. La fecha en el nombre del CSV evita sobrescribir.
