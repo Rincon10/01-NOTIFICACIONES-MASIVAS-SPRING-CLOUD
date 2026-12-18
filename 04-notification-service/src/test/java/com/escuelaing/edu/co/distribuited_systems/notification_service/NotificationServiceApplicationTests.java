@@ -4,7 +4,10 @@ import com.escuelaing.edu.co.distribuited_systems.notification_service.dto.Notif
 import com.icegreen.greenmail.configuration.GreenMailConfiguration;
 import com.icegreen.greenmail.junit5.GreenMailExtension;
 import com.icegreen.greenmail.util.ServerSetup;
+import jakarta.mail.BodyPart;
+import jakarta.mail.Part;
 import jakarta.mail.internet.MimeMessage;
+import jakarta.mail.internet.MimeMultipart;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.RegisterExtension;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -17,6 +20,7 @@ import org.springframework.test.context.DynamicPropertySource;
 
 import java.io.IOException;
 import java.net.ServerSocket;
+import java.nio.charset.StandardCharsets;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
@@ -63,6 +67,7 @@ class NotificationServiceApplicationTests {
         ResponseEntity<String> response = restTemplate.postForEntity("/api/notifications", request, String.class);
 
         assertThat(response.getStatusCode()).isEqualTo(HttpStatus.OK);
+        assertThat(response.getBody()).contains("\"instance\":\"");
         MimeMessage[] received = greenMail.getReceivedMessages();
         assertThat(received).hasSize(1);
         assertThat(received[0].getSubject()).isEqualTo("Factura");
@@ -86,5 +91,69 @@ class NotificationServiceApplicationTests {
 
         assertThat(response.getStatusCode()).isEqualTo(HttpStatus.BAD_REQUEST);
         assertThat(greenMail.getReceivedMessages()).isEmpty();
+    }
+
+    @Test
+    void attachesGeneratedPdf() throws Exception {
+        NotificationRequest request = new NotificationRequest("cliente@test.local", "Adjunto su factura", "Factura", "PDF");
+
+        ResponseEntity<String> response = restTemplate.postForEntity("/api/notifications", request, String.class);
+
+        assertThat(response.getStatusCode()).isEqualTo(HttpStatus.OK);
+        assertThat(response.getBody()).containsPattern("\"documentId\":\"[0-9a-f-]{36}\"");
+        BodyPart attachment = attachmentOf(greenMail.getReceivedMessages()[0]);
+        assertThat(attachment.getFileName()).matches("document-[0-9a-f-]{36}\\.pdf");
+        assertThat(attachment.getContentType()).startsWith("application/pdf");
+        byte[] bytes = attachment.getInputStream().readAllBytes();
+        String pdf = new String(bytes, StandardCharsets.ISO_8859_1);
+        // Los offsets de la tabla xref deben apuntar exactamente a cada objeto: prueba que los bytes llegaron intactos.
+        int xref = Integer.parseInt(pdf.substring(pdf.indexOf("startxref\n") + 10, pdf.indexOf("\n%%EOF")));
+        assertThat(pdf.substring(xref)).startsWith("xref\n");
+        assertThat(pdf).doesNotContain("\r");
+        assertThat(pdf).startsWith("%PDF-1.4").contains("Customer ID: cliente@test.local").endsWith("%%EOF\n");
+    }
+
+    @Test
+    void attachesGeneratedHtml() throws Exception {
+        NotificationRequest request = new NotificationRequest("cliente@test.local", "Adjunto", "Factura", "html");
+
+        restTemplate.postForEntity("/api/notifications", request, String.class);
+
+        BodyPart attachment = attachmentOf(greenMail.getReceivedMessages()[0]);
+        assertThat(attachment.getFileName()).endsWith(".html");
+        assertThat(new String(attachment.getInputStream().readAllBytes(), StandardCharsets.UTF_8))
+                .contains("<h1>Document Generated</h1>");
+    }
+
+    @Test
+    void noneMeansNoAttachment() throws Exception {
+        NotificationRequest request = new NotificationRequest("cliente@test.local", "Mensaje", "Asunto", "NONE");
+
+        ResponseEntity<String> response = restTemplate.postForEntity("/api/notifications", request, String.class);
+
+        assertThat(response.getStatusCode()).isEqualTo(HttpStatus.OK);
+        assertThat(response.getBody()).contains("\"documentId\":null");
+        assertThat(greenMail.getReceivedMessages()[0].getContent()).isInstanceOf(String.class);
+    }
+
+    @Test
+    void rejectsUnsupportedDocumentType() {
+        NotificationRequest request = new NotificationRequest("cliente@test.local", "Mensaje", "Asunto", "XLSX");
+
+        ResponseEntity<String> response = restTemplate.postForEntity("/api/notifications", request, String.class);
+
+        assertThat(response.getStatusCode()).isEqualTo(HttpStatus.BAD_REQUEST);
+        assertThat(greenMail.getReceivedMessages()).isEmpty();
+    }
+
+    private static BodyPart attachmentOf(MimeMessage message) throws Exception {
+        MimeMultipart multipart = (MimeMultipart) message.getContent();
+        for (int i = 0; i < multipart.getCount(); i++) {
+            BodyPart part = multipart.getBodyPart(i);
+            if (Part.ATTACHMENT.equalsIgnoreCase(part.getDisposition())) {
+                return part;
+            }
+        }
+        throw new AssertionError("El correo no trae adjunto");
     }
 }

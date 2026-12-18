@@ -18,4 +18,13 @@ public class NotificationRequest {
     private String email;
     private String message;
     private String subject;
+    /**
+     * Documento a generar y adjuntar: PDF o HTML, como en DOCUMENT-NOTIFICATION-SYSTEM.
+     * Si se omite, el correo se envia sin adjunto.
+     */
+    private String documentType;
+
+    public NotificationRequest(String email, String message, String subject) {
+        this(email, message, subject, null);
+    }
 }

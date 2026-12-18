@@ -26,7 +26,14 @@ Las tres envían los correos por SMTP al **mismo Mailpit**, así que el número 
 - **Recursos por contenedor:** 0.5 vCPU y 1 GiB, igual que en la tesis (tabla de entorno experimental). En local, con `deploy.resources.limits` de docker compose.
 - **Mailpit:** una réplica de 0.5 vCPU y 1 GiB con `MP_MAX_MESSAGES` mayor al volumen máximo. Se vacía antes de cada corrida (`DELETE /api/v1/messages`).
 - **Volúmenes:** 500, 2.000, 5.000 y 20.000 notificaciones (los mismos de la tesis).
-- **Mensaje:** el mismo asunto y un cuerpo de tamaño similar, sin adjuntos. Si EDA adjunta el documento generado, eso se declara como diferencia del flujo.
+- **Mensaje y documento:** el mismo asunto, un cuerpo de tamaño similar y **el mismo documento adjunto**. Cada
+  petición genera un PDF de una página con la misma lógica que `ContentGeneratorImpl` de la arquitectura de eventos
+  (`DocumentGenerator` en notification-service) y lo adjunta al correo. Así las dos arquitecturas hacen el mismo
+  trabajo por notificación. La diferencia es de diseño, no de carga: en eventos la generación es un microservicio
+  aparte comunicado por Kafka; aquí ocurre en línea, dentro de la petición HTTP, y por eso su costo entra en la
+  latencia que ve el cliente. Para aislar ese costo, el mismo plan se puede correr con `DOCUMENT_TYPE=NONE`.
+  Referencia local (13-dic-2026, 1 gateway y 2 réplicas, 2.000 peticiones, dos corridas alternadas de cada una):
+  media 6,1–8,0 ms sin documento frente a 9,5–10,1 ms con PDF, y 2.000/2.000 PDF íntegros en el SMTP.
 - **Región y red:** el sistema, Mailpit y el generador de carga van en la misma región de Azure.
 - **Versiones:** se registra el commit de cada repositorio en cada corrida.
 
@@ -36,9 +43,9 @@ Las alternativas no tienen los mismos componentes. Por eso la comparación se ha
 
 | Nivel | SB (Spring Batch) | SC (Spring Cloud) | EDA (eventos) |
 |---|---|---|---|
-| **N1** | 1 instancia, `gridSize=1` | gateway 1, notification 1 | 1-1-1 |
-| **N2** | 1 instancia `gridSize=4`, o 2 instancias (`shardCount=2`) | gateway 2, notification 2 | 2-2-2 |
-| **N3** | 3 instancias (`shardCount=3`) con `gridSize=2` cada una | gateway 3, notification 6 | 3-6-6 |
+| **N1** | 1 instancia, `gridSize=1` | `1-1` (gateway 1, notification 1) | 1-1-1 |
+| **N2** | 1 instancia `gridSize=4`, o 2 instancias (`shardCount=2`) | `2-2` (gateway 2, notification 2) | 2-2-2 |
+| **N3** | 3 instancias (`shardCount=3`) con `gridSize=2` cada una | `3-6` (gateway 3, notification 6) | 3-6-6 |
 | Soporte fijo | PostgreSQL | Eureka, Config Server | Kafka, Schema Registry, PostgreSQL |
 
 > SB escala de dos formas: con hilos dentro del contenedor (particionado local, limitado por la vCPU) y repartiendo el rango de ids entre instancias (`shardIndex`/`shardCount`). La forma distribuida "nativa" de Spring Batch es el particionado remoto (manager/worker sobre mensajería o BD, ref. [37] de la tesis). La implementación actual usa particiones locales con sharding estático entre instancias, y así debe describirse en el documento.
@@ -107,9 +114,15 @@ Buenas prácticas:
 # SB (repo 02-NOTIFICACIONES-MASIVAS-SPRING-BATCH)
 ./scripts/benchmark.sh 20000 4 1            # volumen, gridSize, repetición
 
-# SC (este repo); threads × loops = volumen
-./scripts/benchmark.sh 40 500 N1 1          # 20.000 notificaciones, topología N1, repetición 1
+# SC (este repo): escalera por topología, igual que en el repo de eventos
+cd docs/jmeter/escalera
+NOTA=rep1 ./run-escalon.sh 1-1 04-20000-send-notification.jmx
+# o el script genérico: threads × loops = volumen
+./scripts/benchmark.sh 40 500 1-1 1
 ```
+
+La escalera de Spring Cloud ([`docs/jmeter/escalera/`](jmeter/escalera/README.md)) usa los mismos hilos, rampas
+y loops que la de eventos, y deja los resultados en `configuracion-servicios/<topología>/<tamaño>/`.
 
 Cada script vacía Mailpit, lanza la carga, espera la entrega y agrega una línea a `results/*.csv`. Para EDA se reutiliza `docs/jmeter/create-document.jmx` del repositorio DOCUMENT-NOTIFICATION-SYSTEM con el mismo procedimiento de conteo en Mailpit.
 

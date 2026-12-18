@@ -32,6 +32,13 @@ public class NotificationServiceSnsImpl implements NotificationService {
 
     @Override
     public NotificationResponse sendNotification(NotificationRequest request) {
+        // SNS publica texto en un topico: no admite adjuntos. Los documentos solo se envian por SMTP.
+        if (request.getDocumentType() != null && !request.getDocumentType().isBlank()) {
+            return NotificationResponse.builder()
+                    .httpStatusCode(HttpStatus.NOT_IMPLEMENTED)
+                    .message("Document attachments require notification.mail.provider=smtp")
+                    .build();
+        }
         PublishRequest publishRequest = PublishRequest.builder()
                 .topicArn(snsConfigData.getTopic())
                 .message(request.getMessage())

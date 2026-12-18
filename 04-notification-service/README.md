@@ -1,7 +1,18 @@
 # Notification service
 
-Recibe `POST /api/notifications` (`{"email","subject","message"}`) y envía el correo de forma
+Recibe `POST /api/notifications` (`{"email","subject","message","documentType"}`) y envía el correo de forma
 **síncrona**: responde `200` cuando el servidor SMTP aceptó el mensaje, o `503` si falló.
+
+## Documento adjunto
+
+Si la petición trae `documentType` (`PDF` o `HTML`), el servicio genera el documento en línea y lo adjunta al
+correo (`document-<id>.pdf`). La lógica es la misma de `ContentGeneratorImpl` en DOCUMENT-NOTIFICATION-SYSTEM, para
+que el benchmark compare el mismo trabajo. Sin `documentType`, o con `NONE`, el correo va sin adjunto. Un tipo no
+soportado responde `400`, y con `MAIL_PROVIDER=sns` responde `501`, porque SNS no admite adjuntos.
+
+El adjunto se envía con `Content-Transfer-Encoding: base64` forzado. El PDF es ASCII puro, y si viajara como texto
+el SMTP convertiría los saltos de línea a CRLF y descuadraría la tabla `xref`: el PDF llegaría corrupto. La
+prueba `attachesGeneratedPdf` lo verifica.
 
 ## Proveedor de correo
 
@@ -24,7 +35,7 @@ curl -X POST localhost:8080/api/notifications -H "Content-Type: application/json
 ```
 
 Métricas para el benchmark (actuator): `notifications.sent`, `notifications.failed` y
-`notifications.smtp.send` (percentiles) en `/actuator/metrics` y `/actuator/prometheus`.
+`notifications.smtp.send` y `notifications.document.generate` (percentiles) en `/actuator/metrics` y `/actuator/prometheus`.
 
 Pruebas: `mvn test` levanta un SMTP en memoria (GreenMail), así que no necesita Docker ni Mailpit.
 
