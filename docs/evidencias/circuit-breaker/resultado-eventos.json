@@ -1,0 +1,802 @@
+[
+ {
+  "circuitBreakerName": "notificationCB",
+  "type": "NOT_PERMITTED",
+  "creationTime": "2026-12-18T19:27:33.634462900-05:00[America/Bogota]",
+  "errorMessage": null,
+  "durationInMs": null,
+  "stateTransition": null
+ },
+ {
+  "circuitBreakerName": "notificationCB",
+  "type": "NOT_PERMITTED",
+  "creationTime": "2026-12-18T19:27:34.168064900-05:00[America/Bogota]",
+  "errorMessage": null,
+  "durationInMs": null,
+  "stateTransition": null
+ },
+ {
+  "circuitBreakerName": "notificationCB",
+  "type": "NOT_PERMITTED",
+  "creationTime": "2026-12-18T19:27:34.694849-05:00[America/Bogota]",
+  "errorMessage": null,
+  "durationInMs": null,
+  "stateTransition": null
+ },
+ {
+  "circuitBreakerName": "notificationCB",
+  "type": "NOT_PERMITTED",
+  "creationTime": "2026-12-18T19:27:35.245258700-05:00[America/Bogota]",
+  "errorMessage": null,
+  "durationInMs": null,
+  "stateTransition": null
+ },
+ {
+  "circuitBreakerName": "notificationCB",
+  "type": "NOT_PERMITTED",
+  "creationTime": "2026-12-18T19:27:35.791818800-05:00[America/Bogota]",
+  "errorMessage": null,
+  "durationInMs": null,
+  "stateTransition": null
+ },
+ {
+  "circuitBreakerName": "notificationCB",
+  "type": "NOT_PERMITTED",
+  "creationTime": "2026-12-18T19:27:36.339200900-05:00[America/Bogota]",
+  "errorMessage": null,
+  "durationInMs": null,
+  "stateTransition": null
+ },
+ {
+  "circuitBreakerName": "notificationCB",
+  "type": "NOT_PERMITTED",
+  "creationTime": "2026-12-18T19:27:36.875797800-05:00[America/Bogota]",
+  "errorMessage": null,
+  "durationInMs": null,
+  "stateTransition": null
+ },
+ {
+  "circuitBreakerName": "notificationCB",
+  "type": "NOT_PERMITTED",
+  "creationTime": "2026-12-18T19:27:37.424544900-05:00[America/Bogota]",
+  "errorMessage": null,
+  "durationInMs": null,
+  "stateTransition": null
+ },
+ {
+  "circuitBreakerName": "notificationCB",
+  "type": "NOT_PERMITTED",
+  "creationTime": "2026-12-18T19:27:37.964782200-05:00[America/Bogota]",
+  "errorMessage": null,
+  "durationInMs": null,
+  "stateTransition": null
+ },
+ {
+  "circuitBreakerName": "notificationCB",
+  "type": "NOT_PERMITTED",
+  "creationTime": "2026-12-18T19:27:38.504703300-05:00[America/Bogota]",
+  "errorMessage": null,
+  "durationInMs": null,
+  "stateTransition": null
+ },
+ {
+  "circuitBreakerName": "notificationCB",
+  "type": "NOT_PERMITTED",
+  "creationTime": "2026-12-18T19:27:39.049121-05:00[America/Bogota]",
+  "errorMessage": null,
+  "durationInMs": null,
+  "stateTransition": null
+ },
+ {
+  "circuitBreakerName": "notificationCB",
+  "type": "NOT_PERMITTED",
+  "creationTime": "2026-12-18T19:27:39.568458600-05:00[America/Bogota]",
+  "errorMessage": null,
+  "durationInMs": null,
+  "stateTransition": null
+ },
+ {
+  "circuitBreakerName": "notificationCB",
+  "type": "NOT_PERMITTED",
+  "creationTime": "2026-12-18T19:27:40.104523900-05:00[America/Bogota]",
+  "errorMessage": null,
+  "durationInMs": null,
+  "stateTransition": null
+ },
+ {
+  "circuitBreakerName": "notificationCB",
+  "type": "STATE_TRANSITION",
+  "creationTime": "2026-12-18T19:27:40.445123700-05:00[America/Bogota]",
+  "errorMessage": null,
+  "durationInMs": null,
+  "stateTransition": "OPEN_TO_HALF_OPEN"
+ },
+ {
+  "circuitBreakerName": "notificationCB",
+  "type": "ERROR",
+  "creationTime": "2026-12-18T19:27:40.656875500-05:00[America/Bogota]",
+  "errorMessage": "org.springframework.cloud.gateway.filter.factory.SpringCloudCircuitBreakerFilterFactory$CircuitBreakerStatusCodeException: 503 SERVICE_UNAVAILABLE",
+  "durationInMs": 19,
+  "stateTransition": null
+ },
+ {
+  "circuitBreakerName": "notificationCB",
+  "type": "ERROR",
+  "creationTime": "2026-12-18T19:27:41.214605200-05:00[America/Bogota]",
+  "errorMessage": "org.springframework.cloud.gateway.filter.factory.SpringCloudCircuitBreakerFilterFactory$CircuitBreakerStatusCodeException: 503 SERVICE_UNAVAILABLE",
+  "durationInMs": 11,
+  "stateTransition": null
+ },
+ {
+  "circuitBreakerName": "notificationCB",
+  "type": "STATE_TRANSITION",
+  "creationTime": "2026-12-18T19:27:41.214605200-05:00[America/Bogota]",
+  "errorMessage": null,
+  "durationInMs": null,
+  "stateTransition": "HALF_OPEN_TO_OPEN"
+ },
+ {
+  "circuitBreakerName": "notificationCB",
+  "type": "NOT_PERMITTED",
+  "creationTime": "2026-12-18T19:27:41.753751800-05:00[America/Bogota]",
+  "errorMessage": null,
+  "durationInMs": null,
+  "stateTransition": null
+ },
+ {
+  "circuitBreakerName": "notificationCB",
+  "type": "NOT_PERMITTED",
+  "creationTime": "2026-12-18T19:27:42.292270100-05:00[America/Bogota]",
+  "errorMessage": null,
+  "durationInMs": null,
+  "stateTransition": null
+ },
+ {
+  "circuitBreakerName": "notificationCB",
+  "type": "NOT_PERMITTED",
+  "creationTime": "2026-12-18T19:27:42.811249200-05:00[America/Bogota]",
+  "errorMessage": null,
+  "durationInMs": null,
+  "stateTransition": null
+ },
+ {
+  "circuitBreakerName": "notificationCB",
+  "type": "NOT_PERMITTED",
+  "creationTime": "2026-12-18T19:27:43.344625300-05:00[America/Bogota]",
+  "errorMessage": null,
+  "durationInMs": null,
+  "stateTransition": null
+ },
+ {
+  "circuitBreakerName": "notificationCB",
+  "type": "NOT_PERMITTED",
+  "creationTime": "2026-12-18T19:27:43.893375300-05:00[America/Bogota]",
+  "errorMessage": null,
+  "durationInMs": null,
+  "stateTransition": null
+ },
+ {
+  "circuitBreakerName": "notificationCB",
+  "type": "NOT_PERMITTED",
+  "creationTime": "2026-12-18T19:27:44.404509600-05:00[America/Bogota]",
+  "errorMessage": null,
+  "durationInMs": null,
+  "stateTransition": null
+ },
+ {
+  "circuitBreakerName": "notificationCB",
+  "type": "NOT_PERMITTED",
+  "creationTime": "2026-12-18T19:27:44.921931400-05:00[America/Bogota]",
+  "errorMessage": null,
+  "durationInMs": null,
+  "stateTransition": null
+ },
+ {
+  "circuitBreakerName": "notificationCB",
+  "type": "NOT_PERMITTED",
+  "creationTime": "2026-12-18T19:27:45.460652400-05:00[America/Bogota]",
+  "errorMessage": null,
+  "durationInMs": null,
+  "stateTransition": null
+ },
+ {
+  "circuitBreakerName": "notificationCB",
+  "type": "NOT_PERMITTED",
+  "creationTime": "2026-12-18T19:27:45.988115600-05:00[America/Bogota]",
+  "errorMessage": null,
+  "durationInMs": null,
+  "stateTransition": null
+ },
+ {
+  "circuitBreakerName": "notificationCB",
+  "type": "NOT_PERMITTED",
+  "creationTime": "2026-12-18T19:27:46.525810200-05:00[America/Bogota]",
+  "errorMessage": null,
+  "durationInMs": null,
+  "stateTransition": null
+ },
+ {
+  "circuitBreakerName": "notificationCB",
+  "type": "NOT_PERMITTED",
+  "creationTime": "2026-12-18T19:27:47.074451600-05:00[America/Bogota]",
+  "errorMessage": null,
+  "durationInMs": null,
+  "stateTransition": null
+ },
+ {
+  "circuitBreakerName": "notificationCB",
+  "type": "NOT_PERMITTED",
+  "creationTime": "2026-12-18T19:27:47.606373200-05:00[America/Bogota]",
+  "errorMessage": null,
+  "durationInMs": null,
+  "stateTransition": null
+ },
+ {
+  "circuitBreakerName": "notificationCB",
+  "type": "NOT_PERMITTED",
+  "creationTime": "2026-12-18T19:27:48.139024800-05:00[America/Bogota]",
+  "errorMessage": null,
+  "durationInMs": null,
+  "stateTransition": null
+ },
+ {
+  "circuitBreakerName": "notificationCB",
+  "type": "NOT_PERMITTED",
+  "creationTime": "2026-12-18T19:27:48.669189100-05:00[America/Bogota]",
+  "errorMessage": null,
+  "durationInMs": null,
+  "stateTransition": null
+ },
+ {
+  "circuitBreakerName": "notificationCB",
+  "type": "NOT_PERMITTED",
+  "creationTime": "2026-12-18T19:27:49.220317100-05:00[America/Bogota]",
+  "errorMessage": null,
+  "durationInMs": null,
+  "stateTransition": null
+ },
+ {
+  "circuitBreakerName": "notificationCB",
+  "type": "NOT_PERMITTED",
+  "creationTime": "2026-12-18T19:27:49.756514300-05:00[America/Bogota]",
+  "errorMessage": null,
+  "durationInMs": null,
+  "stateTransition": null
+ },
+ {
+  "circuitBreakerName": "notificationCB",
+  "type": "NOT_PERMITTED",
+  "creationTime": "2026-12-18T19:27:50.289846700-05:00[America/Bogota]",
+  "errorMessage": null,
+  "durationInMs": null,
+  "stateTransition": null
+ },
+ {
+  "circuitBreakerName": "notificationCB",
+  "type": "NOT_PERMITTED",
+  "creationTime": "2026-12-18T19:27:50.825557800-05:00[America/Bogota]",
+  "errorMessage": null,
+  "durationInMs": null,
+  "stateTransition": null
+ },
+ {
+  "circuitBreakerName": "notificationCB",
+  "type": "STATE_TRANSITION",
+  "creationTime": "2026-12-18T19:27:51.227954400-05:00[America/Bogota]",
+  "errorMessage": null,
+  "durationInMs": null,
+  "stateTransition": "OPEN_TO_HALF_OPEN"
+ },
+ {
+  "circuitBreakerName": "notificationCB",
+  "type": "ERROR",
+  "creationTime": "2026-12-18T19:27:51.389957900-05:00[America/Bogota]",
+  "errorMessage": "org.springframework.cloud.gateway.filter.factory.SpringCloudCircuitBreakerFilterFactory$CircuitBreakerStatusCodeException: 503 SERVICE_UNAVAILABLE",
+  "durationInMs": 16,
+  "stateTransition": null
+ },
+ {
+  "circuitBreakerName": "notificationCB",
+  "type": "ERROR",
+  "creationTime": "2026-12-18T19:27:51.944762100-05:00[America/Bogota]",
+  "errorMessage": "org.springframework.cloud.gateway.filter.factory.SpringCloudCircuitBreakerFilterFactory$CircuitBreakerStatusCodeException: 503 SERVICE_UNAVAILABLE",
+  "durationInMs": 19,
+  "stateTransition": null
+ },
+ {
+  "circuitBreakerName": "notificationCB",
+  "type": "STATE_TRANSITION",
+  "creationTime": "2026-12-18T19:27:51.944762100-05:00[America/Bogota]",
+  "errorMessage": null,
+  "durationInMs": null,
+  "stateTransition": "HALF_OPEN_TO_OPEN"
+ },
+ {
+  "circuitBreakerName": "notificationCB",
+  "type": "NOT_PERMITTED",
+  "creationTime": "2026-12-18T19:27:52.493395200-05:00[America/Bogota]",
+  "errorMessage": null,
+  "durationInMs": null,
+  "stateTransition": null
+ },
+ {
+  "circuitBreakerName": "notificationCB",
+  "type": "NOT_PERMITTED",
+  "creationTime": "2026-12-18T19:27:53.027121700-05:00[America/Bogota]",
+  "errorMessage": null,
+  "durationInMs": null,
+  "stateTransition": null
+ },
+ {
+  "circuitBreakerName": "notificationCB",
+  "type": "NOT_PERMITTED",
+  "creationTime": "2026-12-18T19:27:53.573570900-05:00[America/Bogota]",
+  "errorMessage": null,
+  "durationInMs": null,
+  "stateTransition": null
+ },
+ {
+  "circuitBreakerName": "notificationCB",
+  "type": "NOT_PERMITTED",
+  "creationTime": "2026-12-18T19:27:54.119369100-05:00[America/Bogota]",
+  "errorMessage": null,
+  "durationInMs": null,
+  "stateTransition": null
+ },
+ {
+  "circuitBreakerName": "notificationCB",
+  "type": "NOT_PERMITTED",
+  "creationTime": "2026-12-18T19:27:54.659397900-05:00[America/Bogota]",
+  "errorMessage": null,
+  "durationInMs": null,
+  "stateTransition": null
+ },
+ {
+  "circuitBreakerName": "notificationCB",
+  "type": "NOT_PERMITTED",
+  "creationTime": "2026-12-18T19:27:55.200263300-05:00[America/Bogota]",
+  "errorMessage": null,
+  "durationInMs": null,
+  "stateTransition": null
+ },
+ {
+  "circuitBreakerName": "notificationCB",
+  "type": "NOT_PERMITTED",
+  "creationTime": "2026-12-18T19:27:55.724365-05:00[America/Bogota]",
+  "errorMessage": null,
+  "durationInMs": null,
+  "stateTransition": null
+ },
+ {
+  "circuitBreakerName": "notificationCB",
+  "type": "NOT_PERMITTED",
+  "creationTime": "2026-12-18T19:27:56.252322600-05:00[America/Bogota]",
+  "errorMessage": null,
+  "durationInMs": null,
+  "stateTransition": null
+ },
+ {
+  "circuitBreakerName": "notificationCB",
+  "type": "NOT_PERMITTED",
+  "creationTime": "2026-12-18T19:27:56.783005100-05:00[America/Bogota]",
+  "errorMessage": null,
+  "durationInMs": null,
+  "stateTransition": null
+ },
+ {
+  "circuitBreakerName": "notificationCB",
+  "type": "NOT_PERMITTED",
+  "creationTime": "2026-12-18T19:27:57.331677200-05:00[America/Bogota]",
+  "errorMessage": null,
+  "durationInMs": null,
+  "stateTransition": null
+ },
+ {
+  "circuitBreakerName": "notificationCB",
+  "type": "NOT_PERMITTED",
+  "creationTime": "2026-12-18T19:27:57.881730-05:00[America/Bogota]",
+  "errorMessage": null,
+  "durationInMs": null,
+  "stateTransition": null
+ },
+ {
+  "circuitBreakerName": "notificationCB",
+  "type": "NOT_PERMITTED",
+  "creationTime": "2026-12-18T19:27:58.404748400-05:00[America/Bogota]",
+  "errorMessage": null,
+  "durationInMs": null,
+  "stateTransition": null
+ },
+ {
+  "circuitBreakerName": "notificationCB",
+  "type": "NOT_PERMITTED",
+  "creationTime": "2026-12-18T19:27:58.934561600-05:00[America/Bogota]",
+  "errorMessage": null,
+  "durationInMs": null,
+  "stateTransition": null
+ },
+ {
+  "circuitBreakerName": "notificationCB",
+  "type": "NOT_PERMITTED",
+  "creationTime": "2026-12-18T19:27:59.467036-05:00[America/Bogota]",
+  "errorMessage": null,
+  "durationInMs": null,
+  "stateTransition": null
+ },
+ {
+  "circuitBreakerName": "notificationCB",
+  "type": "NOT_PERMITTED",
+  "creationTime": "2026-12-18T19:27:59.998598900-05:00[America/Bogota]",
+  "errorMessage": null,
+  "durationInMs": null,
+  "stateTransition": null
+ },
+ {
+  "circuitBreakerName": "notificationCB",
+  "type": "NOT_PERMITTED",
+  "creationTime": "2026-12-18T19:28:00.547982200-05:00[America/Bogota]",
+  "errorMessage": null,
+  "durationInMs": null,
+  "stateTransition": null
+ },
+ {
+  "circuitBreakerName": "notificationCB",
+  "type": "NOT_PERMITTED",
+  "creationTime": "2026-12-18T19:28:01.081051100-05:00[America/Bogota]",
+  "errorMessage": null,
+  "durationInMs": null,
+  "stateTransition": null
+ },
+ {
+  "circuitBreakerName": "notificationCB",
+  "type": "NOT_PERMITTED",
+  "creationTime": "2026-12-18T19:28:01.631016500-05:00[America/Bogota]",
+  "errorMessage": null,
+  "durationInMs": null,
+  "stateTransition": null
+ },
+ {
+  "circuitBreakerName": "notificationCB",
+  "type": "STATE_TRANSITION",
+  "creationTime": "2026-12-18T19:28:01.954566300-05:00[America/Bogota]",
+  "errorMessage": null,
+  "durationInMs": null,
+  "stateTransition": "OPEN_TO_HALF_OPEN"
+ },
+ {
+  "circuitBreakerName": "notificationCB",
+  "type": "SUCCESS",
+  "creationTime": "2026-12-18T19:28:02.189255900-05:00[America/Bogota]",
+  "errorMessage": null,
+  "durationInMs": 24,
+  "stateTransition": null
+ },
+ {
+  "circuitBreakerName": "notificationCB",
+  "type": "SUCCESS",
+  "creationTime": "2026-12-18T19:28:02.752412600-05:00[America/Bogota]",
+  "errorMessage": null,
+  "durationInMs": 21,
+  "stateTransition": null
+ },
+ {
+  "circuitBreakerName": "notificationCB",
+  "type": "STATE_TRANSITION",
+  "creationTime": "2026-12-18T19:28:02.752412600-05:00[America/Bogota]",
+  "errorMessage": null,
+  "durationInMs": null,
+  "stateTransition": "HALF_OPEN_TO_CLOSED"
+ },
+ {
+  "circuitBreakerName": "notificationCB",
+  "type": "SUCCESS",
+  "creationTime": "2026-12-18T19:28:03.315775900-05:00[America/Bogota]",
+  "errorMessage": null,
+  "durationInMs": 20,
+  "stateTransition": null
+ },
+ {
+  "circuitBreakerName": "notificationCB",
+  "type": "SUCCESS",
+  "creationTime": "2026-12-18T19:28:03.891872-05:00[America/Bogota]",
+  "errorMessage": null,
+  "durationInMs": 19,
+  "stateTransition": null
+ },
+ {
+  "circuitBreakerName": "notificationCB",
+  "type": "SUCCESS",
+  "creationTime": "2026-12-18T19:28:04.467126500-05:00[America/Bogota]",
+  "errorMessage": null,
+  "durationInMs": 16,
+  "stateTransition": null
+ },
+ {
+  "circuitBreakerName": "notificationCB",
+  "type": "SUCCESS",
+  "creationTime": "2026-12-18T19:28:05.035901300-05:00[America/Bogota]",
+  "errorMessage": null,
+  "durationInMs": 22,
+  "stateTransition": null
+ },
+ {
+  "circuitBreakerName": "notificationCB",
+  "type": "SUCCESS",
+  "creationTime": "2026-12-18T19:28:05.612798900-05:00[America/Bogota]",
+  "errorMessage": null,
+  "durationInMs": 21,
+  "stateTransition": null
+ },
+ {
+  "circuitBreakerName": "notificationCB",
+  "type": "SUCCESS",
+  "creationTime": "2026-12-18T19:28:06.154500700-05:00[America/Bogota]",
+  "errorMessage": null,
+  "durationInMs": 12,
+  "stateTransition": null
+ },
+ {
+  "circuitBreakerName": "notificationCB",
+  "type": "SUCCESS",
+  "creationTime": "2026-12-18T19:28:06.710516900-05:00[America/Bogota]",
+  "errorMessage": null,
+  "durationInMs": 16,
+  "stateTransition": null
+ },
+ {
+  "circuitBreakerName": "notificationCB",
+  "type": "SUCCESS",
+  "creationTime": "2026-12-18T19:28:07.269318900-05:00[America/Bogota]",
+  "errorMessage": null,
+  "durationInMs": 18,
+  "stateTransition": null
+ },
+ {
+  "circuitBreakerName": "notificationCB",
+  "type": "SUCCESS",
+  "creationTime": "2026-12-18T19:28:07.828159500-05:00[America/Bogota]",
+  "errorMessage": null,
+  "durationInMs": 17,
+  "stateTransition": null
+ },
+ {
+  "circuitBreakerName": "notificationCB",
+  "type": "SUCCESS",
+  "creationTime": "2026-12-18T19:28:08.373353700-05:00[America/Bogota]",
+  "errorMessage": null,
+  "durationInMs": 18,
+  "stateTransition": null
+ },
+ {
+  "circuitBreakerName": "notificationCB",
+  "type": "SUCCESS",
+  "creationTime": "2026-12-18T19:28:08.919731600-05:00[America/Bogota]",
+  "errorMessage": null,
+  "durationInMs": 13,
+  "stateTransition": null
+ },
+ {
+  "circuitBreakerName": "notificationCB",
+  "type": "SUCCESS",
+  "creationTime": "2026-12-18T19:28:09.480582600-05:00[America/Bogota]",
+  "errorMessage": null,
+  "durationInMs": 12,
+  "stateTransition": null
+ },
+ {
+  "circuitBreakerName": "notificationCB",
+  "type": "SUCCESS",
+  "creationTime": "2026-12-18T19:28:10.036346-05:00[America/Bogota]",
+  "errorMessage": null,
+  "durationInMs": 19,
+  "stateTransition": null
+ },
+ {
+  "circuitBreakerName": "notificationCB",
+  "type": "SUCCESS",
+  "creationTime": "2026-12-18T19:28:10.605812100-05:00[America/Bogota]",
+  "errorMessage": null,
+  "durationInMs": 23,
+  "stateTransition": null
+ },
+ {
+  "circuitBreakerName": "notificationCB",
+  "type": "SUCCESS",
+  "creationTime": "2026-12-18T19:28:11.166182700-05:00[America/Bogota]",
+  "errorMessage": null,
+  "durationInMs": 19,
+  "stateTransition": null
+ },
+ {
+  "circuitBreakerName": "notificationCB",
+  "type": "SUCCESS",
+  "creationTime": "2026-12-18T19:28:11.744894700-05:00[America/Bogota]",
+  "errorMessage": null,
+  "durationInMs": 19,
+  "stateTransition": null
+ },
+ {
+  "circuitBreakerName": "notificationCB",
+  "type": "SUCCESS",
+  "creationTime": "2026-12-18T19:28:12.306362400-05:00[America/Bogota]",
+  "errorMessage": null,
+  "durationInMs": 18,
+  "stateTransition": null
+ },
+ {
+  "circuitBreakerName": "notificationCB",
+  "type": "SUCCESS",
+  "creationTime": "2026-12-18T19:28:12.867340500-05:00[America/Bogota]",
+  "errorMessage": null,
+  "durationInMs": 17,
+  "stateTransition": null
+ },
+ {
+  "circuitBreakerName": "notificationCB",
+  "type": "SUCCESS",
+  "creationTime": "2026-12-18T19:28:13.423308300-05:00[America/Bogota]",
+  "errorMessage": null,
+  "durationInMs": 12,
+  "stateTransition": null
+ },
+ {
+  "circuitBreakerName": "notificationCB",
+  "type": "SUCCESS",
+  "creationTime": "2026-12-18T19:28:13.992306200-05:00[America/Bogota]",
+  "errorMessage": null,
+  "durationInMs": 18,
+  "stateTransition": null
+ },
+ {
+  "circuitBreakerName": "notificationCB",
+  "type": "SUCCESS",
+  "creationTime": "2026-12-18T19:28:14.542064500-05:00[America/Bogota]",
+  "errorMessage": null,
+  "durationInMs": 13,
+  "stateTransition": null
+ },
+ {
+  "circuitBreakerName": "notificationCB",
+  "type": "SUCCESS",
+  "creationTime": "2026-12-18T19:28:15.090781800-05:00[America/Bogota]",
+  "errorMessage": null,
+  "durationInMs": 15,
+  "stateTransition": null
+ },
+ {
+  "circuitBreakerName": "notificationCB",
+  "type": "SUCCESS",
+  "creationTime": "2026-12-18T19:28:15.663752400-05:00[America/Bogota]",
+  "errorMessage": null,
+  "durationInMs": 15,
+  "stateTransition": null
+ },
+ {
+  "circuitBreakerName": "notificationCB",
+  "type": "SUCCESS",
+  "creationTime": "2026-12-18T19:28:16.216584600-05:00[America/Bogota]",
+  "errorMessage": null,
+  "durationInMs": 24,
+  "stateTransition": null
+ },
+ {
+  "circuitBreakerName": "notificationCB",
+  "type": "SUCCESS",
+  "creationTime": "2026-12-18T19:28:16.799500-05:00[America/Bogota]",
+  "errorMessage": null,
+  "durationInMs": 30,
+  "stateTransition": null
+ },
+ {
+  "circuitBreakerName": "notificationCB",
+  "type": "SUCCESS",
+  "creationTime": "2026-12-18T19:28:17.371183500-05:00[America/Bogota]",
+  "errorMessage": null,
+  "durationInMs": 24,
+  "stateTransition": null
+ },
+ {
+  "circuitBreakerName": "notificationCB",
+  "type": "SUCCESS",
+  "creationTime": "2026-12-18T19:28:17.942746100-05:00[America/Bogota]",
+  "errorMessage": null,
+  "durationInMs": 16,
+  "stateTransition": null
+ },
+ {
+  "circuitBreakerName": "notificationCB",
+  "type": "SUCCESS",
+  "creationTime": "2026-12-18T19:28:18.476880600-05:00[America/Bogota]",
+  "errorMessage": null,
+  "durationInMs": 12,
+  "stateTransition": null
+ },
+ {
+  "circuitBreakerName": "notificationCB",
+  "type": "SUCCESS",
+  "creationTime": "2026-12-18T19:28:19.047884800-05:00[America/Bogota]",
+  "errorMessage": null,
+  "durationInMs": 19,
+  "stateTransition": null
+ },
+ {
+  "circuitBreakerName": "notificationCB",
+  "type": "SUCCESS",
+  "creationTime": "2026-12-18T19:28:19.623570200-05:00[America/Bogota]",
+  "errorMessage": null,
+  "durationInMs": 14,
+  "stateTransition": null
+ },
+ {
+  "circuitBreakerName": "notificationCB",
+  "type": "SUCCESS",
+  "creationTime": "2026-12-18T19:28:20.180339700-05:00[America/Bogota]",
+  "errorMessage": null,
+  "durationInMs": 21,
+  "stateTransition": null
+ },
+ {
+  "circuitBreakerName": "notificationCB",
+  "type": "SUCCESS",
+  "creationTime": "2026-12-18T19:28:20.754597-05:00[America/Bogota]",
+  "errorMessage": null,
+  "durationInMs": 18,
+  "stateTransition": null
+ },
+ {
+  "circuitBreakerName": "notificationCB",
+  "type": "SUCCESS",
+  "creationTime": "2026-12-18T19:28:21.336467400-05:00[America/Bogota]",
+  "errorMessage": null,
+  "durationInMs": 23,
+  "stateTransition": null
+ },
+ {
+  "circuitBreakerName": "notificationCB",
+  "type": "SUCCESS",
+  "creationTime": "2026-12-18T19:28:21.897820300-05:00[America/Bogota]",
+  "errorMessage": null,
+  "durationInMs": 20,
+  "stateTransition": null
+ },
+ {
+  "circuitBreakerName": "notificationCB",
+  "type": "SUCCESS",
+  "creationTime": "2026-12-18T19:28:22.452897700-05:00[America/Bogota]",
+  "errorMessage": null,
+  "durationInMs": 19,
+  "stateTransition": null
+ },
+ {
+  "circuitBreakerName": "notificationCB",
+  "type": "SUCCESS",
+  "creationTime": "2026-12-18T19:28:23.014803400-05:00[America/Bogota]",
+  "errorMessage": null,
+  "durationInMs": 16,
+  "stateTransition": null
+ },
+ {
+  "circuitBreakerName": "notificationCB",
+  "type": "SUCCESS",
+  "creationTime": "2026-12-18T19:28:23.570754200-05:00[America/Bogota]",
+  "errorMessage": null,
+  "durationInMs": 18,
+  "stateTransition": null
+ },
+ {
+  "circuitBreakerName": "notificationCB",
+  "type": "SUCCESS",
+  "creationTime": "2026-12-18T19:28:24.139339900-05:00[America/Bogota]",
+  "errorMessage": null,
+  "durationInMs": 21,
+  "stateTransition": null
+ },
+ {
+  "circuitBreakerName": "notificationCB",
+  "type": "SUCCESS",
+  "creationTime": "2026-12-18T19:28:24.706103500-05:00[America/Bogota]",
+  "errorMessage": null,
+  "durationInMs": 18,
+  "stateTransition": null
+ }
+]

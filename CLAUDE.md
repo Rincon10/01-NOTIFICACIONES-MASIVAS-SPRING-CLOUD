@@ -36,6 +36,11 @@ Alternativas hermanas: `02-NOTIFICACIONES-MASIVAS-SPRING-BATCH` (lotes) y `DOCUM
 - Cada petición de carga genera y adjunta un PDF (`documentType`, igual que la arquitectura de eventos).
   `DOCUMENT_TYPE=NONE ./run-escalon.sh ...` mide sin documento. No quitar el base64 forzado del adjunto.
 
+## Resiliencia
+- Circuit Breaker de Resilience4j en el gateway, solo con el perfil `circuitbreaker` (`application-circuitbreaker.yml`,
+  `FallbackController`). Sin perfil el gateway es el del benchmark: no activarlo por defecto.
+- Demo y evidencia: `docs/RESILIENCIA.md`, `scripts/resiliencia/`, `docs/evidencias/circuit-breaker/`.
+
 ## Convenciones
 - Commits solo a nombre del autor (Ivan Camilo Rincon), sin líneas Co-Authored-By.
 - Trabajo en ramas `feature/*`; el autor hace el merge a `master`.
