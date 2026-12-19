@@ -10,7 +10,7 @@
 #   RG               grupo de recursos                    (default: dns-student-rg)
 #   ENV              environment de Container Apps        (default: el primero del grupo)
 #   ACR              Azure Container Registry             (default: el primero del grupo)
-#   TAG              tag de las imagenes                  (default: commit corto de git)
+#   TAG              tag de las imagenes                  (default: 1.0)
 #   LB_MODE          eureka | aca                         (default: eureka; ver "Balanceo" abajo)
 #   CONFIG_GIT_LABEL rama del repo de config              (default: master; antes del merge: feature/mailpit-smtp)
 #   SKIP_BUILD=1     no reconstruye imagenes (solo actualiza apps)
@@ -29,7 +29,12 @@ cd "$(dirname "$0")/.."
 RG="${RG:-dns-student-rg}"
 ENV="${ENV:-$(az containerapp env list -g "$RG" --query '[0].name' -o tsv)}"
 ACR="${ACR:-$(az acr list -g "$RG" --query '[0].name' -o tsv)}"
-TAG="${TAG:-$(git rev-parse --short HEAD)}"
+TAG="${TAG:-1.0}"
+# Nombres propios de las apps: el environment es compartido con la arquitectura de eventos, que ya tiene una
+# app "notification-service". Las imagenes llevan el sufijo -spring-cloud para identificarlas en el registro.
+DS_APP="${DS_APP:-discovery-spring-cloud}"; CS_APP="${CS_APP:-config-spring-cloud}"
+NT_APP="${NT_APP:-notification-spring-cloud}"; GW_APP="${GW_APP:-gateway-spring-cloud}"
+MAIL_FROM="${MAIL_FROM:-prueba-springcloud@gmail.com}"
 LB_MODE="${LB_MODE:-eureka}"
 CONFIG_GIT_LABEL="${CONFIG_GIT_LABEL:-master}"
 [ -n "$ENV" ] || { echo "No hay environment de Container Apps en $RG (defina ENV)"; exit 1; }
@@ -40,10 +45,16 @@ DOMAIN=$(az containerapp env show -g "$RG" -n "$ENV" --query properties.defaultD
 echo "== RG=$RG ENV=$ENV ($DOMAIN) ACR=$SERVER TAG=$TAG LB_MODE=$LB_MODE CONFIG_GIT_LABEL=$CONFIG_GIT_LABEL"
 
 # --- 1. Imagenes ------------------------------------------------------------
+# Se construyen en local y se suben con docker push: la suscripcion de estudiante no permite az acr build
+# (TasksOperationsNotAllowed). Requiere Docker Desktop abierto.
 if [ "${SKIP_BUILD:-0}" != 1 ]; then
+  az acr login --name "$ACR"
   for s in 01-discovery-service 02-api-gateway-service 03-config-service 04-notification-service; do
-    echo "-- build $s:$TAG"
-    az acr build -r "$ACR" -t "sc/$s:$TAG" "./$s" --no-logs -o none
+    img="${s#0?-}-spring-cloud:$TAG"
+    echo "-- build y push $img"
+    docker build --no-cache -t "$img" -f "$s/Dockerfile" "$s"
+    docker tag "$img" "$SERVER/$img"
+    docker push "$SERVER/$img"
   done
 fi
 
@@ -55,11 +66,11 @@ upsert() {
   local app=$1 image=$2 ingress=$3 port=$4; shift 4
   if exists "$app"; then
     echo "-- update $app"
-    az containerapp update -g "$RG" -n "$app" --image "$SERVER/sc/$image:$TAG" --set-env-vars "$@" -o none
+    az containerapp update -g "$RG" -n "$app" --image "$SERVER/$image-spring-cloud:$TAG" --set-env-vars "$@" -o none
   else
     echo "-- create $app"
     az containerapp create -g "$RG" -n "$app" --environment "$ENV" \
-      --image "$SERVER/sc/$image:$TAG" --registry-server "$SERVER" \
+      --image "$SERVER/$image-spring-cloud:$TAG" --registry-server "$SERVER" \
       --cpu 0.5 --memory 1Gi --min-replicas 1 --max-replicas 1 \
       --ingress "$ingress" --target-port "$port" --env-vars "$@" -o none
   fi
@@ -74,21 +85,22 @@ else
 fi
 
 # --- 3. Infraestructura Spring Cloud -----------------------------------------
-upsert discovery-service 01-discovery-service internal 8761 PORT=8761
-upsert config-service 03-config-service internal 8888 PORT=8888 CONFIG_GIT_LABEL="$CONFIG_GIT_LABEL"
+upsert "$DS_APP" discovery-service internal 8761 PORT=8761
+upsert "$CS_APP" config-service internal 8888 PORT=8888 CONFIG_GIT_LABEL="$CONFIG_GIT_LABEL"
 
 # --- 4. Servicios -------------------------------------------------------------
-upsert notification-service 04-notification-service internal 8080 \
+upsert "$NT_APP" notification-service internal 8080 \
   PORT=8080 SPRING_PROFILES_ACTIVE=prod \
-  CONFIG_SERVER_URL=http://config-service URL_EUREKA_SERVER=http://discovery-service/eureka \
-  MAIL_PROVIDER=smtp MAIL_HOST=mailpit MAIL_PORT=1025 MAIL_SMTP_AUTH=false MAIL_SMTP_STARTTLS_ENABLE=false
+  CONFIG_SERVER_URL="http://$CS_APP" URL_EUREKA_SERVER="http://$DS_APP/eureka" \
+  MAIL_PROVIDER=smtp MAIL_HOST=mailpit MAIL_PORT=1025 MAIL_SMTP_AUTH=false MAIL_SMTP_STARTTLS_ENABLE=false \
+  MAIL_FROM="$MAIL_FROM"
 
-if [ "$LB_MODE" = aca ]; then NOTIF_URI=http://notification-service; else NOTIF_URI=lb://notification-service; fi
-upsert api-gateway-service 02-api-gateway-service external 8090 \
-  PORT=8090 URL_EUREKA_SERVER=http://discovery-service/eureka NOTIFICATION_URI="$NOTIF_URI"
+if [ "$LB_MODE" = aca ]; then NOTIF_URI="http://$NT_APP"; else NOTIF_URI=lb://notification-service; fi
+upsert "$GW_APP" api-gateway-service external 8090 \
+  PORT=8090 URL_EUREKA_SERVER="http://$DS_APP/eureka" NOTIFICATION_URI="$NOTIF_URI"
 
 # --- 5. URLs para JMeter --------------------------------------------------------
-GW="https://$(az containerapp show -g "$RG" -n api-gateway-service --query properties.configuration.ingress.fqdn -o tsv)"
+GW="https://$(az containerapp show -g "$RG" -n "$GW_APP" --query properties.configuration.ingress.fqdn -o tsv)"
 MP="https://$(az containerapp show -g "$RG" -n mailpit --query properties.configuration.ingress.fqdn -o tsv)"
 ENV_FILE=docs/jmeter/escalera/azure.env
 cat > "$ENV_FILE" <<EOF
@@ -96,6 +108,8 @@ cat > "$ENV_FILE" <<EOF
 BASE_URL=$GW
 MP=$MP
 AZ_RG=$RG
+GW_APP=$GW_APP
+NT_APP=$NT_APP
 LB_MODE=$LB_MODE
 IMAGE_TAG=$TAG
 EOF
@@ -105,11 +119,11 @@ echo "-- URLs escritas en $ENV_FILE"; cat "$ENV_FILE"
 echo "-- prueba de humo (Eureka tarda ~30-60 s en tener las instancias; se reintenta)"
 for i in $(seq 1 20); do
   body=$(curl -s -m 30 -X POST "$GW/api/notifications" -H 'Content-Type: application/json' \
-    -d '{"email":"humo@mailpit.test","subject":"Prueba de humo","message":"deploy"}' -w ' HTTP:%{http_code}' || true)
+    -d '{"email":"humo@springcloud.test","subject":"Prueba de humo","message":"deploy"}' -w ' HTTP:%{http_code}' || true)
   echo "   intento $i: $body"
   case "$body" in *HTTP:200*) echo "== OK: gateway -> notification -> Mailpit funciona con LB_MODE=$LB_MODE"; exit 0;; esac
   sleep 15
 done
-echo "!! La prueba de humo fallo. Revise: az containerapp logs show -g $RG -n api-gateway-service --tail 50"
+echo "!! La prueba de humo fallo. Revise: az containerapp logs show -g $RG -n $GW_APP --tail 50"
 [ "$LB_MODE" = eureka ] && echo "   Si el gateway no conecta con las IPs de Eureka, repita con LB_MODE=aca SKIP_BUILD=1 ./azure/deploy.sh"
 exit 1

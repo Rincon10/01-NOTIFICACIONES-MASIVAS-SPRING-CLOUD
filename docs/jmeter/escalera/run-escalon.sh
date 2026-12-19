@@ -43,12 +43,12 @@ fi
 BASE_URL="${BASE_URL:-http://localhost:8090}"
 MP="${MP:-http://localhost:8025}"
 EUREKA_URL="${EUREKA_URL:-}"            # p. ej. http://localhost:8761 (en Azure el ingress de Eureka es interno)
-MAIL_DOMAIN="${MAIL_DOMAIN:-mailpit.test}"
+MAIL_DOMAIN="${MAIL_DOMAIN:-springcloud.test}"
 # Documento adjunto, como en la arquitectura de eventos: PDF (default), HTML o NONE (correo sin adjunto).
 DOCUMENT_TYPE="${DOCUMENT_TYPE:-PDF}"
 RESULTS_DIR="${RESULTS_DIR:-$HERE/configuracion-servicios}"
 export HEAP="${HEAP:--Xms1g -Xmx2g}"
-# python3 en Linux / Claude Code; "python" en Windows (Git Bash)
+# python3 en Linux; "python" en Windows (Git Bash)
 PY="${PYTHON:-$(python3 -c "" 2>/dev/null && echo python3 || echo python)}"
 
 # total = threads x loops, leidos de los defaults del jmx
@@ -62,7 +62,7 @@ mailpit_count() { curl -s -m 20 "$MP/api/v1/info" | $PY -c 'import json,sys; pri
 echo "=== [$CONFIG] escalon $total ($threads hilos x $loops loops) -> $OUT ==="
 
 if [ -n "${AZ_RG:-}" ] && command -v az >/dev/null; then
-  inst=$(az containerapp replica list -g "$AZ_RG" -n notification-service --query "length([?properties.runningState=='Running'])" -o tsv 2>/dev/null || echo "?")
+  inst=$(az containerapp replica list -g "$AZ_RG" -n "${NT_APP:-notification-spring-cloud}" --query "length([?properties.runningState=='Running'])" -o tsv 2>/dev/null || echo "?")
   echo "-- replicas Running de notification-service en Azure: $inst (esperadas: ${CONFIG#*-}); LB_MODE=${LB_MODE:-eureka}"
 elif [ -n "$EUREKA_URL" ]; then
   inst=$(curl -s -m 10 -H 'Accept: application/json' "$EUREKA_URL/eureka/apps/NOTIFICATION-SERVICE" \
