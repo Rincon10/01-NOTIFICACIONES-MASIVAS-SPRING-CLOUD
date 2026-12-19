@@ -1,0 +1,26 @@
+Despliegue de Spring Cloud en Azure Container Apps - 2026-12-19 (hora UTC)
+
+Imágenes (build local con Docker Desktop, push a dnsstudentacr)
+  Cada build (Maven dentro de Docker, --no-cache) tarda ~6-7 min; el push de cada imagen ~1 min.
+  Las cuatro quedaron subidas entre 23:00 y 23:06.
+  (dos builds se repitieron por un corte de red: "lookup auth.docker.io: no such host")
+
+Apps
+  discovery-spring-cloud     creada 23:03:05   Eureka "Started" 23:03:27 (5,0 s de arranque)
+  config-spring-cloud        creada 23:04
+  notification-spring-cloud  creada 23:04:30   config remota "prod" leída 23:04:51, registrada en Eureka 23:04:55
+  gateway-spring-cloud       creada 23:06:50   /actuator/health = UP en el primer intento
+
+Incidencia: 403 del ingress de Container Apps al leer el registro de Eureka
+  23:07:45 - 23:14:59  prueba de humo 503: el gateway no obtenía el registro de Eureka (GET /eureka/apps/ -> 403)
+  Causa: Apache HttpClient 5.4.1 (cliente del registro Eureka) envía "Upgrade: TLS/1.2" en los GET por http;
+         el ingress (Envoy) responde 403 Forbidden. curl desde el mismo contenedor recibía 200.
+         Los POST de registro sí funcionaban, por eso notification aparecía registrada.
+  23:15 - 23:16  URL_EUREKA_SERVER cambiada a https://discovery-spring-cloud.internal.<dominio>/eureka
+                 en gateway y notification (pasos 19 y 20).
+
+Prueba de humo (paso 21)
+  23:17:37  POST /api/notifications por el gateway -> HTTP 200 en 2,62 s (incluye arranque en frío de la ruta)
+            instance = notification-spring-cloud--0000001-58d8d4c4d7-dmxsr
+            Mailpit: 1 mensaje de prueba-springcloud@gmail.com a humo@springcloud.test con
+            document-8c23e81c-....pdf (application/pdf, 944 bytes)

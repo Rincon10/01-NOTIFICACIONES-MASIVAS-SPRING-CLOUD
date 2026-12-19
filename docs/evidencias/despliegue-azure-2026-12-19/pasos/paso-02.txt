@@ -1,0 +1,10 @@
+PROMPT az containerapp list -g dns-student-rg --query [].{app:name, imagen:properties.template.containers[0].image} -o table
+App                   Imagen
+--------------------  -------------------------------------------------
+mailpit               docker.io/axllent/mailpit:latest
+customer-service      dnsstudentacr.azurecr.io/customer-service:1.0
+document-service      dnsstudentacr.azurecr.io/document-service:1.0
+generator-service     dnsstudentacr.azurecr.io/generator-service:1.1
+notification-service  dnsstudentacr.azurecr.io/notification-service:1.2
+batch-service         dnsstudentacr.azurecr.io/batch-service-batch:1.0
+

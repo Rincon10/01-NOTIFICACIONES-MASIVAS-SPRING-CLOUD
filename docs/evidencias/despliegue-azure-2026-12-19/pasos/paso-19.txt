@@ -1,0 +1,5 @@
+PROMPT az containerapp update -n gateway-spring-cloud -g dns-student-rg --set-env-vars URL_EUREKA_SERVER=https://discovery-spring-cloud.internal.redbush-a66713c9.centralus.azurecontainerapps.io/eureka --remove-env-vars LOGGING_LEVEL_ORG_SPRINGFRAMEWORK_WEB_CLIENT LOGGING_LEVEL_ORG_SPRINGFRAMEWORK_CLOUD_NETFLIX_EUREKA_HTTP LOGGING_LEVEL_ORG_APACHE_HC_CLIENT5_HTTP_HEADERS --query properties.template.containers[0].env[?name=='URL_EUREKA_SERVER'] -o table
+Name
+-----------------
+URL_EUREKA_SERVER
+

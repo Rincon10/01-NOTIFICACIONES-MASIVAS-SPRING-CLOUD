@@ -89,15 +89,18 @@ upsert "$DS_APP" discovery-service internal 8761 PORT=8761
 upsert "$CS_APP" config-service internal 8888 PORT=8888 CONFIG_GIT_LABEL="$CONFIG_GIT_LABEL"
 
 # --- 4. Servicios -------------------------------------------------------------
+# Eureka se consulta por HTTPS con el FQDN interno. Por http, el cliente de Eureka (Apache HttpClient 5.4) envia
+# "Upgrade: TLS/1.2" en los GET y el ingress de Container Apps responde 403: el gateway no obtiene el registro.
+EUREKA_URL="https://$DS_APP.internal.$DOMAIN/eureka"
 upsert "$NT_APP" notification-service internal 8080 \
   PORT=8080 SPRING_PROFILES_ACTIVE=prod \
-  CONFIG_SERVER_URL="http://$CS_APP" URL_EUREKA_SERVER="http://$DS_APP/eureka" \
+  CONFIG_SERVER_URL="http://$CS_APP" URL_EUREKA_SERVER="$EUREKA_URL" \
   MAIL_PROVIDER=smtp MAIL_HOST=mailpit MAIL_PORT=1025 MAIL_SMTP_AUTH=false MAIL_SMTP_STARTTLS_ENABLE=false \
   MAIL_FROM="$MAIL_FROM"
 
 if [ "$LB_MODE" = aca ]; then NOTIF_URI="http://$NT_APP"; else NOTIF_URI=lb://notification-service; fi
 upsert "$GW_APP" api-gateway-service external 8090 \
-  PORT=8090 URL_EUREKA_SERVER="http://$DS_APP/eureka" NOTIFICATION_URI="$NOTIF_URI"
+  PORT=8090 URL_EUREKA_SERVER="$EUREKA_URL" NOTIFICATION_URI="$NOTIF_URI"
 
 # --- 5. URLs para JMeter --------------------------------------------------------
 GW="https://$(az containerapp show -g "$RG" -n "$GW_APP" --query properties.configuration.ingress.fqdn -o tsv)"

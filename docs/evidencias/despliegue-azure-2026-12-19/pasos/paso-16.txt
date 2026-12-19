@@ -1,0 +1,10 @@
+PROMPT az containerapp create --name gateway-spring-cloud --resource-group dns-student-rg --environment dns-student-env --image dnsstudentacr.azurecr.io/api-gateway-service-spring-cloud:1.0 --registry-server dnsstudentacr.azurecr.io --cpu 0.5 --memory 1Gi --min-replicas 1 --max-replicas 1 --ingress external --target-port 8090 --env-vars PORT=8090 URL_EUREKA_SERVER=http://discovery-spring-cloud/eureka NOTIFICATION_URI=lb://notification-service --query {app:name, estado:properties.provisioningState, fqdn:properties.configuration.ingress.fqdn} -o table
+WARNING: No credential was provided to access Azure Container Registry. Trying to look up credentials...
+WARNING: Adding registry password as a secret with name "dnsstudentacrazurecrio-dnsstudentacr"
+WARNING: 
+Container app created. Access your app at https://gateway-spring-cloud.redbush-a66713c9.centralus.azurecontainerapps.io/
+
+App                   Estado     Fqdn
+--------------------  ---------  ---------------------------------------------------------------------
+gateway-spring-cloud  Succeeded  gateway-spring-cloud.redbush-a66713c9.centralus.azurecontainerapps.io
+

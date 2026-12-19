@@ -1,0 +1,10 @@
+PROMPT az containerapp create --name config-spring-cloud --resource-group dns-student-rg --environment dns-student-env --image dnsstudentacr.azurecr.io/config-service-spring-cloud:1.0 --registry-server dnsstudentacr.azurecr.io --cpu 0.5 --memory 1Gi --min-replicas 1 --max-replicas 1 --ingress internal --target-port 8888 --env-vars PORT=8888 CONFIG_GIT_LABEL=master --query {app:name, estado:properties.provisioningState, fqdn:properties.configuration.ingress.fqdn} -o table
+WARNING: No credential was provided to access Azure Container Registry. Trying to look up credentials...
+WARNING: Adding registry password as a secret with name "dnsstudentacrazurecrio-dnsstudentacr"
+WARNING: 
+Container app created. Access your app at https://config-spring-cloud.internal.redbush-a66713c9.centralus.azurecontainerapps.io/
+
+App                  Estado     Fqdn
+-------------------  ---------  -----------------------------------------------------------------------------
+config-spring-cloud  Succeeded  config-spring-cloud.internal.redbush-a66713c9.centralus.azurecontainerapps.io
+

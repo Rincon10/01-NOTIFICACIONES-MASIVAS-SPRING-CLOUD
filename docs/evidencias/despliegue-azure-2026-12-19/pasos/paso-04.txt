@@ -1,0 +1,127 @@
+PROMPT docker build --no-cache -t discovery-service-spring-cloud:1.0 -f 01-discovery-service/Dockerfile 01-discovery-service
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 542B 0.0s done
+#1 DONE 0.1s
+
+#2 [internal] load metadata for docker.io/library/eclipse-temurin:21-jre
+#2 DONE 1.7s
+
+#3 [internal] load metadata for docker.io/library/maven:3.9-eclipse-temurin-21
+#3 DONE 1.7s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 64B done
+#4 DONE 0.0s
+
+#5 [build 1/6] FROM docker.io/library/maven:3.9-eclipse-temurin-21@sha256:99e61abcff91a9b1333463bd8451fb18495d6eba9250ac66a338b518f8278320
+#5 DONE 0.0s
+
+#6 [stage-1 1/3] FROM docker.io/library/eclipse-temurin:21-jre@sha256:29a28010cbba870b62ada5c495c258393aef8476c9ba886059de4901024bbd6b
+#6 DONE 0.0s
+
+#7 [build 2/6] WORKDIR /app
+#7 CACHED
+
+#8 [stage-1 2/3] WORKDIR /app
+#8 CACHED
+
+#9 [internal] load build context
+#9 transferring context: 5.95kB 0.0s done
+#9 DONE 0.1s
+
+#10 [build 3/6] COPY pom.xml .
+#10 DONE 0.0s
+
+#11 [build 4/6] RUN mvn -B -q dependency:go-offline || true
+#11 327.1 [ERROR] Failed to execute goal on project servicio-eureka-server: Could not resolve dependencies for project com.escuelaing.edu.co.distribuited-systems.eureka:servicio-eureka-server:jar:0.0.1-SNAPSHOT
+#11 327.1 [ERROR] dependency: jakarta.inject:jakarta.inject-api:jar:2.0.1 (compile)
+#11 327.1 [ERROR] 	Could not transfer artifact jakarta.inject:jakarta.inject-api:jar:2.0.1 from/to central (https://repo.maven.apache.org/maven2): Premature end of Content-Length delimited message body (expected: 10,681; received: 3,751)
+#11 327.1 [ERROR] dependency: io.projectreactor:reactor-core:jar:3.7.0 (compile)
+#11 327.1 [ERROR] 	Could not transfer artifact io.projectreactor:reactor-core:jar:3.7.0 from/to central (https://repo.maven.apache.org/maven2): Premature end of Content-Length delimited message body (expected: 1,876,501; received: 1,818,624)
+#11 327.1 [ERROR] dependency: org.springframework.boot:spring-boot:jar:3.4.0 (compile)
+#11 327.1 [ERROR] 	Could not transfer artifact org.springframework.boot:spring-boot:jar:3.4.0 from/to central (https://repo.maven.apache.org/maven2): Premature end of Content-Length delimited message body (expected: 1,758,784; received: 1,097,728)
+#11 327.1 [ERROR] dependency: net.bytebuddy:byte-buddy:jar:1.15.10 (test)
+#11 327.1 [ERROR] 	Could not transfer artifact net.bytebuddy:byte-buddy:jar:1.15.10 from/to central (https://repo.maven.apache.org/maven2): Premature end of Content-Length delimited message body (expected: 8,470,015; received: 1,949,696)
+#11 327.1 [ERROR] dependency: org.awaitility:awaitility:jar:4.2.2 (test)
+#11 327.1 [ERROR] 	Could not transfer artifact org.awaitility:awaitility:jar:4.2.2 from/to central (https://repo.maven.apache.org/maven2): repo.maven.apache.org: Temporary failure in name resolution
+#11 327.1 [ERROR] dependency: org.hamcrest:hamcrest:jar:2.2 (test)
+#11 327.1 [ERROR] 	Could not transfer artifact org.hamcrest:hamcrest:jar:2.2 from/to central (https://repo.maven.apache.org/maven2): repo.maven.apache.org
+#11 327.1 [ERROR] dependency: org.junit.jupiter:junit-jupiter:jar:5.11.3 (test)
+#11 327.1 [ERROR] 	Could not transfer artifact org.junit.jupiter:junit-jupiter:jar:5.11.3 from/to central (https://repo.maven.apache.org/maven2): repo.maven.apache.org
+#11 327.1 [ERROR] dependency: org.junit.jupiter:junit-jupiter-api:jar:5.11.3 (test)
+#11 327.1 [ERROR] 	Could not transfer artifact org.junit.jupiter:junit-jupiter-api:jar:5.11.3 from/to central (https://repo.maven.apache.org/maven2): repo.maven.apache.org
+#11 327.1 [ERROR] dependency: org.opentest4j:opentest4j:jar:1.3.0 (test)
+#11 327.1 [ERROR] 	Could not transfer artifact org.opentest4j:opentest4j:jar:1.3.0 from/to central (https://repo.maven.apache.org/maven2): repo.maven.apache.org
+#11 327.1 [ERROR] dependency: org.junit.platform:junit-platform-commons:jar:1.11.3 (test)
+#11 327.1 [ERROR] 	Could not transfer artifact org.junit.platform:junit-platform-commons:jar:1.11.3 from/to central (https://repo.maven.apache.org/maven2): repo.maven.apache.org
+#11 327.1 [ERROR] dependency: org.apiguardian:apiguardian-api:jar:1.1.2 (test)
+#11 327.1 [ERROR] 	Could not transfer artifact org.apiguardian:apiguardian-api:jar:1.1.2 from/to central (https://repo.maven.apache.org/maven2): repo.maven.apache.org
+#11 327.1 [ERROR] dependency: org.junit.jupiter:junit-jupiter-params:jar:5.11.3 (test)
+#11 327.1 [ERROR] 	Could not transfer artifact org.junit.jupiter:junit-jupiter-params:jar:5.11.3 from/to central (https://repo.maven.apache.org/maven2): repo.maven.apache.org
+#11 327.1 [ERROR] dependency: org.junit.jupiter:junit-jupiter-engine:jar:5.11.3 (test)
+#11 327.1 [ERROR] 	Could not transfer artifact org.junit.jupiter:junit-jupiter-engine:jar:5.11.3 from/to central (https://repo.maven.apache.org/maven2): repo.maven.apache.org
+#11 327.1 [ERROR] dependency: org.junit.platform:junit-platform-engine:jar:1.11.3 (test)
+#11 327.1 [ERROR] 	Could not transfer artifact org.junit.platform:junit-platform-engine:jar:1.11.3 from/to central (https://repo.maven.apache.org/maven2): repo.maven.apache.org
+#11 327.1 [ERROR] dependency: org.mockito:mockito-core:jar:5.14.2 (test)
+#11 327.1 [ERROR] 	Could not transfer artifact org.mockito:mockito-core:jar:5.14.2 from/to central (https://repo.maven.apache.org/maven2): repo.maven.apache.org
+#11 327.1 [ERROR] dependency: net.bytebuddy:byte-buddy-agent:jar:1.15.10 (test)
+#11 327.1 [ERROR] 	Could not transfer artifact net.bytebuddy:byte-buddy-agent:jar:1.15.10 from/to central (https://repo.maven.apache.org/maven2): repo.maven.apache.org
+#11 327.1 [ERROR] dependency: org.objenesis:objenesis:jar:3.3 (test)
+#11 327.1 [ERROR] 	Could not transfer artifact org.objenesis:objenesis:jar:3.3 from/to central (https://repo.maven.apache.org/maven2): repo.maven.apache.org
+#11 327.1 [ERROR] dependency: org.mockito:mockito-junit-jupiter:jar:5.14.2 (test)
+#11 327.1 [ERROR] 	Could not transfer artifact org.mockito:mockito-junit-jupiter:jar:5.14.2 from/to central (https://repo.maven.apache.org/maven2): repo.maven.apache.org
+#11 327.1 [ERROR] dependency: org.skyscreamer:jsonassert:jar:1.5.3 (test)
+#11 327.1 [ERROR] 	Could not transfer artifact org.skyscreamer:jsonassert:jar:1.5.3 from/to central (https://repo.maven.apache.org/maven2): repo.maven.apache.org
+#11 327.1 [ERROR] dependency: com.vaadin.external.google:android-json:jar:0.0.20131108.vaadin1 (test)
+#11 327.1 [ERROR] 	Could not transfer artifact com.vaadin.external.google:android-json:jar:0.0.20131108.vaadin1 from/to central (https://repo.maven.apache.org/maven2): repo.maven.apache.org
+#11 327.1 [ERROR] dependency: org.springframework:spring-test:jar:6.2.0 (test)
+#11 327.1 [ERROR] 	Could not transfer artifact org.springframework:spring-test:jar:6.2.0 from/to central (https://repo.maven.apache.org/maven2): repo.maven.apache.org
+#11 327.1 [ERROR] dependency: org.xmlunit:xmlunit-core:jar:2.10.0 (test)
+#11 327.1 [ERROR] 	Could not transfer artifact org.xmlunit:xmlunit-core:jar:2.10.0 from/to central (https://repo.maven.apache.org/maven2): repo.maven.apache.org
+#11 327.1 [ERROR] dependency: org.springframework.boot:spring-boot-starter-actuator:jar:3.4.0 (compile)
+#11 327.1 [ERROR] 	Could not transfer artifact org.springframework.boot:spring-boot-starter-actuator:jar:3.4.0 from/to central (https://repo.maven.apache.org/maven2): repo.maven.apache.org
+#11 327.1 [ERROR] dependency: org.springframework.boot:spring-boot-actuator-autoconfigure:jar:3.4.0 (compile)
+#11 327.1 [ERROR] 	Could not transfer artifact org.springframework.boot:spring-boot-actuator-autoconfigure:jar:3.4.0 from/to central (https://repo.maven.apache.org/maven2): repo.maven.apache.org
+#11 327.1 [ERROR] dependency: org.springframework.boot:spring-boot-actuator:jar:3.4.0 (compile)
+#11 327.1 [ERROR] 	Could not transfer artifact org.springframework.boot:spring-boot-actuator:jar:3.4.0 from/to central (https://repo.maven.apache.org/maven2): repo.maven.apache.org
+#11 327.1 [ERROR] dependency: com.fasterxml.jackson.datatype:jackson-datatype-jsr310:jar:2.18.1 (compile)
+#11 327.1 [ERROR] 	Could not transfer artifact com.fasterxml.jackson.datatype:jackson-datatype-jsr310:jar:2.18.1 from/to central (https://repo.maven.apache.org/maven2): repo.maven.apache.org
+#11 327.1 [ERROR] dependency: io.micrometer:micrometer-observation:jar:1.14.1 (compile)
+#11 327.1 [ERROR] 	Could not transfer artifact io.micrometer:micrometer-observation:jar:1.14.1 from/to central (https://repo.maven.apache.org/maven2): repo.maven.apache.org
+#11 327.1 [ERROR] dependency: io.micrometer:micrometer-commons:jar:1.14.1 (compile)
+#11 327.1 [ERROR] 	Could not transfer artifact io.micrometer:micrometer-commons:jar:1.14.1 from/to central (https://repo.maven.apache.org/maven2): repo.maven.apache.org
+#11 327.1 [ERROR] dependency: io.micrometer:micrometer-jakarta9:jar:1.14.1 (compile)
+#11 327.1 [ERROR] 	Could not transfer artifact io.micrometer:micrometer-jakarta9:jar:1.14.1 from/to central (https://repo.maven.apache.org/maven2): repo.maven.apache.org
+#11 327.1 [ERROR] dependency: io.micrometer:micrometer-core:jar:1.14.1 (compile)
+#11 327.1 [ERROR] 	Could not transfer artifact io.micrometer:micrometer-core:jar:1.14.1 from/to central (https://repo.maven.apache.org/maven2): repo.maven.apache.org
+#11 327.1 [ERROR] dependency: org.hdrhistogram:HdrHistogram:jar:2.2.2 (runtime)
+#11 327.1 [ERROR] 	Could not transfer artifact org.hdrhistogram:HdrHistogram:jar:2.2.2 from/to central (https://repo.maven.apache.org/maven2): repo.maven.apache.org
+#11 327.1 [ERROR] dependency: org.latencyutils:LatencyUtils:jar:2.0.3 (runtime)
+#11 327.1 [ERROR] 	Could not transfer artifact org.latencyutils:LatencyUtils:jar:2.0.3 from/to central (https://repo.maven.apache.org/maven2): repo.maven.apache.org
+#11 327.1 [ERROR] -> [Help 1]
+#11 327.1 [ERROR] 
+#11 327.1 [ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+#11 327.1 [ERROR] Re-run Maven using the -X switch to enable full debug logging.
+#11 327.1 [ERROR] 
+#11 327.1 [ERROR] For more information about the errors and possible solutions, please read the following articles:
+#11 327.1 [ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/DependencyResolutionException
+#11 DONE 329.2s
+
+#12 [build 5/6] COPY src src
+#12 DONE 1.5s
+
+#13 [build 6/6] RUN mvn -B -q package -DskipTests
+#13 DONE 35.3s
+
+#14 [stage-1 3/3] COPY --from=build /app/target/*-SNAPSHOT.jar app.jar
+#14 DONE 0.2s
+
+#15 exporting to image
+#15 exporting layers
+#15 exporting layers 0.6s done
+#15 writing image sha256:8d08643a96c7eb3a26ac7f8706b17b0a5d87cb8c8aba322b2bb01a2dbbfba5f8 done
+#15 naming to docker.io/library/discovery-service-spring-cloud:1.0 0.0s done
+#15 DONE 0.6s
+
