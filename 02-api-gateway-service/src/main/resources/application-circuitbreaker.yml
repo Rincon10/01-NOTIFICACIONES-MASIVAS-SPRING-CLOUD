@@ -1,0 +1,50 @@
+# Perfil opcional "circuitbreaker" (SPRING_PROFILES_ACTIVE=circuitbreaker): protege la ruta de notificaciones con un
+# Circuit Breaker de Resilience4j. Sin este perfil el gateway se comporta igual que el MVP (sin Circuit Breaker), que
+# es la configuracion usada en el benchmark. Demostracion y evidencia: docs/RESILIENCIA.md.
+#
+# Nota: una lista en un perfil reemplaza a la del application.yml, por eso la ruta se declara completa.
+spring:
+  cloud:
+    gateway:
+      routes:
+        - id: notification-service
+          uri: ${NOTIFICATION_URI:lb://notification-service}
+          predicates:
+            - Path=/api/notifications/**
+          filters:
+            - StripPrefix=0
+            - name: CircuitBreaker
+              args:
+                name: notificationCB
+                # Si el circuito esta abierto, o la llamada falla, responde el fallback del propio gateway
+                fallbackUri: forward:/fallback/notifications
+                # Respuestas del servicio que cuentan como falla (notification-service responde 503 si el SMTP cae)
+                statusCodes:
+                  - 500
+                  - 503
+
+resilience4j:
+  circuitbreaker:
+    instances:
+      notificationCB:
+        sliding-window-type: COUNT_BASED
+        sliding-window-size: ${CB_WINDOW:10}                 # mira las ultimas 10 llamadas
+        minimum-number-of-calls: ${CB_MIN_CALLS:5}           # no decide nada con menos de 5
+        failure-rate-threshold: ${CB_FAILURE_RATE:50}        # >= 50 % de fallas -> ABIERTO
+        wait-duration-in-open-state: ${CB_OPEN_WAIT:10s}     # tiempo que rechaza sin llamar al servicio
+        permitted-number-of-calls-in-half-open-state: 2      # llamadas de prueba en SEMIABIERTO
+        automatic-transition-from-open-to-half-open-enabled: true
+        register-health-indicator: true
+  timelimiter:
+    instances:
+      notificationCB:
+        timeout-duration: ${CB_TIMEOUT:3s}                   # una llamada mas lenta que esto cuenta como falla
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus,gateway,circuitbreakers,circuitbreakerevents
+  health:
+    circuitbreakers:
+      enabled: true

@@ -1,0 +1,87 @@
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.4.0)
+
+2026-12-18T19:25:11.793-05:00  INFO 28316 --- [notification-service] [           main] e.e.c.d.n.NotificationServiceApplication : Starting NotificationServiceApplication v0.0.1-SNAPSHOT using Java 21.0.1 with PID 28316 (C:\proyectos\01-NOTIFICACIONES-MASIVAS-SPRING-CLOUD\04-notification-service\target\notification-service-0.0.1-SNAPSHOT.jar started by usuario in <repo>)
+2026-12-18T19:25:11.805-05:00  INFO 28316 --- [notification-service] [           main] e.e.c.d.n.NotificationServiceApplication : The following 1 profile is active: "dev"
+2026-12-18T19:25:15.319-05:00  INFO 28316 --- [notification-service] [           main] o.s.cloud.context.scope.GenericScope     : BeanFactory id=62d15267-6097-3f55-8418-c7c09fc7b187
+2026-12-18T19:25:16.079-05:00  INFO 28316 --- [notification-service] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 8181 (http)
+2026-12-18T19:25:16.117-05:00  INFO 28316 --- [notification-service] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-12-18T19:25:16.118-05:00  INFO 28316 --- [notification-service] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.33]
+2026-12-18T19:25:16.197-05:00  INFO 28316 --- [notification-service] [           main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2026-12-18T19:25:16.205-05:00  INFO 28316 --- [notification-service] [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 4259 ms
+2026-12-18T19:25:19.527-05:00  INFO 28316 --- [notification-service] [           main] DiscoveryClientOptionalArgsConfiguration : Eureka HTTP Client uses RestTemplate.
+2026-12-18T19:25:19.677-05:00  WARN 28316 --- [notification-service] [           main] iguration$LoadBalancerCaffeineWarnLogger : Spring Cloud LoadBalancer is currently working with the default cache. While this cache implementation is useful for development and tests, it's recommended to use Caffeine cache in production.You can switch to using Caffeine cache, by adding it and org.springframework.cache.caffeine.CaffeineCacheManager to the classpath.
+2026-12-18T19:25:19.703-05:00  INFO 28316 --- [notification-service] [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 4 endpoints beneath base path '/actuator'
+2026-12-18T19:25:19.887-05:00  INFO 28316 --- [notification-service] [           main] o.s.c.n.eureka.InstanceInfoFactory       : Setting initial instance status as: STARTING
+2026-12-18T19:25:20.001-05:00  INFO 28316 --- [notification-service] [           main] com.netflix.discovery.DiscoveryClient    : Initializing Eureka in region us-east-1
+2026-12-18T19:25:20.018-05:00  INFO 28316 --- [notification-service] [           main] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-12-18T19:25:20.044-05:00  INFO 28316 --- [notification-service] [           main] com.netflix.discovery.DiscoveryClient    : Disable delta property : false
+2026-12-18T19:25:20.045-05:00  INFO 28316 --- [notification-service] [           main] com.netflix.discovery.DiscoveryClient    : Single vip registry refresh property : null
+2026-12-18T19:25:20.046-05:00  INFO 28316 --- [notification-service] [           main] com.netflix.discovery.DiscoveryClient    : Force full registry fetch : false
+2026-12-18T19:25:20.046-05:00  INFO 28316 --- [notification-service] [           main] com.netflix.discovery.DiscoveryClient    : Application is null : false
+2026-12-18T19:25:20.047-05:00  INFO 28316 --- [notification-service] [           main] com.netflix.discovery.DiscoveryClient    : Registered Applications size is zero : true
+2026-12-18T19:25:20.050-05:00  INFO 28316 --- [notification-service] [           main] com.netflix.discovery.DiscoveryClient    : Application version is -1: true
+2026-12-18T19:25:20.050-05:00  INFO 28316 --- [notification-service] [           main] com.netflix.discovery.DiscoveryClient    : Getting all instance registry info from the eureka server
+2026-12-18T19:25:21.603-05:00  INFO 28316 --- [notification-service] [           main] com.netflix.discovery.DiscoveryClient    : The response status is 200
+2026-12-18T19:25:21.606-05:00  INFO 28316 --- [notification-service] [           main] com.netflix.discovery.DiscoveryClient    : Starting heartbeat executor: renew interval is: 30
+2026-12-18T19:25:21.611-05:00  INFO 28316 --- [notification-service] [           main] c.n.discovery.InstanceInfoReplicator     : InstanceInfoReplicator onDemand update allowed rate per min is 4
+2026-12-18T19:25:21.623-05:00  INFO 28316 --- [notification-service] [           main] com.netflix.discovery.DiscoveryClient    : Discovery Client initialized at timestamp 1797639921620 with initial instances count: 0
+2026-12-18T19:25:21.631-05:00  INFO 28316 --- [notification-service] [           main] o.s.c.n.e.s.EurekaServiceRegistry        : Registering application NOTIFICATION-SERVICE with eureka with status UP
+2026-12-18T19:25:21.634-05:00  INFO 28316 --- [notification-service] [           main] com.netflix.discovery.DiscoveryClient    : Saw local status change event StatusChangeEvent [timestamp=1797639921634, current=UP, previous=STARTING]
+2026-12-18T19:25:21.638-05:00  INFO 28316 --- [notification-service] [foReplicator-%d] com.netflix.discovery.DiscoveryClient    : DiscoveryClient_NOTIFICATION-SERVICE/notification-service:55ec2db587d855b7e491377b88c4726f: registering service...
+2026-12-18T19:25:21.683-05:00  INFO 28316 --- [notification-service] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 8181 (http) with context path '/'
+2026-12-18T19:25:21.687-05:00  INFO 28316 --- [notification-service] [           main] .s.c.n.e.s.EurekaAutoServiceRegistration : Updating port to 8181
+2026-12-18T19:25:21.759-05:00  INFO 28316 --- [notification-service] [           main] e.e.c.d.n.NotificationServiceApplication : Started NotificationServiceApplication in 11.102 seconds (process running for 12.354)
+2026-12-18T19:25:22.121-05:00  INFO 28316 --- [notification-service] [foReplicator-%d] com.netflix.discovery.DiscoveryClient    : DiscoveryClient_NOTIFICATION-SERVICE/notification-service:55ec2db587d855b7e491377b88c4726f - registration status: 204
+2026-12-18T19:25:36.119-05:00  INFO 28316 --- [notification-service] [nio-8181-exec-3] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-12-18T19:25:36.124-05:00  INFO 28316 --- [notification-service] [nio-8181-exec-3] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-12-18T19:25:36.125-05:00  INFO 28316 --- [notification-service] [nio-8181-exec-3] o.s.web.servlet.DispatcherServlet        : Completed initialization in 0 ms
+2026-12-18T19:25:51.620-05:00  INFO 28316 --- [notification-service] [reshExecutor-%d] com.netflix.discovery.DiscoveryClient    : Disable delta property : false
+2026-12-18T19:25:51.621-05:00  INFO 28316 --- [notification-service] [reshExecutor-%d] com.netflix.discovery.DiscoveryClient    : Single vip registry refresh property : null
+2026-12-18T19:25:51.622-05:00  INFO 28316 --- [notification-service] [reshExecutor-%d] com.netflix.discovery.DiscoveryClient    : Force full registry fetch : false
+2026-12-18T19:25:51.622-05:00  INFO 28316 --- [notification-service] [reshExecutor-%d] com.netflix.discovery.DiscoveryClient    : Application is null : false
+2026-12-18T19:25:51.624-05:00  INFO 28316 --- [notification-service] [reshExecutor-%d] com.netflix.discovery.DiscoveryClient    : Registered Applications size is zero : true
+2026-12-18T19:25:51.624-05:00  INFO 28316 --- [notification-service] [reshExecutor-%d] com.netflix.discovery.DiscoveryClient    : Application version is -1: false
+2026-12-18T19:25:51.625-05:00  INFO 28316 --- [notification-service] [reshExecutor-%d] com.netflix.discovery.DiscoveryClient    : Getting all instance registry info from the eureka server
+2026-12-18T19:25:51.659-05:00  INFO 28316 --- [notification-service] [reshExecutor-%d] com.netflix.discovery.DiscoveryClient    : The response status is 200
+2026-12-18T19:26:01.463-05:00 ERROR 28316 --- [notification-service] [nio-8181-exec-1] .e.e.c.d.n.s.NotificationServiceSmtpImpl : Error enviando el correo a cliente10@mailpit.test: Mail server connection failed. Failed messages: jakarta.mail.MessagingException: Got bad greeting from SMTP host: localhost, port: 2525, response: 421 mailpit.test Service not available, try again later
+
+2026-12-18T19:26:02.050-05:00 ERROR 28316 --- [notification-service] [nio-8181-exec-4] .e.e.c.d.n.s.NotificationServiceSmtpImpl : Error enviando el correo a cliente11@mailpit.test: Mail server connection failed. Failed messages: jakarta.mail.MessagingException: Got bad greeting from SMTP host: localhost, port: 2525, response: 421 mailpit.test Service not available, try again later
+
+2026-12-18T19:26:02.615-05:00 ERROR 28316 --- [notification-service] [nio-8181-exec-8] .e.e.c.d.n.s.NotificationServiceSmtpImpl : Error enviando el correo a cliente12@mailpit.test: Mail server connection failed. Failed messages: jakarta.mail.MessagingException: Got bad greeting from SMTP host: localhost, port: 2525, response: 421 mailpit.test Service not available, try again later
+
+2026-12-18T19:26:03.208-05:00 ERROR 28316 --- [notification-service] [nio-8181-exec-9] .e.e.c.d.n.s.NotificationServiceSmtpImpl : Error enviando el correo a cliente13@mailpit.test: Mail server connection failed. Failed messages: jakarta.mail.MessagingException: Got bad greeting from SMTP host: localhost, port: 2525, response: 421 mailpit.test Service not available, try again later
+
+2026-12-18T19:26:13.498-05:00 ERROR 28316 --- [notification-service] [nio-8181-exec-5] .e.e.c.d.n.s.NotificationServiceSmtpImpl : Error enviando el correo a cliente32@mailpit.test: Mail server connection failed. Failed messages: jakarta.mail.MessagingException: Got bad greeting from SMTP host: localhost, port: 2525, response: 421 mailpit.test Service not available, try again later
+
+2026-12-18T19:26:14.077-05:00 ERROR 28316 --- [notification-service] [nio-8181-exec-3] .e.e.c.d.n.s.NotificationServiceSmtpImpl : Error enviando el correo a cliente33@mailpit.test: Mail server connection failed. Failed messages: jakarta.mail.MessagingException: Got bad greeting from SMTP host: localhost, port: 2525, response: 421 mailpit.test Service not available, try again later
+
+2026-12-18T19:26:24.285-05:00 ERROR 28316 --- [notification-service] [nio-8181-exec-2] .e.e.c.d.n.s.NotificationServiceSmtpImpl : Error enviando el correo a cliente52@mailpit.test: Mail server connection failed. Failed messages: jakarta.mail.MessagingException: Got bad greeting from SMTP host: localhost, port: 2525, response: 421 mailpit.test Service not available, try again later
+
+2026-12-18T19:26:24.849-05:00 ERROR 28316 --- [notification-service] [nio-8181-exec-6] .e.e.c.d.n.s.NotificationServiceSmtpImpl : Error enviando el correo a cliente53@mailpit.test: Mail server connection failed. Failed messages: jakarta.mail.MessagingException: Got bad greeting from SMTP host: localhost, port: 2525, response: 421 mailpit.test Service not available, try again later
+
+2026-12-18T19:27:28.250-05:00 ERROR 28316 --- [notification-service] [io-8181-exec-10] .e.e.c.d.n.s.NotificationServiceSmtpImpl : Error enviando el correo a cliente10@mailpit.test: Mail server connection failed. Failed messages: jakarta.mail.MessagingException: Got bad greeting from SMTP host: localhost, port: 2525, response: 421 mailpit.test Service not available, try again later
+
+2026-12-18T19:27:28.807-05:00 ERROR 28316 --- [notification-service] [nio-8181-exec-1] .e.e.c.d.n.s.NotificationServiceSmtpImpl : Error enviando el correo a cliente11@mailpit.test: Mail server connection failed. Failed messages: jakarta.mail.MessagingException: Got bad greeting from SMTP host: localhost, port: 2525, response: 421 mailpit.test Service not available, try again later
+
+2026-12-18T19:27:29.343-05:00 ERROR 28316 --- [notification-service] [nio-8181-exec-4] .e.e.c.d.n.s.NotificationServiceSmtpImpl : Error enviando el correo a cliente12@mailpit.test: Mail server connection failed. Failed messages: jakarta.mail.MessagingException: Got bad greeting from SMTP host: localhost, port: 2525, response: 421 mailpit.test Service not available, try again later
+
+2026-12-18T19:27:29.874-05:00 ERROR 28316 --- [notification-service] [nio-8181-exec-8] .e.e.c.d.n.s.NotificationServiceSmtpImpl : Error enviando el correo a cliente13@mailpit.test: Mail server connection failed. Failed messages: jakarta.mail.MessagingException: Got bad greeting from SMTP host: localhost, port: 2525, response: 421 mailpit.test Service not available, try again later
+
+2026-12-18T19:27:30.428-05:00 ERROR 28316 --- [notification-service] [nio-8181-exec-9] .e.e.c.d.n.s.NotificationServiceSmtpImpl : Error enviando el correo a cliente14@mailpit.test: Mail server connection failed. Failed messages: jakarta.mail.MessagingException: Got bad greeting from SMTP host: localhost, port: 2525, response: 421 mailpit.test Service not available, try again later
+
+2026-12-18T19:27:40.656-05:00 ERROR 28316 --- [notification-service] [nio-8181-exec-5] .e.e.c.d.n.s.NotificationServiceSmtpImpl : Error enviando el correo a cliente33@mailpit.test: Mail server connection failed. Failed messages: jakarta.mail.MessagingException: Got bad greeting from SMTP host: localhost, port: 2525, response: 421 mailpit.test Service not available, try again later
+
+2026-12-18T19:27:41.214-05:00 ERROR 28316 --- [notification-service] [nio-8181-exec-3] .e.e.c.d.n.s.NotificationServiceSmtpImpl : Error enviando el correo a cliente34@mailpit.test: Mail server connection failed. Failed messages: jakarta.mail.MessagingException: Got bad greeting from SMTP host: localhost, port: 2525, response: 421 mailpit.test Service not available, try again later
+
+2026-12-18T19:27:51.389-05:00 ERROR 28316 --- [notification-service] [nio-8181-exec-2] .e.e.c.d.n.s.NotificationServiceSmtpImpl : Error enviando el correo a cliente53@mailpit.test: Mail server connection failed. Failed messages: jakarta.mail.MessagingException: Got bad greeting from SMTP host: localhost, port: 2525, response: 421 mailpit.test Service not available, try again later
+
+2026-12-18T19:27:51.941-05:00 ERROR 28316 --- [notification-service] [nio-8181-exec-6] .e.e.c.d.n.s.NotificationServiceSmtpImpl : Error enviando el correo a cliente54@mailpit.test: Mail server connection failed. Failed messages: jakarta.mail.MessagingException: Got bad greeting from SMTP host: localhost, port: 2525, response: 421 mailpit.test Service not available, try again later
+

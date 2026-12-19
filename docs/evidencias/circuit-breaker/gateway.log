@@ -1,0 +1,70 @@
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.4.0)
+
+2026-12-18T19:25:12.260-05:00  INFO 20224 --- [api-gateway-service] [           main] c.e.e.c.d.s.ServicioGatewayApplication   : Starting ServicioGatewayApplication v0.0.1-SNAPSHOT using Java 21.0.1 with PID 20224 (C:\proyectos\01-NOTIFICACIONES-MASIVAS-SPRING-CLOUD\02-api-gateway-service\target\servicio-gateway-0.0.1-SNAPSHOT.jar started by usuario in <repo>)
+2026-12-18T19:25:12.270-05:00  INFO 20224 --- [api-gateway-service] [           main] c.e.e.c.d.s.ServicioGatewayApplication   : The following 1 profile is active: "circuitbreaker"
+2026-12-18T19:25:17.174-05:00  INFO 20224 --- [api-gateway-service] [           main] o.s.cloud.context.scope.GenericScope     : BeanFactory id=618f0a8d-5382-38dc-b58a-9580b1c253d1
+2026-12-18T19:25:20.867-05:00  INFO 20224 --- [api-gateway-service] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [After]
+2026-12-18T19:25:20.878-05:00  INFO 20224 --- [api-gateway-service] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Before]
+2026-12-18T19:25:20.879-05:00  INFO 20224 --- [api-gateway-service] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Between]
+2026-12-18T19:25:20.879-05:00  INFO 20224 --- [api-gateway-service] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Cookie]
+2026-12-18T19:25:20.880-05:00  INFO 20224 --- [api-gateway-service] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Header]
+2026-12-18T19:25:20.880-05:00  INFO 20224 --- [api-gateway-service] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Host]
+2026-12-18T19:25:20.881-05:00  INFO 20224 --- [api-gateway-service] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Method]
+2026-12-18T19:25:20.897-05:00  INFO 20224 --- [api-gateway-service] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Path]
+2026-12-18T19:25:20.898-05:00  INFO 20224 --- [api-gateway-service] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Query]
+2026-12-18T19:25:20.901-05:00  INFO 20224 --- [api-gateway-service] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [ReadBody]
+2026-12-18T19:25:20.902-05:00  INFO 20224 --- [api-gateway-service] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [RemoteAddr]
+2026-12-18T19:25:20.903-05:00  INFO 20224 --- [api-gateway-service] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [XForwardedRemoteAddr]
+2026-12-18T19:25:20.904-05:00  INFO 20224 --- [api-gateway-service] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Weight]
+2026-12-18T19:25:20.906-05:00  INFO 20224 --- [api-gateway-service] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [CloudFoundryRouteService]
+2026-12-18T19:25:21.724-05:00  INFO 20224 --- [api-gateway-service] [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 5 endpoints beneath base path '/actuator'
+2026-12-18T19:25:22.459-05:00  INFO 20224 --- [api-gateway-service] [           main] DiscoveryClientOptionalArgsConfiguration : Eureka HTTP Client uses RestTemplate.
+2026-12-18T19:25:22.515-05:00  WARN 20224 --- [api-gateway-service] [           main] iguration$LoadBalancerCaffeineWarnLogger : Spring Cloud LoadBalancer is currently working with the default cache. While this cache implementation is useful for development and tests, it's recommended to use Caffeine cache in production.You can switch to using Caffeine cache, by adding it and org.springframework.cache.caffeine.CaffeineCacheManager to the classpath.
+2026-12-18T19:25:22.608-05:00  INFO 20224 --- [api-gateway-service] [           main] o.s.c.n.eureka.InstanceInfoFactory       : Setting initial instance status as: STARTING
+2026-12-18T19:25:22.667-05:00  INFO 20224 --- [api-gateway-service] [           main] com.netflix.discovery.DiscoveryClient    : Initializing Eureka in region us-east-1
+2026-12-18T19:25:22.678-05:00  INFO 20224 --- [api-gateway-service] [           main] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-12-18T19:25:22.705-05:00  INFO 20224 --- [api-gateway-service] [           main] com.netflix.discovery.DiscoveryClient    : Disable delta property : false
+2026-12-18T19:25:22.706-05:00  INFO 20224 --- [api-gateway-service] [           main] com.netflix.discovery.DiscoveryClient    : Single vip registry refresh property : null
+2026-12-18T19:25:22.706-05:00  INFO 20224 --- [api-gateway-service] [           main] com.netflix.discovery.DiscoveryClient    : Force full registry fetch : false
+2026-12-18T19:25:22.707-05:00  INFO 20224 --- [api-gateway-service] [           main] com.netflix.discovery.DiscoveryClient    : Application is null : false
+2026-12-18T19:25:22.707-05:00  INFO 20224 --- [api-gateway-service] [           main] com.netflix.discovery.DiscoveryClient    : Registered Applications size is zero : true
+2026-12-18T19:25:22.708-05:00  INFO 20224 --- [api-gateway-service] [           main] com.netflix.discovery.DiscoveryClient    : Application version is -1: true
+2026-12-18T19:25:22.709-05:00  INFO 20224 --- [api-gateway-service] [           main] com.netflix.discovery.DiscoveryClient    : Getting all instance registry info from the eureka server
+2026-12-18T19:25:23.383-05:00  INFO 20224 --- [api-gateway-service] [           main] com.netflix.discovery.DiscoveryClient    : The response status is 200
+2026-12-18T19:25:23.389-05:00  INFO 20224 --- [api-gateway-service] [           main] com.netflix.discovery.DiscoveryClient    : Starting heartbeat executor: renew interval is: 30
+2026-12-18T19:25:23.391-05:00  INFO 20224 --- [api-gateway-service] [           main] c.n.discovery.InstanceInfoReplicator     : InstanceInfoReplicator onDemand update allowed rate per min is 4
+2026-12-18T19:25:23.396-05:00  INFO 20224 --- [api-gateway-service] [           main] com.netflix.discovery.DiscoveryClient    : Discovery Client initialized at timestamp 1797639923393 with initial instances count: 0
+2026-12-18T19:25:23.400-05:00  INFO 20224 --- [api-gateway-service] [           main] o.s.c.n.e.s.EurekaServiceRegistry        : Registering application API-GATEWAY-SERVICE with eureka with status UP
+2026-12-18T19:25:23.401-05:00  INFO 20224 --- [api-gateway-service] [           main] com.netflix.discovery.DiscoveryClient    : Saw local status change event StatusChangeEvent [timestamp=1797639923401, current=UP, previous=STARTING]
+2026-12-18T19:25:23.404-05:00  INFO 20224 --- [api-gateway-service] [foReplicator-%d] com.netflix.discovery.DiscoveryClient    : DiscoveryClient_API-GATEWAY-SERVICE/host-local:api-gateway-service:8090: registering service...
+2026-12-18T19:25:23.486-05:00  INFO 20224 --- [api-gateway-service] [foReplicator-%d] com.netflix.discovery.DiscoveryClient    : DiscoveryClient_API-GATEWAY-SERVICE/host-local:api-gateway-service:8090 - registration status: 204
+2026-12-18T19:25:23.666-05:00  INFO 20224 --- [api-gateway-service] [           main] o.s.b.web.embedded.netty.NettyWebServer  : Netty started on port 8090 (http)
+2026-12-18T19:25:23.672-05:00  INFO 20224 --- [api-gateway-service] [           main] .s.c.n.e.s.EurekaAutoServiceRegistration : Updating port to 8090
+2026-12-18T19:25:23.724-05:00  INFO 20224 --- [api-gateway-service] [           main] c.e.e.c.d.s.ServicioGatewayApplication   : Started ServicioGatewayApplication in 12.991 seconds (process running for 14.307)
+2026-12-18T19:25:26.836-05:00  WARN 20224 --- [api-gateway-service] [ctor-http-nio-2] o.s.c.l.core.RoundRobinLoadBalancer      : No servers available for service: notification-service
+2026-12-18T19:25:28.399-05:00  INFO 20224 --- [api-gateway-service] [reshExecutor-%d] com.netflix.discovery.DiscoveryClient    : Disable delta property : false
+2026-12-18T19:25:28.404-05:00  INFO 20224 --- [api-gateway-service] [reshExecutor-%d] com.netflix.discovery.DiscoveryClient    : Single vip registry refresh property : null
+2026-12-18T19:25:28.406-05:00  INFO 20224 --- [api-gateway-service] [reshExecutor-%d] com.netflix.discovery.DiscoveryClient    : Force full registry fetch : false
+2026-12-18T19:25:28.406-05:00  INFO 20224 --- [api-gateway-service] [reshExecutor-%d] com.netflix.discovery.DiscoveryClient    : Application is null : false
+2026-12-18T19:25:28.407-05:00  INFO 20224 --- [api-gateway-service] [reshExecutor-%d] com.netflix.discovery.DiscoveryClient    : Registered Applications size is zero : true
+2026-12-18T19:25:28.408-05:00  INFO 20224 --- [api-gateway-service] [reshExecutor-%d] com.netflix.discovery.DiscoveryClient    : Application version is -1: false
+2026-12-18T19:25:28.408-05:00  INFO 20224 --- [api-gateway-service] [reshExecutor-%d] com.netflix.discovery.DiscoveryClient    : Getting all instance registry info from the eureka server
+2026-12-18T19:25:28.417-05:00  INFO 20224 --- [api-gateway-service] [reshExecutor-%d] com.netflix.discovery.DiscoveryClient    : The response status is 200
+2026-12-18T19:25:29.902-05:00  WARN 20224 --- [api-gateway-service] [ctor-http-nio-3] o.s.c.l.core.RoundRobinLoadBalancer      : No servers available for service: notification-service
+2026-12-18T19:25:32.923-05:00  WARN 20224 --- [api-gateway-service] [ctor-http-nio-4] o.s.c.l.core.RoundRobinLoadBalancer      : No servers available for service: notification-service
+2026-12-18T19:25:33.425-05:00  INFO 20224 --- [api-gateway-service] [reshExecutor-%d] com.netflix.discovery.DiscoveryClient    : Disable delta property : false
+2026-12-18T19:25:33.428-05:00  INFO 20224 --- [api-gateway-service] [reshExecutor-%d] com.netflix.discovery.DiscoveryClient    : Single vip registry refresh property : null
+2026-12-18T19:25:33.429-05:00  INFO 20224 --- [api-gateway-service] [reshExecutor-%d] com.netflix.discovery.DiscoveryClient    : Force full registry fetch : false
+2026-12-18T19:25:33.429-05:00  INFO 20224 --- [api-gateway-service] [reshExecutor-%d] com.netflix.discovery.DiscoveryClient    : Application is null : false
+2026-12-18T19:25:33.430-05:00  INFO 20224 --- [api-gateway-service] [reshExecutor-%d] com.netflix.discovery.DiscoveryClient    : Registered Applications size is zero : true
+2026-12-18T19:25:33.431-05:00  INFO 20224 --- [api-gateway-service] [reshExecutor-%d] com.netflix.discovery.DiscoveryClient    : Application version is -1: false
+2026-12-18T19:25:33.431-05:00  INFO 20224 --- [api-gateway-service] [reshExecutor-%d] com.netflix.discovery.DiscoveryClient    : Getting all instance registry info from the eureka server
+2026-12-18T19:25:33.455-05:00  INFO 20224 --- [api-gateway-service] [reshExecutor-%d] com.netflix.discovery.DiscoveryClient    : The response status is 200

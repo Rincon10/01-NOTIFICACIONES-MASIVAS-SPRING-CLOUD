@@ -1,0 +1,125 @@
+﻿ t(s)    #  HTTP     ms  responde                   circuito   fallas%  rechazadas
+  0.1    1   200     33  enviada                    CLOSED        0.0%  0
+  0.6    2   200     34  enviada                    CLOSED        0.0%  0
+  1.2    3   200     34  enviada                    CLOSED        0.0%  0
+  1.8    4   200     35  enviada                    CLOSED        0.0%  0
+  2.3    5   200     45  enviada                    CLOSED        0.0%  0
+  2.9    6   200     37  enviada                    CLOSED        0.0%  0
+  3.5    7   200     32  enviada                    CLOSED        0.0%  0
+  4.0    8   200     31  enviada                    CLOSED        0.0%  0
+  4.6    9   200     36  enviada                    CLOSED        0.0%  0
+  5.1   10   503     30  fallo en notification      CLOSED       10.0%  0
+  5.7   11   503     28  fallo en notification      CLOSED       20.0%  0
+  6.2   12   503     12  fallo en notification      CLOSED       30.0%  0
+  6.8   13   503     28  fallo en notification      CLOSED       40.0%  0
+  7.3   14   503     30  fallo en notification      OPEN         50.0%  0
+  7.8   15   503     16  CORTADA (circuito abierto) OPEN         50.0%  1
+  8.4   16   503     33  CORTADA (circuito abierto) OPEN         50.0%  2
+  8.9   17   503     20  CORTADA (circuito abierto) OPEN         50.0%  3
+  9.5   18   503     17  CORTADA (circuito abierto) OPEN         50.0%  4
+ 10.0   19   503      1  CORTADA (circuito abierto) OPEN         50.0%  5
+ 10.5   20   503     16  CORTADA (circuito abierto) OPEN         50.0%  6
+ 11.0   21   503      4  CORTADA (circuito abierto) OPEN         50.0%  7
+ 11.6   22   503     15  CORTADA (circuito abierto) OPEN         50.0%  8
+ 12.1   23   503     16  CORTADA (circuito abierto) OPEN         50.0%  9
+ 12.7   24   503     17  CORTADA (circuito abierto) OPEN         50.0%  10
+ 13.2   25   503     17  CORTADA (circuito abierto) OPEN         50.0%  11
+ 13.8   26   503     20  CORTADA (circuito abierto) OPEN         50.0%  12
+ 14.3   27   503     19  CORTADA (circuito abierto) OPEN         50.0%  13
+ 14.8   28   503     17  CORTADA (circuito abierto) OPEN         50.0%  14
+ 15.4   29   503     17  CORTADA (circuito abierto) OPEN         50.0%  15
+ 15.9   30   503     15  CORTADA (circuito abierto) OPEN         50.0%  16
+ 16.5   31   503      2  CORTADA (circuito abierto) OPEN         50.0%  17
+ 17.0   32   503     18  CORTADA (circuito abierto) OPEN         50.0%  18
+ 17.5   33   503     35  fallo en notification      HALF_OPEN    -1.0%  0
+ 18.1   34   503     30  fallo en notification      OPEN        100.0%  0
+ 18.6   35   503     18  CORTADA (circuito abierto) OPEN        100.0%  1
+ 19.2   36   503     18  CORTADA (circuito abierto) OPEN        100.0%  2
+ 19.7   37   503     16  CORTADA (circuito abierto) OPEN        100.0%  3
+ 20.2   38   503     15  CORTADA (circuito abierto) OPEN        100.0%  4
+ 20.8   39   503     17  CORTADA (circuito abierto) OPEN        100.0%  5
+ 21.3   40   503      0  CORTADA (circuito abierto) OPEN        100.0%  6
+ 21.8   41   503     19  CORTADA (circuito abierto) OPEN        100.0%  7
+ 22.3   42   503     17  CORTADA (circuito abierto) OPEN        100.0%  8
+ 22.9   43   503     16  CORTADA (circuito abierto) OPEN        100.0%  9
+ 23.4   44   503     15  CORTADA (circuito abierto) OPEN        100.0%  10
+ 23.9   45   503      1  CORTADA (circuito abierto) OPEN        100.0%  11
+ 24.5   46   503     20  CORTADA (circuito abierto) OPEN        100.0%  12
+ 25.0   47   503      2  CORTADA (circuito abierto) OPEN        100.0%  13
+ 25.6   48   503     16  CORTADA (circuito abierto) OPEN        100.0%  14
+ 26.1   49   503     17  CORTADA (circuito abierto) OPEN        100.0%  15
+ 26.6   50   503     16  CORTADA (circuito abierto) OPEN        100.0%  16
+ 27.2   51   503     16  CORTADA (circuito abierto) OPEN        100.0%  17
+ 27.7   52   503     17  CORTADA (circuito abierto) OPEN        100.0%  18
+ 28.3   53   503     32  fallo en notification      HALF_OPEN    -1.0%  0
+ 28.8   54   503     38  fallo en notification      OPEN        100.0%  0
+ 29.4   55   503     18  CORTADA (circuito abierto) OPEN        100.0%  1
+ 29.9   56   503     20  CORTADA (circuito abierto) OPEN        100.0%  2
+ 30.5   57   503     17  CORTADA (circuito abierto) OPEN        100.0%  3
+ 31.0   58   503     16  CORTADA (circuito abierto) OPEN        100.0%  4
+ 31.5   59   503     16  CORTADA (circuito abierto) OPEN        100.0%  5
+ 32.1   60   503     15  CORTADA (circuito abierto) OPEN        100.0%  6
+ 32.6   61   503      3  CORTADA (circuito abierto) OPEN        100.0%  7
+ 33.1   62   503     18  CORTADA (circuito abierto) OPEN        100.0%  8
+ 33.7   63   503     17  CORTADA (circuito abierto) OPEN        100.0%  9
+ 34.2   64   503     19  CORTADA (circuito abierto) OPEN        100.0%  10
+ 34.8   65   503     19  CORTADA (circuito abierto) OPEN        100.0%  11
+ 35.3   66   503      5  CORTADA (circuito abierto) OPEN        100.0%  12
+ 35.8   67   503     16  CORTADA (circuito abierto) OPEN        100.0%  13
+ 36.3   68   503     20  CORTADA (circuito abierto) OPEN        100.0%  14
+ 36.9   69   503     16  CORTADA (circuito abierto) OPEN        100.0%  15
+ 37.4   70   503     18  CORTADA (circuito abierto) OPEN        100.0%  16
+ 38.0   71   503     18  CORTADA (circuito abierto) OPEN        100.0%  17
+ 38.5   72   503     19  CORTADA (circuito abierto) OPEN        100.0%  18
+ 39.1   73   200     41  enviada                    HALF_OPEN    -1.0%  0
+ 39.6   74   200     38  enviada                    CLOSED       -1.0%  0
+ 40.2   75   200     23  enviada                    CLOSED       -1.0%  0
+ 40.8   76   200     36  enviada                    CLOSED       -1.0%  0
+ 41.3   77   200     33  enviada                    CLOSED       -1.0%  0
+ 41.9   78   200     40  enviada                    CLOSED       -1.0%  0
+ 42.5   79   200     39  enviada                    CLOSED        0.0%  0
+ 43.0   80   200     29  enviada                    CLOSED        0.0%  0
+ 43.6   81   200     35  enviada                    CLOSED        0.0%  0
+ 44.1   82   200     35  enviada                    CLOSED        0.0%  0
+ 44.7   83   200     34  enviada                    CLOSED        0.0%  0
+ 45.3   84   200     35  enviada                    CLOSED        0.0%  0
+ 45.8   85   200     30  enviada                    CLOSED        0.0%  0
+ 46.4   86   200     29  enviada                    CLOSED        0.0%  0
+ 46.9   87   200     36  enviada                    CLOSED        0.0%  0
+ 47.5   88   200     41  enviada                    CLOSED        0.0%  0
+ 48.1   89   200     36  enviada                    CLOSED        0.0%  0
+ 48.6   90   200     36  enviada                    CLOSED        0.0%  0
+ 49.2   91   200     34  enviada                    CLOSED        0.0%  0
+ 49.7   92   200     34  enviada                    CLOSED        0.0%  0
+ 50.3   93   200     29  enviada                    CLOSED        0.0%  0
+ 50.9   94   200     34  enviada                    CLOSED        0.0%  0
+ 51.4   95   200     31  enviada                    CLOSED        0.0%  0
+ 52.0   96   200     20  enviada                    CLOSED        0.0%  0
+ 52.5   97   200     32  enviada                    CLOSED        0.0%  0
+ 53.1   98   200     41  enviada                    CLOSED        0.0%  0
+ 53.7   99   200     49  enviada                    CLOSED        0.0%  0
+ 54.3  100   200     42  enviada                    CLOSED        0.0%  0
+ 54.8  101   200     32  enviada                    CLOSED        0.0%  0
+ 55.4  102   200     14  enviada                    CLOSED        0.0%  0
+ 55.9  103   200     37  enviada                    CLOSED        0.0%  0
+ 56.5  104   200     32  enviada                    CLOSED        0.0%  0
+ 57.1  105   200     39  enviada                    CLOSED        0.0%  0
+ 57.6  106   200     36  enviada                    CLOSED        0.0%  0
+ 58.2  107   200     41  enviada                    CLOSED        0.0%  0
+ 58.8  108   200     37  enviada                    CLOSED        0.0%  0
+ 59.3  109   200     24  enviada                    CLOSED        0.0%  0
+ 59.9  110   200     33  enviada                    CLOSED        0.0%  0
+ 60.5  111   200     37  enviada                    CLOSED        0.0%  0
+ 61.0  112   200     38  enviada                    CLOSED        0.0%  0
+ 61.6  113   200     36  enviada                    CLOSED        0.0%  0
+
+Transiciones de estado del circuito:
+  19:27:40.445  OPEN_TO_HALF_OPEN
+  19:27:41.214  HALF_OPEN_TO_OPEN
+  19:27:51.227  OPEN_TO_HALF_OPEN
+  19:27:51.944  HALF_OPEN_TO_OPEN
+  19:28:01.954  OPEN_TO_HALF_OPEN
+  19:28:02.752  HALF_OPEN_TO_CLOSED
+
+Total 113: 50 enviadas, 9 fallaron en notification-service, 54 cortadas por el circuito (fallback).
+Notificaciones perdidas: 63 (el fallback no las guarda ni las reintenta).

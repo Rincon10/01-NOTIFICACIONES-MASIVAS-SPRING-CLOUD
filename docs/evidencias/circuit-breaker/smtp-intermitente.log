@@ -1,0 +1,60 @@
+19:27:20.110  SMTP intermitente en :2525 -> 127.0.0.1:1025 (fallar-primeras=0, caida=8.0..35.0s)
+19:27:23.172  conexion 1 aceptada -> 127.0.0.1:1025
+19:27:23.737  conexion 2 aceptada -> 127.0.0.1:1025
+19:27:24.297  conexion 3 aceptada -> 127.0.0.1:1025
+19:27:24.854  conexion 4 aceptada -> 127.0.0.1:1025
+19:27:25.429  conexion 5 aceptada -> 127.0.0.1:1025
+19:27:25.995  conexion 6 aceptada -> 127.0.0.1:1025
+19:27:26.562  conexion 7 aceptada -> 127.0.0.1:1025
+19:27:27.132  conexion 8 aceptada -> 127.0.0.1:1025
+19:27:27.691  conexion 9 aceptada -> 127.0.0.1:1025
+19:27:28.246  conexion 10 rechazada (ventana de caida): 421 Service not available
+19:27:28.802  conexion 11 rechazada (ventana de caida): 421 Service not available
+19:27:29.339  conexion 12 rechazada (ventana de caida): 421 Service not available
+19:27:29.870  conexion 13 rechazada (ventana de caida): 421 Service not available
+19:27:30.424  conexion 14 rechazada (ventana de caida): 421 Service not available
+19:27:40.649  conexion 15 rechazada (ventana de caida): 421 Service not available
+19:27:41.212  conexion 16 rechazada (ventana de caida): 421 Service not available
+19:27:51.381  conexion 17 rechazada (ventana de caida): 421 Service not available
+19:27:51.934  conexion 18 rechazada (ventana de caida): 421 Service not available
+19:28:02.180  conexion 19 aceptada -> 127.0.0.1:1025
+19:28:02.737  conexion 20 aceptada -> 127.0.0.1:1025
+19:28:03.302  conexion 21 aceptada -> 127.0.0.1:1025
+19:28:03.880  conexion 22 aceptada -> 127.0.0.1:1025
+19:28:04.457  conexion 23 aceptada -> 127.0.0.1:1025
+19:28:05.021  conexion 24 aceptada -> 127.0.0.1:1025
+19:28:05.602  conexion 25 aceptada -> 127.0.0.1:1025
+19:28:06.146  conexion 26 aceptada -> 127.0.0.1:1025
+19:28:06.699  conexion 27 aceptada -> 127.0.0.1:1025
+19:28:07.256  conexion 28 aceptada -> 127.0.0.1:1025
+19:28:07.815  conexion 29 aceptada -> 127.0.0.1:1025
+19:28:08.360  conexion 30 aceptada -> 127.0.0.1:1025
+19:28:08.910  conexion 31 aceptada -> 127.0.0.1:1025
+19:28:09.472  conexion 32 aceptada -> 127.0.0.1:1025
+19:28:10.024  conexion 33 aceptada -> 127.0.0.1:1025
+19:28:10.592  conexion 34 aceptada -> 127.0.0.1:1025
+19:28:11.153  conexion 35 aceptada -> 127.0.0.1:1025
+19:28:11.732  conexion 36 aceptada -> 127.0.0.1:1025
+19:28:12.293  conexion 37 aceptada -> 127.0.0.1:1025
+19:28:12.854  conexion 38 aceptada -> 127.0.0.1:1025
+19:28:13.415  conexion 39 aceptada -> 127.0.0.1:1025
+19:28:13.979  conexion 40 aceptada -> 127.0.0.1:1025
+19:28:14.532  conexion 41 aceptada -> 127.0.0.1:1025
+19:28:15.080  conexion 42 aceptada -> 127.0.0.1:1025
+19:28:15.652  conexion 43 aceptada -> 127.0.0.1:1025
+19:28:16.201  conexion 44 aceptada -> 127.0.0.1:1025
+19:28:16.776  conexion 45 aceptada -> 127.0.0.1:1025
+19:28:17.360  conexion 46 aceptada -> 127.0.0.1:1025
+19:28:17.930  conexion 47 aceptada -> 127.0.0.1:1025
+19:28:18.469  conexion 48 aceptada -> 127.0.0.1:1025
+19:28:19.036  conexion 49 aceptada -> 127.0.0.1:1025
+19:28:19.615  conexion 50 aceptada -> 127.0.0.1:1025
+19:28:20.166  conexion 51 aceptada -> 127.0.0.1:1025
+19:28:20.742  conexion 52 aceptada -> 127.0.0.1:1025
+19:28:21.323  conexion 53 aceptada -> 127.0.0.1:1025
+19:28:21.885  conexion 54 aceptada -> 127.0.0.1:1025
+19:28:22.439  conexion 55 aceptada -> 127.0.0.1:1025
+19:28:23.002  conexion 56 aceptada -> 127.0.0.1:1025
+19:28:23.558  conexion 57 aceptada -> 127.0.0.1:1025
+19:28:24.125  conexion 58 aceptada -> 127.0.0.1:1025
+19:28:24.693  conexion 59 aceptada -> 127.0.0.1:1025
