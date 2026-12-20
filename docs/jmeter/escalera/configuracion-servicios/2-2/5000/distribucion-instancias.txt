@@ -1,0 +1,3 @@
+replica,peticiones,porcentaje
+notification-spring-cloud--0000002-7594f49b49-87kq8,2500,50.0
+notification-spring-cloud--0000002-7594f49b49-mbvr5,2500,50.0

@@ -62,6 +62,11 @@ curl -X POST http://localhost:8090/api/notifications -H "Content-Type: applicati
 
 ### Documentación adicional
 - [Despliegue en Azure Container Apps con Mailpit](docs/DESPLIEGUE-AZURE.md)
+  (paso a paso con capturas: [Word](docs/Paso%20a%20paso%20para%20despliegue%20de%20spring%20cloud%20en%20azure.docx);
+  evidencia: [docs/evidencias/despliegue-azure-2026-12-19](docs/evidencias/despliegue-azure-2026-12-19/tiempos.txt))
+- [Patrones de la arquitectura: Eureka, health checks, balanceo, configuración, circuit breaker](docs/PATRONES.md)
+- [Diagramas draw.io (C4, flujo y topologías)](docs/diagramas/README.md)
+- [Resultados de la escalera en Azure por topología](docs/jmeter/escalera/configuracion-servicios/README.md)
 - [Benchmark comparativo de las tres alternativas](docs/BENCHMARK-COMPARATIVO.md)
 - [Resiliencia: Circuit Breaker (Resilience4j) en el gateway, con evidencia](docs/RESILIENCIA.md)
 - [Escalera de pruebas JMeter por topología (1-1, 2-2, 3-6)](docs/jmeter/escalera/README.md)

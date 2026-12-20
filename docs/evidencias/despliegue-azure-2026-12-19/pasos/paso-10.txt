@@ -1,0 +1,23 @@
+PROMPT docker push dnsstudentacr.azurecr.io/config-service-spring-cloud:1.0
+The push refers to repository [dnsstudentacr.azurecr.io/config-service-spring-cloud]
+ca75bcfef82f: Preparing
+c98fd790469f: Preparing
+222c26954350: Preparing
+f0632bcf3e87: Preparing
+a5906c871821: Preparing
+d37b13832143: Preparing
+2faec1a7ba56: Preparing
+3c7800c452bd: Preparing
+2faec1a7ba56: Waiting
+d37b13832143: Waiting
+3c7800c452bd: Waiting
+a5906c871821: Mounted from discovery-service-spring-cloud
+c98fd790469f: Mounted from discovery-service-spring-cloud
+f0632bcf3e87: Mounted from discovery-service-spring-cloud
+222c26954350: Mounted from discovery-service-spring-cloud
+d37b13832143: Mounted from discovery-service-spring-cloud
+3c7800c452bd: Mounted from discovery-service-spring-cloud
+2faec1a7ba56: Mounted from discovery-service-spring-cloud
+ca75bcfef82f: Pushed
+1.0: digest: sha256:1737fbe2d8e95adcc09d6ac3b3113227855eabfefe81a4d47730403ebb6c9db9 size: 1993
+

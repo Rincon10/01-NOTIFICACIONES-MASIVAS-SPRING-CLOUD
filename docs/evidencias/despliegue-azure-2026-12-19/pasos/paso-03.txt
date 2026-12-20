@@ -1,0 +1,3 @@
+PROMPT az acr login --name dnsstudentacr
+Login Succeeded
+

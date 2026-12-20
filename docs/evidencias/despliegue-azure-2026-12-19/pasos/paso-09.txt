@@ -1,0 +1,23 @@
+PROMPT docker push dnsstudentacr.azurecr.io/discovery-service-spring-cloud:1.0
+The push refers to repository [dnsstudentacr.azurecr.io/discovery-service-spring-cloud]
+286f794d0893: Preparing
+c98fd790469f: Preparing
+222c26954350: Preparing
+f0632bcf3e87: Preparing
+a5906c871821: Preparing
+d37b13832143: Preparing
+2faec1a7ba56: Preparing
+3c7800c452bd: Preparing
+2faec1a7ba56: Waiting
+3c7800c452bd: Waiting
+d37b13832143: Waiting
+222c26954350: Layer already exists
+c98fd790469f: Layer already exists
+a5906c871821: Layer already exists
+d37b13832143: Layer already exists
+f0632bcf3e87: Layer already exists
+3c7800c452bd: Layer already exists
+2faec1a7ba56: Layer already exists
+286f794d0893: Pushed
+1.0: digest: sha256:73c354925c082a3021511b7762cfc14f8d09078706771845554d79b588bc9357 size: 1993
+

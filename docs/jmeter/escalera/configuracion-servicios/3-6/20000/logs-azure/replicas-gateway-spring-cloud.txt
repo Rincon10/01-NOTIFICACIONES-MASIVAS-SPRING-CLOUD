@@ -1,0 +1,5 @@
+Replica                                         Estado    Creada
+----------------------------------------------  --------  --------------------
+gateway-spring-cloud--0000004-59bd87747b-8vdn9  Running   2026-12-19T23:46:43Z
+gateway-spring-cloud--0000004-59bd87747b-bmp22  Running   2026-12-19T23:46:43Z
+gateway-spring-cloud--0000004-59bd87747b-fjbgv  Running   2026-12-19T23:46:43Z

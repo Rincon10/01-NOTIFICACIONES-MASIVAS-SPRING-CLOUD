@@ -1,0 +1,23 @@
+PROMPT bash -c docker tag notification-service-spring-cloud:1.0 dnsstudentacr.azurecr.io/notification-service-spring-cloud:1.0 && docker push dnsstudentacr.azurecr.io/notification-service-spring-cloud:1.0
+The push refers to repository [dnsstudentacr.azurecr.io/notification-service-spring-cloud]
+5bbafa052347: Preparing
+c98fd790469f: Preparing
+222c26954350: Preparing
+f0632bcf3e87: Preparing
+a5906c871821: Preparing
+d37b13832143: Preparing
+2faec1a7ba56: Preparing
+3c7800c452bd: Preparing
+d37b13832143: Waiting
+2faec1a7ba56: Waiting
+3c7800c452bd: Waiting
+c98fd790469f: Mounted from config-service-spring-cloud
+a5906c871821: Mounted from config-service-spring-cloud
+222c26954350: Mounted from config-service-spring-cloud
+f0632bcf3e87: Mounted from config-service-spring-cloud
+d37b13832143: Mounted from config-service-spring-cloud
+2faec1a7ba56: Mounted from config-service-spring-cloud
+3c7800c452bd: Mounted from config-service-spring-cloud
+5bbafa052347: Pushed
+1.0: digest: sha256:9210206bd64b4885e053abde259f85b7574c857cfcbb3f6a536cbc376cab99ce size: 1993
+

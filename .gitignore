@@ -108,3 +108,6 @@ results/
 
 # Logs de evidencia de las demos de resiliencia (anonimizados)
 !docs/evidencias/**/*.log
+
+# Logs de Azure de la escalera (evidencia de las pruebas en la nube)
+!docs/jmeter/escalera/configuracion-servicios/**/*.log

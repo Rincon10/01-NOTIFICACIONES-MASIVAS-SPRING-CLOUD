@@ -1,0 +1,4 @@
+Replica                                              Estado    Creada
+---------------------------------------------------  --------  --------------------
+notification-spring-cloud--0000002-7594f49b49-87kq8  Running   2026-12-19T23:33:38Z
+notification-spring-cloud--0000002-7594f49b49-mbvr5  Running   2026-12-19T23:33:38Z

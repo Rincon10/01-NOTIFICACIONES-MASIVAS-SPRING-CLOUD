@@ -1,0 +1,27 @@
+2026-12-19T23:18:10.29101  Connecting to the container 'config-spring-cloud'...
+2026-12-19T23:18:10.32028  Successfully Connected to container: 'config-spring-cloud' [Revision: 'config-spring-cloud--yxj7c7p', Replica: 'config-spring-cloud--yxj7c7p-7ff64bcb9b-6cr68']
+2026-12-19T23:03:48.2240334Z stdout F 
+2026-12-19T23:03:48.2241167Z stdout F   .   ____          _            __ _ _
+2026-12-19T23:03:48.2241497Z stdout F  /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+2026-12-19T23:03:48.2241533Z stdout F ( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+2026-12-19T23:03:48.2241555Z stdout F  \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+2026-12-19T23:03:48.2241574Z stdout F   '  |____| .__|_| |_|_| |_\__, | / / / /
+2026-12-19T23:03:48.2241593Z stdout F  =========|_|==============|___/=/_/_/_/
+2026-12-19T23:03:48.2241613Z stdout F 
+2026-12-19T23:03:48.2259230Z stdout F  :: Spring Boot ::                (v3.4.0)
+2026-12-19T23:03:48.2259674Z stdout F 
+2026-12-19T23:03:48.3424262Z stdout F 2026-12-19T23:03:48.340Z  INFO 1 --- [config-service] [           main] c.e.e.c.d.a.c.ConfigServerApplication    : Starting ConfigServerApplication v0.0.1-SNAPSHOT using Java 21.0.13.1 with PID 1 (/app/app.jar started by root in /app)
+2026-12-19T23:03:48.3436812Z stdout F 2026-12-19T23:03:48.343Z  INFO 1 --- [config-service] [           main] c.e.e.c.d.a.c.ConfigServerApplication    : No active profile set, falling back to 1 default profile: "default"
+2026-12-19T23:03:49.5891660Z stdout F 2026-12-19T23:03:49.588Z  INFO 1 --- [config-service] [           main] o.s.cloud.context.scope.GenericScope     : BeanFactory id=ffecd6d0-b73d-3863-8111-f2c32ae27935
+2026-12-19T23:03:49.9764040Z stdout F 2026-12-19T23:03:49.975Z  INFO 1 --- [config-service] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 8888 (http)
+2026-12-19T23:03:50.0025153Z stdout F 2026-12-19T23:03:50.001Z  INFO 1 --- [config-service] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-12-19T23:03:50.0026555Z stdout F 2026-12-19T23:03:50.002Z  INFO 1 --- [config-service] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.33]
+2026-12-19T23:03:50.0447102Z stdout F 2026-12-19T23:03:50.042Z  INFO 1 --- [config-service] [           main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2026-12-19T23:03:50.0447530Z stdout F 2026-12-19T23:03:50.044Z  INFO 1 --- [config-service] [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 1630 ms
+2026-12-19T23:03:51.1156881Z stdout F 2026-12-19T23:03:51.115Z  INFO 1 --- [config-service] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 8888 (http) with context path '/'
+2026-12-19T23:03:51.1417318Z stdout F 2026-12-19T23:03:51.141Z  INFO 1 --- [config-service] [           main] c.e.e.c.d.a.c.ConfigServerApplication    : Started ConfigServerApplication in 3.387 seconds (process running for 4.129)
+2026-12-19T23:04:42.3853596Z stdout F 2026-12-19T23:04:42.384Z  INFO 1 --- [config-service] [nio-8888-exec-9] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-12-19T23:04:42.3854543Z stdout F 2026-12-19T23:04:42.385Z  INFO 1 --- [config-service] [nio-8888-exec-9] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-12-19T23:04:42.3867897Z stdout F 2026-12-19T23:04:42.386Z  INFO 1 --- [config-service] [nio-8888-exec-9] o.s.web.servlet.DispatcherServlet        : Completed initialization in 1 ms
+2026-12-19T23:04:50.8797862Z stdout F 2026-12-19T23:04:50.878Z  INFO 1 --- [config-service] [nio-8888-exec-1] o.s.c.c.s.e.NativeEnvironmentRepository  : Adding property source: Config resource 'file [/tmp/config-repo-734263769666596392/notification-service-prod.properties]' via location 'file:/tmp/config-repo-734263769666596392/'
+2026-12-19T23:16:18.1789862Z stdout F 2026-12-19T23:16:18.178Z  INFO 1 --- [config-service] [nio-8888-exec-2] o.s.c.c.s.e.NativeEnvironmentRepository  : Adding property source: Config resource 'file [/tmp/config-repo-734263769666596392/notification-service-prod.properties]' via location 'file:/tmp/config-repo-734263769666596392/'

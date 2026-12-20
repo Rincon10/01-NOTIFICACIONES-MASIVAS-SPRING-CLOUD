@@ -1,0 +1,5 @@
+PROMPT az account show --query {suscripcion:name, usuario:user.name, estado:state} -o table
+Suscripcion         Usuario                              Estado
+------------------  -----------------------------------  --------
+Azure for Students  <cuenta>  Enabled
+

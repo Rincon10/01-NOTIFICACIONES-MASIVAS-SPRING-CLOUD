@@ -1,0 +1,12 @@
+== topologia 2-2: api-gateway-service=2 notification-service=2
+/ Running ..| Running ..\ Running ..- Running ../ Running ..| Running ..[K/ Running ..| Running ..\ Running ..- Running ../ Running ..| Running ..[K-- esperando replicas Running
+   gateway 2/2  notification 0/2
+   gateway 2/2  notification 2/2
+-- calentamiento: hasta ver 2 replicas distintas de notification-service detras del gateway
+   ronda 1: 1 notification-spring-cloud--0000001-58d8d4c4d7-dmxsr
+   ronda 2: 3 notification-spring-cloud--0000001-58d8d4c4d7-dmxsr notification-spring-cloud--0000002-7594f49b49-87kq8 notification-spring-cloud--0000002-7594f49b49-mbvr5
+== listo: el balanceador reparte entre 2 replicas. Lance la escalera.
+
+real	2m5.981s
+user	0m0.831s
+sys	0m0.967s

@@ -1,0 +1,5 @@
+PROMPT az containerapp update -n notification-spring-cloud -g dns-student-rg --set-env-vars URL_EUREKA_SERVER=https://discovery-spring-cloud.internal.redbush-a66713c9.centralus.azurecontainerapps.io/eureka --query properties.template.containers[0].env[?name=='URL_EUREKA_SERVER'] -o table
+Name
+-----------------
+URL_EUREKA_SERVER
+

@@ -1,0 +1,52 @@
+2026-12-19T23:41:36.06026  Connecting to the container 'notification-spring-cloud'...
+2026-12-19T23:41:36.09090  Successfully Connected to container: 'notification-spring-cloud' [Revision: 'notification-spring-cloud--0000002', Replica: 'notification-spring-cloud--0000002-7594f49b49-mbvr5']
+2026-12-19T23:33:57.6995045Z stdout F 
+2026-12-19T23:33:57.6995446Z stdout F   .   ____          _            __ _ _
+2026-12-19T23:33:57.6995731Z stdout F  /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+2026-12-19T23:33:57.6995757Z stdout F ( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+2026-12-19T23:33:57.6995775Z stdout F  \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+2026-12-19T23:33:57.6995794Z stdout F   '  |____| .__|_| |_|_| |_\__, | / / / /
+2026-12-19T23:33:57.6995812Z stdout F  =========|_|==============|___/=/_/_/_/
+2026-12-19T23:33:57.6995832Z stdout F 
+2026-12-19T23:33:57.6995850Z stdout F  :: Spring Boot ::                (v3.4.0)
+2026-12-19T23:33:57.6995869Z stdout F 
+2026-12-19T23:33:57.8123780Z stdout F 2026-12-19T23:33:57.809Z  INFO 1 --- [notification-service] [           main] e.e.c.d.n.NotificationServiceApplication : Starting NotificationServiceApplication v0.0.1-SNAPSHOT using Java 21.0.13.1 with PID 1 (/app/app.jar started by root in /app)
+2026-12-19T23:33:57.8140915Z stdout F 2026-12-19T23:33:57.813Z  INFO 1 --- [notification-service] [           main] e.e.c.d.n.NotificationServiceApplication : The following 1 profile is active: "prod"
+2026-12-19T23:33:57.8617998Z stdout F 2026-12-19T23:33:57.861Z  INFO 1 --- [notification-service] [           main] o.s.c.c.c.ConfigServerConfigDataLoader   : Fetching config from server at : http://config-spring-cloud
+2026-12-19T23:33:57.8618357Z stdout F 2026-12-19T23:33:57.861Z  INFO 1 --- [notification-service] [           main] o.s.c.c.c.ConfigServerConfigDataLoader   : Located environment: name=notification-service, profiles=[default], label=null, version=dc2c676422ea81afb1d3192e7e67e61760facf5d, state=
+2026-12-19T23:33:57.8618624Z stdout F 2026-12-19T23:33:57.861Z  INFO 1 --- [notification-service] [           main] o.s.c.c.c.ConfigServerConfigDataLoader   : Fetching config from server at : http://config-spring-cloud
+2026-12-19T23:33:57.8618656Z stdout F 2026-12-19T23:33:57.861Z  INFO 1 --- [notification-service] [           main] o.s.c.c.c.ConfigServerConfigDataLoader   : Located environment: name=notification-service, profiles=[prod], label=null, version=dc2c676422ea81afb1d3192e7e67e61760facf5d, state=
+2026-12-19T23:33:58.9947924Z stdout F 2026-12-19T23:33:58.994Z  INFO 1 --- [notification-service] [           main] o.s.cloud.context.scope.GenericScope     : BeanFactory id=9271bb88-1947-3f52-aa47-7eabf06a6d1e
+2026-12-19T23:33:59.2402847Z stdout F 2026-12-19T23:33:59.239Z  INFO 1 --- [notification-service] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 8080 (http)
+2026-12-19T23:33:59.2534248Z stdout F 2026-12-19T23:33:59.252Z  INFO 1 --- [notification-service] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-12-19T23:33:59.2536031Z stdout F 2026-12-19T23:33:59.253Z  INFO 1 --- [notification-service] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.33]
+2026-12-19T23:33:59.2781377Z stdout F 2026-12-19T23:33:59.277Z  INFO 1 --- [notification-service] [           main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2026-12-19T23:33:59.2788834Z stdout F 2026-12-19T23:33:59.278Z  INFO 1 --- [notification-service] [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 1414 ms
+2026-12-19T23:34:00.2024876Z stdout F 2026-12-19T23:34:00.201Z  INFO 1 --- [notification-service] [           main] DiscoveryClientOptionalArgsConfiguration : Eureka HTTP Client uses RestTemplate.
+2026-12-19T23:34:00.2400139Z stdout F 2026-12-19T23:34:00.239Z  WARN 1 --- [notification-service] [           main] iguration$LoadBalancerCaffeineWarnLogger : Spring Cloud LoadBalancer is currently working with the default cache. While this cache implementation is useful for development and tests, it's recommended to use Caffeine cache in production.You can switch to using Caffeine cache, by adding it and org.springframework.cache.caffeine.CaffeineCacheManager to the classpath.
+2026-12-19T23:34:00.2490810Z stdout F 2026-12-19T23:34:00.248Z  INFO 1 --- [notification-service] [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 4 endpoints beneath base path '/actuator'
+2026-12-19T23:34:00.3075135Z stdout F 2026-12-19T23:34:00.306Z  INFO 1 --- [notification-service] [           main] o.s.c.n.eureka.InstanceInfoFactory       : Setting initial instance status as: STARTING
+2026-12-19T23:34:00.3274947Z stdout F 2026-12-19T23:34:00.326Z  INFO 1 --- [notification-service] [           main] com.netflix.discovery.DiscoveryClient    : Initializing Eureka in region us-east-1
+2026-12-19T23:34:00.3315585Z stdout F 2026-12-19T23:34:00.330Z  INFO 1 --- [notification-service] [           main] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-12-19T23:34:00.3392958Z stdout F 2026-12-19T23:34:00.338Z  INFO 1 --- [notification-service] [           main] com.netflix.discovery.DiscoveryClient    : Disable delta property : false
+2026-12-19T23:34:00.3393219Z stdout F 2026-12-19T23:34:00.339Z  INFO 1 --- [notification-service] [           main] com.netflix.discovery.DiscoveryClient    : Single vip registry refresh property : null
+2026-12-19T23:34:00.3394635Z stdout F 2026-12-19T23:34:00.339Z  INFO 1 --- [notification-service] [           main] com.netflix.discovery.DiscoveryClient    : Force full registry fetch : false
+2026-12-19T23:34:00.3394719Z stdout F 2026-12-19T23:34:00.339Z  INFO 1 --- [notification-service] [           main] com.netflix.discovery.DiscoveryClient    : Application is null : false
+2026-12-19T23:34:00.3395565Z stdout F 2026-12-19T23:34:00.339Z  INFO 1 --- [notification-service] [           main] com.netflix.discovery.DiscoveryClient    : Registered Applications size is zero : true
+2026-12-19T23:34:00.3395661Z stdout F 2026-12-19T23:34:00.339Z  INFO 1 --- [notification-service] [           main] com.netflix.discovery.DiscoveryClient    : Application version is -1: true
+2026-12-19T23:34:00.3395743Z stdout F 2026-12-19T23:34:00.339Z  INFO 1 --- [notification-service] [           main] com.netflix.discovery.DiscoveryClient    : Getting all instance registry info from the eureka server
+2026-12-19T23:34:00.8430008Z stdout F 2026-12-19T23:34:00.838Z  INFO 1 --- [notification-service] [           main] com.netflix.discovery.DiscoveryClient    : The response status is 200
+2026-12-19T23:34:00.8430895Z stdout F 2026-12-19T23:34:00.842Z  INFO 1 --- [notification-service] [           main] com.netflix.discovery.DiscoveryClient    : Starting heartbeat executor: renew interval is: 30
+2026-12-19T23:34:00.8460920Z stdout F 2026-12-19T23:34:00.845Z  INFO 1 --- [notification-service] [           main] c.n.discovery.InstanceInfoReplicator     : InstanceInfoReplicator onDemand update allowed rate per min is 4
+2026-12-19T23:34:00.8477774Z stdout F 2026-12-19T23:34:00.847Z  INFO 1 --- [notification-service] [           main] com.netflix.discovery.DiscoveryClient    : Discovery Client initialized at timestamp 1797723240846 with initial instances count: 4
+2026-12-19T23:34:00.8542468Z stdout F 2026-12-19T23:34:00.853Z  INFO 1 --- [notification-service] [           main] o.s.c.n.e.s.EurekaServiceRegistry        : Registering application NOTIFICATION-SERVICE with eureka with status UP
+2026-12-19T23:34:00.8548273Z stdout F 2026-12-19T23:34:00.854Z  INFO 1 --- [notification-service] [           main] com.netflix.discovery.DiscoveryClient    : Saw local status change event StatusChangeEvent [timestamp=1797723240854, current=UP, previous=STARTING]
+2026-12-19T23:34:00.8572056Z stdout F 2026-12-19T23:34:00.856Z  INFO 1 --- [notification-service] [foReplicator-%d] com.netflix.discovery.DiscoveryClient    : DiscoveryClient_NOTIFICATION-SERVICE/notification-service:1cf2a88d5fa4173090b2e07c9c7c64c0: registering service...
+2026-12-19T23:34:00.8912437Z stdout F 2026-12-19T23:34:00.890Z  INFO 1 --- [notification-service] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 8080 (http) with context path '/'
+2026-12-19T23:34:00.8941760Z stdout F 2026-12-19T23:34:00.893Z  INFO 1 --- [notification-service] [           main] .s.c.n.e.s.EurekaAutoServiceRegistration : Updating port to 8080
+2026-12-19T23:34:00.9204504Z stdout F 2026-12-19T23:34:00.920Z  INFO 1 --- [notification-service] [           main] e.e.c.d.n.NotificationServiceApplication : Started NotificationServiceApplication in 4.637 seconds (process running for 5.242)
+2026-12-19T23:34:00.9655844Z stdout F 2026-12-19T23:34:00.965Z  INFO 1 --- [notification-service] [foReplicator-%d] com.netflix.discovery.DiscoveryClient    : DiscoveryClient_NOTIFICATION-SERVICE/notification-service:1cf2a88d5fa4173090b2e07c9c7c64c0 - registration status: 204
+2026-12-19T23:34:38.5113477Z stdout F 2026-12-19T23:34:38.510Z  INFO 1 --- [notification-service] [nio-8080-exec-4] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-12-19T23:34:38.5114813Z stdout F 2026-12-19T23:34:38.511Z  INFO 1 --- [notification-service] [nio-8080-exec-4] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-12-19T23:34:38.5126907Z stdout F 2026-12-19T23:34:38.512Z  INFO 1 --- [notification-service] [nio-8080-exec-4] o.s.web.servlet.DispatcherServlet        : Completed initialization in 1 ms
+2026-12-19T23:39:00.3427853Z stdout F 2026-12-19T23:39:00.341Z  INFO 1 --- [notification-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration

@@ -1,0 +1,4 @@
+Replica                                         Estado    Creada
+----------------------------------------------  --------  --------------------
+gateway-spring-cloud--0000003-679b7b8754-gv2fp  Running   2026-12-19T23:33:21Z
+gateway-spring-cloud--0000003-679b7b8754-p7mzf  Running   2026-12-19T23:33:21Z

@@ -1,0 +1,6 @@
+PROMPT bash -c docker tag discovery-service-spring-cloud:1.0 dnsstudentacr.azurecr.io/discovery-service-spring-cloud:1.0 && docker tag config-service-spring-cloud:1.0 dnsstudentacr.azurecr.io/config-service-spring-cloud:1.0 && docker images --format '{{.Repository}}:{{.Tag}}  {{.Size}}' | grep spring-cloud
+dnsstudentacr.azurecr.io/config-service-spring-cloud:1.0  361MB
+config-service-spring-cloud:1.0  361MB
+dnsstudentacr.azurecr.io/discovery-service-spring-cloud:1.0  377MB
+discovery-service-spring-cloud:1.0  377MB
+

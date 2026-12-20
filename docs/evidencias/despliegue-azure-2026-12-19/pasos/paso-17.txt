@@ -1,0 +1,2 @@
+PROMPT curl -s -m 30 https://gateway-spring-cloud.redbush-a66713c9.centralus.azurecontainerapps.io/actuator/health
+{"status":"UP","groups":["liveness","readiness"]}
