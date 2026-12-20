@@ -51,6 +51,20 @@ Los parámetros de `deploy.sh` están documentados en su cabecera:
 
 Por defecto usa el grupo `dns-student-rg` y el primer environment y ACR que encuentre.
 
+## Estado actual y cómo volver a encender
+
+Desde el 2026-12-20 las cuatro apps están en `--min-replicas 0 --max-replicas 1` para no consumir crédito
+(evidencia: [`apagado-min-replicas-0.txt`](evidencias/despliegue-azure-2026-12-19/apagado-min-replicas-0.txt)).
+Con mínimo 0, una app se apaga cuando no recibe tráfico. Para volver a medir hay que encenderlas en orden: primero
+Eureka y Config, que las demás necesitan al arrancar.
+
+```bash
+for a in discovery-spring-cloud config-spring-cloud notification-spring-cloud gateway-spring-cloud; do
+  az containerapp update -g dns-student-rg -n $a --min-replicas 1 --max-replicas 1
+done
+./azure/scale.sh 1-1      # espera a que el gateway vea la réplica antes de lanzar JMeter
+```
+
 ## Comandos individuales (los que se ejecutaron el 2026-12-19)
 
 ```bash

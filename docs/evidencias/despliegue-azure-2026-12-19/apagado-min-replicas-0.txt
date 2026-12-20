@@ -1,0 +1,22 @@
+Apagado de las apps de Spring Cloud - 2026-12-20T00:11:31Z
+
+$ az containerapp update -g dns-student-rg -n gateway-spring-cloud --min-replicas 0 --max-replicas 1
+App                        Min    Max    Estado
+--------------------  -----  -----  ---------
+gateway-spring-cloud  0      1      Succeeded
+
+$ az containerapp update -g dns-student-rg -n notification-spring-cloud --min-replicas 0 --max-replicas 1
+App                        Min    Max    Estado
+-------------------------  -----  -----  ---------
+notification-spring-cloud  0      1      Succeeded
+
+$ az containerapp update -g dns-student-rg -n config-spring-cloud --min-replicas 0 --max-replicas 1
+App                        Min    Max    Estado
+-------------------  -----  -----  ---------
+config-spring-cloud  0      1      Succeeded
+
+$ az containerapp update -g dns-student-rg -n discovery-spring-cloud --min-replicas 0 --max-replicas 1
+App                        Min    Max    Estado
+----------------------  -----  -----  ---------
+discovery-spring-cloud  0      1      Succeeded
+
