@@ -1,0 +1,50 @@
+{
+  "POST /api/notifications" : {
+    "transaction" : "POST /api/notifications",
+    "sampleCount" : 500,
+    "errorCount" : 0,
+    "errorPct" : 0.0,
+    "meanResTime" : 119.37000000000008,
+    "medianResTime" : 113.0,
+    "minResTime" : 101.0,
+    "maxResTime" : 375.0,
+    "pct1ResTime" : 126.0,
+    "pct2ResTime" : 136.0,
+    "pct3ResTime" : 316.98,
+    "throughput" : 18.971012293215963,
+    "receivedKBytesPerSec" : 7.362975935270906,
+    "sentKBytesPerSec" : 11.074773059265441
+  },
+  "Total" : {
+    "transaction" : "Total",
+    "sampleCount" : 501,
+    "errorCount" : 0,
+    "errorPct" : 0.0,
+    "meanResTime" : 120.6127744510978,
+    "medianResTime" : 113.0,
+    "minResTime" : 101.0,
+    "maxResTime" : 742.0,
+    "pct1ResTime" : 126.80000000000001,
+    "pct2ResTime" : 137.79999999999995,
+    "pct3ResTime" : 318.96000000000004,
+    "throughput" : 18.400852095346533,
+    "receivedKBytesPerSec" : 7.133063285066294,
+    "sentKBytesPerSec" : 10.729239357990231
+  },
+  "GET /actuator/health" : {
+    "transaction" : "GET /actuator/health",
+    "sampleCount" : 1,
+    "errorCount" : 0,
+    "errorPct" : 0.0,
+    "meanResTime" : 742.0,
+    "medianResTime" : 742.0,
+    "minResTime" : 742.0,
+    "maxResTime" : 742.0,
+    "pct1ResTime" : 742.0,
+    "pct2ResTime" : 742.0,
+    "pct3ResTime" : 742.0,
+    "throughput" : 1.3477088948787064,
+    "receivedKBytesPerSec" : 0.20663114892183287,
+    "sentKBytesPerSec" : 0.3211337601078167
+  }
+}

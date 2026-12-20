@@ -1,0 +1,2 @@
+replica,peticiones,porcentaje
+notification-spring-cloud--0000001-58d8d4c4d7-dmxsr,5000,100.0

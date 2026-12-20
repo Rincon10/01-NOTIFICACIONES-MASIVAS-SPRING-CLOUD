@@ -131,12 +131,19 @@ latidos durante 90 s (*lease*), la marca vencida. La barrida de expulsión corre
 | Evento | Tiempo hasta que el gateway lo refleja |
 |---|---|
 | Réplica nueva | arranque de Spring Boot + registro + hasta 5 s (fetch del gateway) + hasta 5 s (caché del LoadBalancer) |
-| Réplica que se apaga ordenadamente | el cliente se des-registra al cerrarse; el gateway lo ve en ≤ 10 s |
-| Réplica que muere de golpe | hasta 90 s de *lease* + 10 s de barrido + 5 s de fetch + 5 s de caché ≈ **110 s** |
+| Réplica que se apaga ordenadamente | el cliente se des-registra al cerrarse, pero el gateway lo ve hasta ~40 s después: caché de respuestas del servidor Eureka (`response-cache-update-interval`, 30 s por defecto) + fetch (5 s) + caché del LoadBalancer (5 s) |
+| Réplica que muere de golpe | hasta 90 s de *lease* + 10 s de barrido + hasta 30 s de caché de respuestas de Eureka + 5 s de fetch + 5 s de caché ≈ **140 s** |
+
+**Evidencia medida.** En la escalera, al pasar de 2-2 a 3-6, Container Apps apagó las réplicas de la revisión anterior.
+
+- Se dieron de baja en Eureka a las 23:48:10 UTC.
+- Entre las 23:48:20 y las 23:48:53, el gateway todavía les envió 9 peticiones. Cada una esperó 30 s y terminó en
+  HTTP 500.
+- Detalle: [`jmeter/escalera/configuracion-servicios/3-6/500-corrida-1-replicas-fantasma/`](jmeter/escalera/configuracion-servicios/3-6/500-corrida-1-replicas-fantasma/README.md).
 
 **Consecuencias:**
 
-- En el tercer caso, el gateway puede enviar peticiones a una réplica que ya no existe. Esas peticiones fallan y,
+- Mientras vencen las cachés, el gateway puede enviar peticiones a una réplica que ya no existe. Esas peticiones fallan y,
   sin el perfil `circuitbreaker`, nadie las reintenta.
 - `azure/scale.sh` existe por esto: después de escalar, envía peticiones de calentamiento hasta ver respuestas de las
   N réplicas, y solo entonces se lanza JMeter.
@@ -215,3 +222,50 @@ Demo y evidencia: [`RESILIENCIA.md`](RESILIENCIA.md).
   Si Config cae, las réplicas nuevas arrancan con la configuración local (`optional:`).
 - Topologías medidas: 1-1, 2-2 y 3-6 (gateway-notification). Ver [`diagramas/05-topologias.png`](diagramas/05-topologias.png)
   y los resultados en [`jmeter/escalera/configuracion-servicios/`](jmeter/escalera/configuracion-servicios/README.md).
+
+## 11. Redundancia: ¿sirve tener más réplicas de discovery, gateway o config?
+
+Análisis hecho después de la escalera, con la configuración actual del código y del despliegue.
+
+| Componente | ¿Más réplicas dan redundancia hoy? | Por qué |
+|---|---|---|
+| **gateway** | **Sí** | Es sin estado. El ingress externo de Container Apps reparte entre sus réplicas y deja de enviar tráfico a una que no pasa las probes. Si una réplica cae, se pierden solo las peticiones que estaba atendiendo en ese momento. Las topologías 2-2 y 3-6 ya corren con 2 y 3 gateways. |
+| **Spring Cloud LoadBalancer** | No aplica | No es un servicio: es una librería dentro de cada gateway. Su redundancia es la del gateway. Sin filtro `Retry`, si elige una réplica muerta de notification, la petición falla (sección 5). |
+| **notification-service** | **Sí, con una ventana de errores** | Es sin estado y el gateway reparte entre todas las réplicas registradas. Si una cae, las demás siguen atendiendo. Pero durante ~40–140 s el gateway puede seguir eligiéndola, y esas peticiones se pierden (evidencia en la sección 5). |
+| **discovery-service (Eureka)** | **No, tal como está** | Ver abajo. |
+| **config-service** | **Sí** | Es sin estado: cada réplica clona el mismo repo de Git, y el ingress interno reparte entre ellas. Además, el cliente solo lo usa al arrancar, y con `optional:` arranca aunque no responda. |
+| **mailpit (SMTP)** | No | Es una sola réplica con almacenamiento en memoria. Si cae, notification responde 503 y esas notificaciones se pierden. Es el punto único de falla del envío. |
+
+### Por qué subir las réplicas de discovery-spring-cloud no da redundancia
+
+- Cada réplica sería un Eureka **independiente**. El código tiene `register-with-eureka=false` y `fetch-registry=false`,
+  y no declara peers, así que las réplicas no se replican entre sí.
+- Los clientes llegan a Eureka por el ingress interno de Container Apps, que reparte cada petición a cualquier réplica.
+  Por eso cada instancia de notification se registraría y enviaría sus latidos a réplicas distintas, según le toque.
+- Cada Eureka tendría un registro **parcial y distinto**. El gateway leería a veces uno y a veces otro: vería un
+  subconjunto cambiante de réplicas, y algunas se expulsarían por "falta de latidos" que en realidad llegaron a la otra
+  réplica.
+- Resultado: más inestabilidad, no más disponibilidad.
+
+**Cómo sería la redundancia real de Eureka (no implementada):**
+
+1. Desplegar dos apps distintas, por ejemplo `discovery-1` y `discovery-2`. Las réplicas de una misma app no se pueden
+   direccionar una por una, así que cada peer necesita su propia URL.
+2. En cada Eureka, activar `register-with-eureka=true` y `fetch-registry=true`, con
+   `defaultZone=<url del otro peer>`. Así se replican entre sí (*peer awareness*).
+3. En los clientes, usar `URL_EUREKA_SERVER=<url-1>,<url-2>`. El cliente usa la primera y, si falla, pasa a la siguiente.
+
+### Qué pasa hoy si Eureka cae
+
+- **El tráfico sigue.** Cada gateway conserva su copia del registro (caché local) y sigue repartiendo entre las
+  réplicas que ya conocía.
+- **No se descubren réplicas nuevas**, y las que mueren no se quitan. Un escalado o un reinicio durante la caída deja
+  al gateway con una lista vieja.
+- Container Apps reinicia el contenedor (min 1 réplica). El registro se reconstruye solo en ≤ 30 s: cuando un cliente
+  envía un latido y recibe 404 (instancia desconocida), se vuelve a registrar.
+- Con `enable-self-preservation=false`, al volver Eureka no conserva entradas viejas.
+
+**En resumen:** la redundancia de esta arquitectura está en las capas sin estado (gateway, notification, config).
+Eureka y Mailpit son puntos únicos. Eureka degrada de forma suave gracias a la caché del cliente. Mailpit no: si cae,
+se pierden notificaciones.
+

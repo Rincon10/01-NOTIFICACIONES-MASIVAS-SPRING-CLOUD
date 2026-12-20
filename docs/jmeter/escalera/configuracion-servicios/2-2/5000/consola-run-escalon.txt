@@ -1,0 +1,34 @@
+=== [2-2] escalon 5000 (25 hilos x 200 loops) -> /c/proyectos/01-NOTIFICACIONES-MASIVAS-SPRING-CLOUD/docs/jmeter/escalera/configuracion-servicios/2-2/5000 ===
+-- replicas Running de notification-service en Azure: 2 (esperadas: 2); LB_MODE=eureka
+-- vaciando Mailpit
+WARNING: package sun.awt.X11 not in java.desktop
+WARN StatusConsoleListener The use of package scanning to locate plugins is deprecated and will be removed in a future release
+WARN StatusConsoleListener The use of package scanning to locate plugins is deprecated and will be removed in a future release
+WARN StatusConsoleListener The use of package scanning to locate plugins is deprecated and will be removed in a future release
+WARN StatusConsoleListener The use of package scanning to locate plugins is deprecated and will be removed in a future release
+Creating summariser <summary>
+Created the tree successfully using C:/proyectos/01-NOTIFICACIONES-MASIVAS-SPRING-CLOUD/docs/jmeter/escalera/03-5000-send-notification.jmx
+Starting standalone test @ 2026 Dec 19 18:39:10 COT (1797723550788)
+Waiting for possible Shutdown/StopTestNow/HeapDump/ThreadDump message on port 4445
+summary +    439 in 00:00:19 =   23.0/s Avg:   128 Min:   103 Max:   847 Err:     0 (0.00%) Active: 8 Started: 8 Finished: 0
+summary +   2182 in 00:00:30 =   72.8/s Avg:   123 Min:   101 Max:   769 Err:     0 (0.00%) Active: 15 Started: 21 Finished: 6
+summary =   2621 in 00:00:49 =   53.4/s Avg:   124 Min:   101 Max:   847 Err:     0 (0.00%)
+summary +   1934 in 00:00:30 =   64.3/s Avg:   143 Min:   102 Max:   891 Err:     0 (0.00%) Active: 8 Started: 25 Finished: 17
+summary =   4555 in 00:01:19 =   57.5/s Avg:   132 Min:   101 Max:   891 Err:     0 (0.00%)
+summary +    446 in 00:00:19 =   23.6/s Avg:   154 Min:   103 Max:  1196 Err:     0 (0.00%) Active: 0 Started: 25 Finished: 25
+summary =   5001 in 00:01:38 =   51.0/s Avg:   134 Min:   101 Max:  1196 Err:     0 (0.00%)
+Tidying up ...    @ 2026 Dec 19 18:40:49 COT (1797723649011)
+... end of run
+-- JMeter termino en 103 s. Reporte: /c/proyectos/01-NOTIFICACIONES-MASIVAS-SPRING-CLOUD/docs/jmeter/escalera/configuracion-servicios/2-2/5000/report/index.html
+   CSV para Excel: /c/proyectos/01-NOTIFICACIONES-MASIVAS-SPRING-CLOUD/docs/jmeter/escalera/configuracion-servicios/2-2/5000/03-5000-2-2-20261219-183910.csv
+-- respuestas HTTP: 200:5000  (exitosas: 5000 / 5000)
+-- balanceo: 2 replicas de notification-service atendieron peticiones (esperadas: 2)
+   replica,peticiones,porcentaje
+   notification-spring-cloud--0000002-7594f49b49-87kq8,2500,50.0
+   notification-spring-cloud--0000002-7594f49b49-mbvr5,2500,50.0
+-- esperando a que Mailpit registre los correos (== 5000 exitosas, max 10 min)
+   t+1s  correos: 5000 / 5000
+-- resumen
+   Mailpit: 5000 mensajes; {'Uptime': 303478, 'Memory': 22927624, 'MessagesDeleted': 58749, 'SMTPAccepted': 63749, 'SMTPAcceptedSize': 174054417, 'SMTPRejected': 0, 'SMTPIgnored': 0}
+   drenaje: 1 s desde el fin de JMeter (esperado ~0 en envio sincrono); total escalon: 104 s
+-- fila agregada a /c/proyectos/01-NOTIFICACIONES-MASIVAS-SPRING-CLOUD/docs/jmeter/escalera/configuracion-servicios/escalera.csv

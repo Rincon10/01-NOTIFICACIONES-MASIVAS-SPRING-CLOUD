@@ -1,0 +1,7 @@
+replica,peticiones,porcentaje
+notification-spring-cloud--0000003-8966b8dc8-grc8f,335,16.8
+notification-spring-cloud--0000003-8966b8dc8-lh954,335,16.8
+notification-spring-cloud--0000003-8966b8dc8-vnfzr,334,16.7
+notification-spring-cloud--0000003-8966b8dc8-bkhcb,333,16.6
+notification-spring-cloud--0000003-8966b8dc8-867nv,333,16.6
+notification-spring-cloud--0000003-8966b8dc8-r7s7v,330,16.5

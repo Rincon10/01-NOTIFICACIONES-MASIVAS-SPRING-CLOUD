@@ -1,0 +1,42 @@
+=== [2-2] escalon 20000 (40 hilos x 500 loops) -> /c/proyectos/01-NOTIFICACIONES-MASIVAS-SPRING-CLOUD/docs/jmeter/escalera/configuracion-servicios/2-2/20000 ===
+-- replicas Running de notification-service en Azure: 2 (esperadas: 2); LB_MODE=eureka
+-- vaciando Mailpit
+WARNING: package sun.awt.X11 not in java.desktop
+WARN StatusConsoleListener The use of package scanning to locate plugins is deprecated and will be removed in a future release
+WARN StatusConsoleListener The use of package scanning to locate plugins is deprecated and will be removed in a future release
+WARN StatusConsoleListener The use of package scanning to locate plugins is deprecated and will be removed in a future release
+WARN StatusConsoleListener The use of package scanning to locate plugins is deprecated and will be removed in a future release
+Creating summariser <summary>
+Created the tree successfully using C:/proyectos/01-NOTIFICACIONES-MASIVAS-SPRING-CLOUD/docs/jmeter/escalera/04-20000-send-notification.jmx
+Starting standalone test @ 2026 Dec 19 18:41:53 COT (1797723713556)
+Waiting for possible Shutdown/StopTestNow/HeapDump/ThreadDump message on port 4445
+summary +     41 in 00:00:06 =    6.4/s Avg:   160 Min:   106 Max:   768 Err:     0 (0.00%) Active: 2 Started: 2 Finished: 0
+summary +   1221 in 00:00:30 =   40.8/s Avg:   128 Min:   100 Max:  1086 Err:     0 (0.00%) Active: 12 Started: 12 Finished: 0
+summary =   1262 in 00:00:36 =   34.7/s Avg:   129 Min:   100 Max:  1086 Err:     0 (0.00%)
+summary +   2740 in 00:00:30 =   91.3/s Avg:   137 Min:    99 Max:   713 Err:     0 (0.00%) Active: 22 Started: 22 Finished: 0
+summary =   4002 in 00:01:06 =   60.3/s Avg:   135 Min:    99 Max:  1086 Err:     0 (0.00%)
+summary +   3909 in 00:00:30 =  130.2/s Avg:   158 Min:    98 Max:   599 Err:     0 (0.00%) Active: 32 Started: 32 Finished: 0
+summary =   7911 in 00:01:36 =   82.1/s Avg:   146 Min:    98 Max:  1086 Err:     0 (0.00%)
+summary +   4114 in 00:00:30 =  137.2/s Avg:   189 Min:   100 Max:   673 Err:     0 (0.00%) Active: 31 Started: 40 Finished: 9
+summary =  12025 in 00:02:06 =   95.2/s Avg:   161 Min:    98 Max:  1086 Err:     0 (0.00%)
+summary +   3875 in 00:00:30 =  129.2/s Avg:   162 Min:   100 Max:   485 Err:     0 (0.00%) Active: 23 Started: 40 Finished: 17
+summary =  15900 in 00:02:36 =  101.7/s Avg:   161 Min:    98 Max:  1086 Err:     0 (0.00%)
+summary +   3096 in 00:00:30 =  103.0/s Avg:   126 Min:   100 Max:   488 Err:     0 (0.00%) Active: 12 Started: 40 Finished: 28
+summary =  18996 in 00:03:06 =  101.9/s Avg:   155 Min:    98 Max:  1086 Err:     0 (0.00%)
+summary +   1005 in 00:00:28 =   36.1/s Avg:   116 Min:   100 Max:   188 Err:     0 (0.00%) Active: 0 Started: 40 Finished: 40
+summary =  20001 in 00:03:34 =   93.4/s Avg:   153 Min:    98 Max:  1086 Err:     0 (0.00%)
+Tidying up ...    @ 2026 Dec 19 18:45:27 COT (1797723927862)
+... end of run
+-- JMeter termino en 220 s. Reporte: /c/proyectos/01-NOTIFICACIONES-MASIVAS-SPRING-CLOUD/docs/jmeter/escalera/configuracion-servicios/2-2/20000/report/index.html
+   CSV para Excel: /c/proyectos/01-NOTIFICACIONES-MASIVAS-SPRING-CLOUD/docs/jmeter/escalera/configuracion-servicios/2-2/20000/04-20000-2-2-20261219-184153.csv
+-- respuestas HTTP: 200:20000  (exitosas: 20000 / 20000)
+-- balanceo: 2 replicas de notification-service atendieron peticiones (esperadas: 2)
+   replica,peticiones,porcentaje
+   notification-spring-cloud--0000002-7594f49b49-mbvr5,10001,50.0
+   notification-spring-cloud--0000002-7594f49b49-87kq8,9999,50.0
+-- esperando a que Mailpit registre los correos (== 20000 exitosas, max 10 min)
+   t+1s  correos: 20000 / 20000
+-- resumen
+   Mailpit: 20000 mensajes; {'Uptime': 303758, 'Memory': 22993160, 'MessagesDeleted': 63749, 'SMTPAccepted': 83749, 'SMTPAcceptedSize': 229519760, 'SMTPRejected': 0, 'SMTPIgnored': 0}
+   drenaje: 1 s desde el fin de JMeter (esperado ~0 en envio sincrono); total escalon: 221 s
+-- fila agregada a /c/proyectos/01-NOTIFICACIONES-MASIVAS-SPRING-CLOUD/docs/jmeter/escalera/configuracion-servicios/escalera.csv

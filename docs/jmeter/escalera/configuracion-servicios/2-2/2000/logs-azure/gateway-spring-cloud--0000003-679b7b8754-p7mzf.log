@@ -1,0 +1,53 @@
+2026-12-19T23:38:32.62171  Connecting to the container 'gateway-spring-cloud'...
+2026-12-19T23:38:32.64671  Successfully Connected to container: 'gateway-spring-cloud' [Revision: 'gateway-spring-cloud--0000003', Replica: 'gateway-spring-cloud--0000003-679b7b8754-p7mzf']
+2026-12-19T23:33:38.6356213Z stdout F 
+2026-12-19T23:33:38.6356792Z stdout F   .   ____          _            __ _ _
+2026-12-19T23:33:38.6357198Z stdout F  /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+2026-12-19T23:33:38.6357228Z stdout F ( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+2026-12-19T23:33:38.6357247Z stdout F  \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+2026-12-19T23:33:38.6357264Z stdout F   '  |____| .__|_| |_|_| |_\__, | / / / /
+2026-12-19T23:33:38.6357281Z stdout F  =========|_|==============|___/=/_/_/_/
+2026-12-19T23:33:38.6357299Z stdout F 
+2026-12-19T23:33:38.6479748Z stdout F  :: Spring Boot ::                (v3.4.0)
+2026-12-19T23:33:38.6480260Z stdout F 
+2026-12-19T23:33:38.7762156Z stdout F 2026-12-19T23:33:38.770Z  INFO 1 --- [api-gateway-service] [           main] c.e.e.c.d.s.ServicioGatewayApplication   : Starting ServicioGatewayApplication v0.0.1-SNAPSHOT using Java 21.0.13.1 with PID 1 (/app/app.jar started by root in /app)
+2026-12-19T23:33:38.7762864Z stdout F 2026-12-19T23:33:38.774Z  INFO 1 --- [api-gateway-service] [           main] c.e.e.c.d.s.ServicioGatewayApplication   : No active profile set, falling back to 1 default profile: "default"
+2026-12-19T23:33:40.7815339Z stdout F 2026-12-19T23:33:40.780Z  INFO 1 --- [api-gateway-service] [           main] o.s.cloud.context.scope.GenericScope     : BeanFactory id=113d586e-7cc1-3523-84fa-8e7802886a87
+2026-12-19T23:33:41.9616202Z stdout F 2026-12-19T23:33:41.960Z  INFO 1 --- [api-gateway-service] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [After]
+2026-12-19T23:33:41.9618048Z stdout F 2026-12-19T23:33:41.961Z  INFO 1 --- [api-gateway-service] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Before]
+2026-12-19T23:33:41.9618682Z stdout F 2026-12-19T23:33:41.961Z  INFO 1 --- [api-gateway-service] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Between]
+2026-12-19T23:33:41.9618749Z stdout F 2026-12-19T23:33:41.961Z  INFO 1 --- [api-gateway-service] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Cookie]
+2026-12-19T23:33:41.9619794Z stdout F 2026-12-19T23:33:41.961Z  INFO 1 --- [api-gateway-service] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Header]
+2026-12-19T23:33:41.9619864Z stdout F 2026-12-19T23:33:41.961Z  INFO 1 --- [api-gateway-service] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Host]
+2026-12-19T23:33:41.9620270Z stdout F 2026-12-19T23:33:41.961Z  INFO 1 --- [api-gateway-service] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Method]
+2026-12-19T23:33:41.9620366Z stdout F 2026-12-19T23:33:41.961Z  INFO 1 --- [api-gateway-service] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Path]
+2026-12-19T23:33:41.9621343Z stdout F 2026-12-19T23:33:41.962Z  INFO 1 --- [api-gateway-service] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Query]
+2026-12-19T23:33:41.9623178Z stdout F 2026-12-19T23:33:41.962Z  INFO 1 --- [api-gateway-service] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [ReadBody]
+2026-12-19T23:33:41.9623258Z stdout F 2026-12-19T23:33:41.962Z  INFO 1 --- [api-gateway-service] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [RemoteAddr]
+2026-12-19T23:33:41.9623306Z stdout F 2026-12-19T23:33:41.962Z  INFO 1 --- [api-gateway-service] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [XForwardedRemoteAddr]
+2026-12-19T23:33:41.9624465Z stdout F 2026-12-19T23:33:41.962Z  INFO 1 --- [api-gateway-service] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Weight]
+2026-12-19T23:33:41.9624536Z stdout F 2026-12-19T23:33:41.962Z  INFO 1 --- [api-gateway-service] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [CloudFoundryRouteService]
+2026-12-19T23:33:42.3344290Z stdout F 2026-12-19T23:33:42.333Z  INFO 1 --- [api-gateway-service] [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 3 endpoints beneath base path '/actuator'
+2026-12-19T23:33:42.7335842Z stdout F 2026-12-19T23:33:42.732Z  INFO 1 --- [api-gateway-service] [           main] DiscoveryClientOptionalArgsConfiguration : Eureka HTTP Client uses RestTemplate.
+2026-12-19T23:33:42.7664114Z stdout F 2026-12-19T23:33:42.765Z  WARN 1 --- [api-gateway-service] [           main] iguration$LoadBalancerCaffeineWarnLogger : Spring Cloud LoadBalancer is currently working with the default cache. While this cache implementation is useful for development and tests, it's recommended to use Caffeine cache in production.You can switch to using Caffeine cache, by adding it and org.springframework.cache.caffeine.CaffeineCacheManager to the classpath.
+2026-12-19T23:33:42.8367072Z stdout F 2026-12-19T23:33:42.836Z  INFO 1 --- [api-gateway-service] [           main] o.s.c.n.eureka.InstanceInfoFactory       : Setting initial instance status as: STARTING
+2026-12-19T23:33:42.8663318Z stdout F 2026-12-19T23:33:42.864Z  INFO 1 --- [api-gateway-service] [           main] com.netflix.discovery.DiscoveryClient    : Initializing Eureka in region us-east-1
+2026-12-19T23:33:42.8711928Z stdout F 2026-12-19T23:33:42.870Z  INFO 1 --- [api-gateway-service] [           main] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-12-19T23:33:42.8876823Z stdout F 2026-12-19T23:33:42.887Z  INFO 1 --- [api-gateway-service] [           main] com.netflix.discovery.DiscoveryClient    : Disable delta property : false
+2026-12-19T23:33:42.8887518Z stdout F 2026-12-19T23:33:42.888Z  INFO 1 --- [api-gateway-service] [           main] com.netflix.discovery.DiscoveryClient    : Single vip registry refresh property : null
+2026-12-19T23:33:42.8891346Z stdout F 2026-12-19T23:33:42.888Z  INFO 1 --- [api-gateway-service] [           main] com.netflix.discovery.DiscoveryClient    : Force full registry fetch : false
+2026-12-19T23:33:42.8892889Z stdout F 2026-12-19T23:33:42.889Z  INFO 1 --- [api-gateway-service] [           main] com.netflix.discovery.DiscoveryClient    : Application is null : false
+2026-12-19T23:33:42.8894149Z stdout F 2026-12-19T23:33:42.889Z  INFO 1 --- [api-gateway-service] [           main] com.netflix.discovery.DiscoveryClient    : Registered Applications size is zero : true
+2026-12-19T23:33:42.8895262Z stdout F 2026-12-19T23:33:42.889Z  INFO 1 --- [api-gateway-service] [           main] com.netflix.discovery.DiscoveryClient    : Application version is -1: true
+2026-12-19T23:33:42.8896215Z stdout F 2026-12-19T23:33:42.889Z  INFO 1 --- [api-gateway-service] [           main] com.netflix.discovery.DiscoveryClient    : Getting all instance registry info from the eureka server
+2026-12-19T23:33:43.6614103Z stdout F 2026-12-19T23:33:43.660Z  INFO 1 --- [api-gateway-service] [           main] com.netflix.discovery.DiscoveryClient    : The response status is 200
+2026-12-19T23:33:43.6650618Z stdout F 2026-12-19T23:33:43.663Z  INFO 1 --- [api-gateway-service] [           main] com.netflix.discovery.DiscoveryClient    : Starting heartbeat executor: renew interval is: 30
+2026-12-19T23:33:43.6682208Z stdout F 2026-12-19T23:33:43.667Z  INFO 1 --- [api-gateway-service] [           main] c.n.discovery.InstanceInfoReplicator     : InstanceInfoReplicator onDemand update allowed rate per min is 4
+2026-12-19T23:33:43.6710503Z stdout F 2026-12-19T23:33:43.670Z  INFO 1 --- [api-gateway-service] [           main] com.netflix.discovery.DiscoveryClient    : Discovery Client initialized at timestamp 1797723223669 with initial instances count: 2
+2026-12-19T23:33:43.6776150Z stdout F 2026-12-19T23:33:43.677Z  INFO 1 --- [api-gateway-service] [           main] o.s.c.n.e.s.EurekaServiceRegistry        : Registering application API-GATEWAY-SERVICE with eureka with status UP
+2026-12-19T23:33:43.6782365Z stdout F 2026-12-19T23:33:43.677Z  INFO 1 --- [api-gateway-service] [           main] com.netflix.discovery.DiscoveryClient    : Saw local status change event StatusChangeEvent [timestamp=1797723223677, current=UP, previous=STARTING]
+2026-12-19T23:33:43.6840572Z stdout F 2026-12-19T23:33:43.681Z  INFO 1 --- [api-gateway-service] [foReplicator-%d] com.netflix.discovery.DiscoveryClient    : DiscoveryClient_API-GATEWAY-SERVICE/gateway-spring-cloud--0000003-679b7b8754-p7mzf:api-gateway-service:8090: registering service...
+2026-12-19T23:33:43.7912831Z stdout F 2026-12-19T23:33:43.790Z  INFO 1 --- [api-gateway-service] [foReplicator-%d] com.netflix.discovery.DiscoveryClient    : DiscoveryClient_API-GATEWAY-SERVICE/gateway-spring-cloud--0000003-679b7b8754-p7mzf:api-gateway-service:8090 - registration status: 204
+2026-12-19T23:33:43.8653015Z stdout F 2026-12-19T23:33:43.864Z  INFO 1 --- [api-gateway-service] [           main] o.s.b.web.embedded.netty.NettyWebServer  : Netty started on port 8090 (http)
+2026-12-19T23:33:43.8683504Z stdout F 2026-12-19T23:33:43.867Z  INFO 1 --- [api-gateway-service] [           main] .s.c.n.e.s.EurekaAutoServiceRegistration : Updating port to 8090
+2026-12-19T23:33:43.9072337Z stdout F 2026-12-19T23:33:43.906Z  INFO 1 --- [api-gateway-service] [           main] c.e.e.c.d.s.ServicioGatewayApplication   : Started ServicioGatewayApplication in 5.83 seconds (process running for 6.647)
