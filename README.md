@@ -5,10 +5,15 @@ En este trabajo se busca analizar y proponer un sistema capaz de realizar la lec
 
 ![alt text](docs/images/02-componentes.drawio.png)
 
+Despliegue actual en Azure Container Apps (más vistas en [`docs/diagramas/`](docs/diagramas/README.md)):
+
+![Contenedores en Azure](docs/diagramas/02-contenedores-azure.png)
+
 
 ### Backend Facade (Gateway)
-- Una aplicación Spring Boot que actúa como la puerta de enlace API, desplegada en una instancia EC2 independiente.
-- Este componente gestionará y dirigirá las solicitudes entrantes desde el cliente. Recibirá solicitudes POST del front-end, las validará y luego las enviará al servicio batch.
+- Spring Cloud Gateway: el único punto de entrada (`POST /api/notifications`). En Azure es la app
+  `gateway-spring-cloud`, la única con ingress externo.
+- Enruta cada petición a una réplica de notification-service resuelta con Eureka (`lb://notification-service`).
 
 ### Servicio Batch (Spring Batch): movido a su propio proyecto
 - El procesamiento por lotes es una de las tres alternativas comparadas en la tesis, por eso ahora
@@ -24,7 +29,8 @@ En este trabajo se busca analizar y proponer un sistema capaz de realizar la lec
   DOCUMENT-NOTIFICATION-SYSTEM. La implementación original con Amazon SNS sigue disponible con `MAIL_PROVIDER=sns`.
 
 ### Load Balancer (Spring Cloud Gateway)
-- Balanceador de carga que se encargara de distribuir las peticiones enviadas por el batch al servicio de notificaciones, usando el algoritmo Round Robin
+- Spring Cloud LoadBalancer dentro del gateway: reparte las peticiones entre las réplicas de notification-service
+  registradas en Eureka con Round Robin. Cada respuesta trae `instance` (la réplica que la atendió) como evidencia.
 
 ### Servicio Discovery (Spring Cloud Netflix)
 
@@ -70,6 +76,21 @@ curl -X POST http://localhost:8090/api/notifications -H "Content-Type: applicati
 - [Benchmark comparativo de las tres alternativas](docs/BENCHMARK-COMPARATIVO.md)
 - [Resiliencia: Circuit Breaker (Resilience4j) en el gateway, con evidencia](docs/RESILIENCIA.md)
 - [Escalera de pruebas JMeter por topología (1-1, 2-2, 3-6)](docs/jmeter/escalera/README.md)
+
+### Despliegue y pruebas en Azure (resumen)
+
+- **Paso a paso en Word** con el comando, la explicación y la captura de cada paso, la prueba de humo y los resultados
+  de la escalera: [Paso a paso para despliegue de spring cloud en azure.docx](docs/Paso%20a%20paso%20para%20despliegue%20de%20spring%20cloud%20en%20azure.docx).
+
+- **Apps:** cuatro apps en Azure Container Apps (`discovery-`, `config-`, `notification-` y `gateway-spring-cloud`).
+  Las imágenes `*-spring-cloud:1.0` están en `dnsstudentacr`.
+- **Environment compartido** con la arquitectura de eventos y la de batch (Central US), con el mismo Mailpit.
+  Remitente: `prueba-springcloud@gmail.com`.
+- **Escalera JMeter**: 1-1, 2-2 y 3-6 × 500/2000/5000/20000. 12 corridas válidas con 0 errores y 100 % de los correos
+  entregados. El tiempo hasta el último correo fue ~1,7 veces menor que el de eventos.
+  [Resultados](docs/jmeter/escalera/configuracion-servicios/README.md).
+- **Estado:** las apps están apagadas (`min-replicas 0`). Para encenderlas, ver
+  [DESPLIEGUE-AZURE.md](docs/DESPLIEGUE-AZURE.md#estado-actual-y-cómo-volver-a-encender).
 
 ### Video Funcionamiento Arquitectura propuesta
 

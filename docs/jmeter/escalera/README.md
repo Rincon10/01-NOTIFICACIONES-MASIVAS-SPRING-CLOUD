@@ -30,7 +30,7 @@ POST ${BASE_URL}/api/notifications
 Content-Type: application/json
 
 {
-  "email": "cliente${__counter(FALSE,)}@mailpit.test",
+  "email": "cliente${__counter(FALSE,)}@${MAIL_DOMAIN}",
   "subject": "Notificacion de factura",
   "documentType": "PDF",
   "message": "Estimado cliente, su factura ... Referencia: ${__UUID()} ..."
@@ -40,6 +40,8 @@ Content-Type: application/json
 - `documentType` (variable `DOCUMENT_TYPE`, default `PDF`) hace que notification-service genere el documento y lo
   adjunte, igual que la arquitectura de eventos. `DOCUMENT_TYPE=HTML` adjunta HTML; `DOCUMENT_TYPE=NONE` envía el
   correo sin adjunto y sirve para medir cuánto cuesta generar el documento. La respuesta trae `documentId`.
+- `MAIL_DOMAIN` lo pasa `run-escalon.sh` (por defecto `springcloud.test`, para distinguir en Mailpit los correos de
+  esta arquitectura; en Azure el remitente es `prueba-springcloud@gmail.com`). Abierto en la GUI usa `mailpit.test`.
 - El contador global le da a **cada petición un destinatario distinto** (`cliente1@…`, `cliente2@…`). Así los
   duplicados se detectan en Mailpit agrupando por destinatario.
 - Aserciones: código `200` y cuerpo con `Notification sent with message ID`. Un `503` significa que el SMTP
@@ -63,6 +65,19 @@ p. ej. configuracion-servicios/2-2/5000/03-5000-2-2-20261214-101500.csv
   `configuracion-servicios/`.
 - El CSV trae `timeStamp, elapsed, label, responseCode, success, Latency, Connect, allThreads, ...`. En Excel,
   `elapsed` es la latencia en ms (`=PERCENTIL.INC(B:B;0,95)`) y `success` sirve para la tasa de error.
+
+## Resultados en Azure (2026-12-19)
+
+Las 12 corridas (3 topologías × 4 tamaños) están en [`configuracion-servicios/`](configuracion-servicios/README.md):
+tabla comparativa, comparación con eventos, análisis y conclusión. Por escalón hay:
+
+- el CSV de JMeter y su Excel (resumen, por segundo, réplicas, logs y capturas);
+- el reporte HTML;
+- los logs de Azure por réplica;
+- las capturas de la consola de Git Bash, de Mailpit y del reporte.
+
+Los comandos de despliegue, escalado y escalera, con capturas, están en el Word
+[Paso a paso para despliegue de spring cloud en azure.docx](../../Paso%20a%20paso%20para%20despliegue%20de%20spring%20cloud%20en%20azure.docx).
 
 ## Topologías
 
@@ -88,17 +103,17 @@ notificación **perdida**, porque nada la reintenta.
 ### Escalar entre topologías (Azure Container Apps)
 
 ```bash
-RG=<grupo-de-recursos>
+RG=dns-student-rg
 
 # 1-1
-az containerapp update -g $RG -n api-gateway-service  --min-replicas 1 --max-replicas 1
-az containerapp update -g $RG -n notification-service --min-replicas 1 --max-replicas 1
+az containerapp update -g $RG -n gateway-spring-cloud      --min-replicas 1 --max-replicas 1
+az containerapp update -g $RG -n notification-spring-cloud --min-replicas 1 --max-replicas 1
 # 2-2
-az containerapp update -g $RG -n api-gateway-service  --min-replicas 2 --max-replicas 2
-az containerapp update -g $RG -n notification-service --min-replicas 2 --max-replicas 2
+az containerapp update -g $RG -n gateway-spring-cloud      --min-replicas 2 --max-replicas 2
+az containerapp update -g $RG -n notification-spring-cloud --min-replicas 2 --max-replicas 2
 # 3-6
-az containerapp update -g $RG -n api-gateway-service  --min-replicas 3 --max-replicas 3
-az containerapp update -g $RG -n notification-service --min-replicas 6 --max-replicas 6
+az containerapp update -g $RG -n gateway-spring-cloud      --min-replicas 3 --max-replicas 3
+az containerapp update -g $RG -n notification-spring-cloud --min-replicas 6 --max-replicas 6
 
 # Verificar antes de lanzar: todas Running y una sola revisión activa por app
 az containerapp list -g $RG --query "[].{n:name, min:properties.template.scale.minReplicas, max:properties.template.scale.maxReplicas, s:properties.runningStatus}" -o table
@@ -109,6 +124,12 @@ que las réplicas estén Running y manda peticiones de calentamiento por el gate
 las réplicas de notification-service. Sin ese paso, el gateway puede estar repartiendo entre menos réplicas de las
 que dice la topología, porque las nuevas tardan en registrarse en Eureka.
 
+**Cuidado al cambiar de topología.** Cambiar `min/max` crea una revisión nueva y apaga las réplicas anteriores. Durante
+unos 40 s, el gateway todavía puede enviarles peticiones por las cachés de Eureka: en la corrida del 2026-12-19 eso
+produjo 9 HTTP 500 en el primer escalón de 3-6
+([evidencia](configuracion-servicios/3-6/500-corrida-1-replicas-fantasma/README.md)). Espera ~60 s después de
+`scale.sh` antes de medir, o repite el primer escalón.
+
 **En local con docker compose** solo se escala notification-service (`NOTIFICATION_REPLICAS=6 docker compose up -d`),
 porque el gateway publica el puerto 8090 en el host y no admite varias réplicas. Sirve para validar el flujo,
 no para las cifras de la tesis.
@@ -116,13 +137,13 @@ no para las cifras de la tesis.
 ## Correr
 
 ```bash
-export PATH="/c/apache-jmeter-5.6.3/apache-jmeter-5.6.3/bin:$PATH"   # si jmeter no está en el PATH
+export PATH="/c/apache-jmeter-5.6.3/apache-jmeter-5.6.3/bin:$PATH"   # si jmeter no está en el PATH (JMeter 5.6.3, Java 21)
 cd docs/jmeter/escalera
 
 # Local (docker compose up -d en la raíz del repo)
 ./run-escalon.sh 1-1 01-500-send-notification.jmx
 
-# Azure: azure.env lo genera ./azure/deploy.sh (BASE_URL del gateway, MP, AZ_RG, LB_MODE, tag de imagen)
+# Azure: azure.env lo genera ./azure/deploy.sh (BASE_URL del gateway, MP, AZ_RG, GW_APP, NT_APP, LB_MODE, tag de imagen)
 ENV_FILE=azure.env ./run-escalon.sh 1-1 01-500-send-notification.jmx
 ENV_FILE=azure.env ./run-escalon.sh 1-1 02-2000-send-notification.jmx
 ENV_FILE=azure.env ./run-escalon.sh 1-1 03-5000-send-notification.jmx
@@ -162,9 +183,9 @@ notification-service a mitad de la carga:
 
 ```bash
 NOTA=falla-replica ENV_FILE=azure.env ./run-escalon.sh 2-2 02-2000-send-notification.jmx &
-sleep 30 && az containerapp replica list -g $RG -n notification-service --query "[0].name" -o tsv  # elegir una
+sleep 30 && az containerapp replica list -g $RG -n notification-spring-cloud --query "[0].name" -o tsv  # elegir una
 # detenerla: reiniciar la revisión o bajar a 1 réplica durante la prueba:
-az containerapp update -g $RG -n notification-service --min-replicas 1 --max-replicas 1
+az containerapp update -g $RG -n notification-spring-cloud --min-replicas 1 --max-replicas 1
 ```
 
 **Prueba local de referencia** (13-dic-2026, 1 gateway, 2 réplicas, escalón 2000, réplica `b` detenida a los 25 s):
@@ -189,13 +210,13 @@ cada escalón tres veces y anota `NOTA=rep1`, `rep2`, `rep3`. La fecha en el nom
 
 `run-escalon.sh` deja una fila por escalón en
 [`configuracion-servicios/escalera.csv`](configuracion-servicios/escalera.csv)
-(`config,total,threads,loops,seg_jmeter,seg_drenaje,http_ok,codigos,correos,fecha,nota`), el reporte HTML en
+(`config,total,threads,loops,seg_jmeter,seg_drenaje,http_ok,codigos,correos,replicas_atendieron,documento,lb_mode,imagen,fecha,nota`), el reporte HTML en
 `configuracion-servicios/<config>/<total>/report/index.html` y el `.jtl` crudo al lado. La tabla comparativa
 de las tres topologías va en [`configuracion-servicios/README.md`](configuracion-servicios/README.md).
 
 | Métrica | De dónde | Qué dice |
 |---|---|---|
-| Throughput API (req/s), p95, p99 | Reporte JMeter | Capacidad del camino gateway → notification → SMTP. **Aquí sí debe cambiar con la topología** |
+| Throughput API (req/s), p95, p99 | Reporte JMeter | Capacidad del camino gateway → notification → SMTP. En la corrida del 2026-12-19 el throughput no cambió con la topología: lo limitó el cliente (ver el análisis en `configuracion-servicios/README.md`); sí bajó el p95 con más réplicas |
 | Errores por código | Script (`codigos`) | `503` = correos no enviados (pérdida); `5xx` del gateway = Eureka sin instancias |
 | Correos en Mailpit vs `http_ok` | Script | **Deben ser iguales.** Más = el cliente cortó por timeout una petición que sí se envió |
 | Segundos de drenaje | Script | Debe ser ~0. Si no lo es, Mailpit va atrasado o hubo timeouts |

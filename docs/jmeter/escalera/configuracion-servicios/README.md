@@ -4,7 +4,8 @@ Resultados de la escalera de la arquitectura de microservicios síncronos: tres 
 con cuatro tamaños cada una, contra Azure Container Apps y con los correos hacia Mailpit. El detalle de cada
 topología está en su carpeta: [`1-1/`](1-1/README.md), [`2-2/`](2-2/README.md), [`3-6/`](3-6/README.md). Cada
 carpeta tiene capturas, CSV y Excel por corrida, reporte de JMeter y logs de Azure. Los datos crudos salen de
-[`escalera.csv`](escalera.csv) y de los CSV de cada corrida.
+[`escalera.csv`](escalera.csv) y de los CSV de cada corrida. Paso a paso con capturas:
+[Word del despliegue](../../../Paso%20a%20paso%20para%20despliegue%20de%20spring%20cloud%20en%20azure.docx).
 
 **Entorno.**
 
